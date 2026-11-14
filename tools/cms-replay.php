@@ -769,7 +769,8 @@ function replay_ch15_lucia(): void {
   \Drupal\comment\Entity\Comment::create([
     'entity_type' => 'node', 'entity_id' => $album->id(), 'field_name' => 'comment', 'comment_type' => 'comment',
     'uid' => $lucia->id(), 'subject' => 'Lovely light on the Turnhouse photo!', 'status' => 1,
-    'comment_body' => ['value' => '<p>Lovely light on the Turnhouse photo! Which lens was that?</p>', 'format' => filter_default_format($lucia)],
+    // On Drupal CMS a member's only format is Plain text, which shows HTML tags as text: no <p> here.
+    'comment_body' => ['value' => 'Lovely light on the Turnhouse photo! Which lens was that?', 'format' => filter_default_format($lucia)],
   ])->save();
 }
 

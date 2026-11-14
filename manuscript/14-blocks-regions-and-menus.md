@@ -372,7 +372,7 @@ There's no block to place this time: the Footer menu block is in the page templa
 On core, the footer has the club's details, from the *Club info* block, and the sidebar has an invitation to join. On Drupal CMS, both go in the page template's footer, as components.
 
 1. In Canvas, open the **Mercury theme** page template, and open the **Library** (the **+** in the bar on the left).
-2. Drag **Text** (under **Base**) from the Library onto the empty **Branding & Social** slot in the preview. A slot shows as a box with a dashed border, and its name in it. Write the club's meeting times, as in "Writing the block", then a line with the email address, as a link (`mailto:hello@lens-and-trail.ddev.site`), and `Follow us on Flickr`, with a link to `https://www.flickr.com/groups/lens-and-trail/`.
+2. Drag **Text** (under **Base**) from the Library onto the empty **Branding & Social** slot in the preview. A slot shows as a box with a dashed border, and its name in it. Write the club's meeting times, as in "Writing the block", then a line with the email address, as a link (`mailto:hello@lens-and-trail-cms.ddev.site`, the Drupal CMS site's address, as in Chapter 6), and `Follow us on Flickr`, with a link to `https://www.flickr.com/groups/lens-and-trail/`.
 3. Drag **Heading** onto the **Call to action** slot. **Heading**: `Join the club`, **Heading level**: **3**.
 4. With the heading selected, right-click **Text** in the Library, and select **Insert**: it goes after the heading. Write `New members are always welcome, whether you bring a camera, boots, or both. Membership is £20 a year, £10 for students.`
 5. Insert a **Button** after the text, the same way. **Label**: `How to join`, **Link**: `/join`.

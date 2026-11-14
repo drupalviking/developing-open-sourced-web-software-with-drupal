@@ -310,7 +310,7 @@ Each translation has its own moderation state, so the English hike can be publis
 
 ## On Drupal CMS
 
-Drupal CMS doesn't install the multilingual modules, so almost everything in this chapter works the same there: install the four modules, add Spanish, choose what to translate, make the Spanish patterns, translate the content and the configuration, fix the views, and give Lucía her role. The Basic pages, hikes, news and albums are content types, translated as above; their text is in **Content**, not **Body**, and Basic pages have **Description** and the two SEO fields from Chapter 17 to translate too. Lucía's role is the same, with Basic editorial's **Use Publish transition** (Chapter 15).
+Drupal CMS doesn't install the multilingual modules, so almost everything in this chapter works the same there: install the four modules, add Spanish, choose what to translate, make the Spanish patterns, translate the content and the configuration, fix the views, and give Lucía her role. The Basic pages, hikes, news and albums are content types, translated as above; their text is in **Content**, not **Body**, and Basic pages have **Description** and the two SEO fields from Chapter 17 to translate too. In *Cómo unirse*, use the Drupal CMS site's address, `hello@lens-and-trail-cms.ddev.site`, as in the English page. Lucía's role is the same, with Basic editorial's **Use Publish transition** (Chapter 15).
 
 Four things are different, and they all come from Canvas and Mercury: the Canvas pages, the language switcher, the front page, and the header and footer, which are in the page template (Chapter 14), not in blocks. There's no Block layout to translate on Drupal CMS, and no inline blocks either. Let's go through them in the order you'll meet them.
 
@@ -415,7 +415,7 @@ Back on the dashboard, select **Not translated** in the row of **Mercury theme**
 |---|---|
 | **Hikes:** every other Saturday at 9:30. | **Excursiones:** un sábado sí y otro no, a las 9:30. |
 | **Photo evenings:** the first Thursday of the month at 19:00, in a café in Leith. | **Tardes de fotografía:** el primer jueves de cada mes a las 19:00, en un café de Leith. |
-| hello@lens-and-trail.ddev.site · Follow us on Flickr | hello@lens-and-trail.ddev.site · Síguenos en Flickr |
+| hello@lens-and-trail-cms.ddev.site · Follow us on Flickr | hello@lens-and-trail-cms.ddev.site · Síguenos en Flickr |
 | Join the club | Únete al club |
 | New members are always welcome, whether you bring a camera, boots, or both. Membership is £20 a year, £10 for students. | Siempre damos la bienvenida a nuevos miembros, traigas cámara, botas o las dos cosas. La cuota es de 20 £ al año, 10 £ para estudiantes. |
 | How to join | Cómo unirse |

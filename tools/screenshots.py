@@ -556,7 +556,7 @@ def cms13_steps(page: Page, site: dict, snap) -> None:
 CLUB_INFO14 = (
     "<p><strong>Hikes:</strong> every other Saturday at 9:30.<br><strong>Photo evenings:</strong> the first Thursday of "
     "the month at 19:00, in a café in Leith.</p>"
-    "<p><a href=\"mailto:hello@lens-and-trail.ddev.site\">hello@lens-and-trail.ddev.site</a> · Follow us on "
+    "<p><a href=\"mailto:hello@lens-and-trail-cms.ddev.site\">hello@lens-and-trail-cms.ddev.site</a> · Follow us on "
     "<a href=\"https://www.flickr.com/groups/lens-and-trail/\">Flickr</a></p>"
 )
 JOIN14 = "<p>New members are always welcome, whether you bring a camera, boots, or both. Membership is £20 a year, £10 for students.</p>"
@@ -4685,7 +4685,9 @@ def i18n18_people_steps(page: Page, site: dict, snap) -> None:
 
 CMS18_PAGES = {
     "About the club": ES18_PAGES["About the club"] + ("Un club de fotografía y senderismo en Edimburgo: quiénes somos y cuándo nos reunimos.",),
-    "How to join": ES18_PAGES["How to join"] + ("Cómo hacerse miembro de Lens & Trail y cuánto cuesta.",),
+    # The Drupal CMS site has its own address (Chapter 6).
+    "How to join": tuple(s.replace("hello@lens-and-trail.ddev.site", "hello@lens-and-trail-cms.ddev.site") for s in ES18_PAGES["How to join"])
+                   + ("Cómo hacerse miembro de Lens & Trail y cuánto cuesta.",),
     "Privacy policy": ("Política de privacidad", "/privacidad", ES18_PAGES["Privacy"][2], "Qué datos guarda Lens & Trail, y para qué."),
 }
 CMS18_LINKS = {"Home": "Inicio", "About": "Nosotros", "Join us": "Únete", "Hike archive": "Archivo de excursiones",
@@ -4852,7 +4854,7 @@ CMS18_TEMPLATE = {"Join the club": "Únete al club", "How to join": "Cómo unirs
 CMS18_TEMPLATE_RICH = [
     "<p><strong>Excursiones:</strong> un sábado sí y otro no, a las 9:30.<br><strong>Tardes de fotografía:</strong> el "
     "primer jueves de cada mes a las 19:00, en un café de Leith.</p>"
-    "<p><a href=\"mailto:hello@lens-and-trail.ddev.site\">hello@lens-and-trail.ddev.site</a> · Síguenos en "
+    "<p><a href=\"mailto:hello@lens-and-trail-cms.ddev.site\">hello@lens-and-trail-cms.ddev.site</a> · Síguenos en "
     "<a href=\"https://www.flickr.com/groups/lens-and-trail/\">Flickr</a></p>",
     "<p>Siempre damos la bienvenida a nuevos miembros, traigas cámara, botas o las dos cosas. La cuota es de 20 £ al "
     "año, 10 £ para estudiantes.</p>",

@@ -35,7 +35,7 @@ covered by the same license.
 | `examples/` | Files the book shows the reader, such as the photo club's recipe (to come). Pulled into chapters with `<!-- include: ... -->`. |
 | `archive/` | Drafts that are out of the book's scope, kept until we decide where they go. |
 | `sites/` | The test sites as they are at the end of the book, exported by `tools/export-sites.sh`: `core/` and `cms/`, each with its codebase (Composer files, patches), its configuration, its content (as a recipe, from core's `content:export`), and `after-import.php`. The companion book, *Theming Drupal*, rebuilds its test sites from them. |
-| `tools/` | `build.py`, `update_numbers.py`, `screenshots.py` (retakes the screenshots from the test sites), and `export-sites.sh` with `export-content.php` and `after-import.php` (exports the test sites into `sites/`). |
+| `tools/` | `build.py`, `pdf.py` (makes the PDF, with `pdf/`), `update_numbers.py`, `screenshots.py` (retakes the screenshots from the test sites), and `export-sites.sh` with `export-content.php` and `after-import.php` (exports the test sites into `sites/`). |
 | `PROJECT-LOG.md` | Decisions, history, open items, and the backlog. |
 
 ## Writing
@@ -66,6 +66,18 @@ python3 tools/build.py --check   # fail if book/ is out of date
 ```
 
 Run the build and commit `book/` with your manuscript changes.
+
+### The PDF
+
+`tools/pdf.py` makes the PDF from `book/`, so run `tools/build.py` first. It needs [Pandoc](https://pandoc.org/installing.html) (`brew install pandoc` on a Mac) and the packages in `requirements.txt`:
+
+```bash
+python3 -m pip install -r requirements.txt   # once
+python3 tools/pdf.py          # the whole book: build/building-websites-with-drupal.pdf
+python3 tools/pdf.py 09 a     # only Chapter 9 and Appendix A: build/preview.pdf
+```
+
+`build/` isn't in Git. Screenshots that are too tall for a page are cropped for the PDF only, as `data/pdf-crops.yml` says. The build stops when a new screenshot needs a crop, or when a cropped one has changed size. The look is in `tools/pdf/template.typ`, the cover in `cover/`.
 
 ### Numbers that go out of date
 

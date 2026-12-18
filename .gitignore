@@ -6,3 +6,6 @@ PDF Exports
 
 # Python venv for tools/ (Playwright, PyYAML)
 .venv/
+
+# The built PDF (tools/pdf.py).
+build/

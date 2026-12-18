@@ -1,0 +1,86 @@
+# How tools/pdf.py cuts the screenshots that are too tall for a PDF page. Only
+# the PDF uses this: the images in manuscript/images/ and book/ stay whole.
+#
+# Each piece is [left, top, right, bottom], in the screenshot's own pixels.
+#   rows:     the pieces go below each other, with a dashed line where something
+#             was left out
+#   columns:  the pieces go next to each other, read from left to right
+#
+# When a screenshot is retaken and its size changes, tools/pdf.py stops and asks
+# for its crop to be checked: correct the pieces and the size.
+
+09-gallery-page.png:
+  size: [1280, 4948]
+  columns: [[230, 330, 1110, 2198], [230, 2198, 1110, 4440]]
+09-cms-gallery-page.png:
+  size: [1280, 4693]
+  columns: [[0, 0, 1010, 1922], [0, 1922, 1010, 4570]]
+12-hikes-page.png:
+  size: [1280, 2846]
+  rows: [[0, 0, 1280, 1940]]
+12-front-page.png:
+  size: [1280, 2766]
+  rows: [[0, 0, 1280, 980], [0, 1350, 1280, 2220]]
+13-term-after.png:
+  size: [1280, 3559]
+  columns: [[230, 350, 1110, 1775], [230, 1775, 1110, 3110]]
+13-hike-albums.png:
+  size: [1280, 2869]
+  rows: [[0, 0, 1280, 1075], [0, 1950, 1280, 2420]]
+13-feed-icon.png:
+  size: [1280, 3062]
+  rows: [[0, 0, 1280, 1090], [0, 2080, 1280, 2660]]
+14-block-layout.png:
+  size: [1280, 3088]
+  columns: [[275, 0, 1280, 1478], [275, 1478, 1280, 3010]]
+14-sidebar.png:
+  size: [1280, 3343]
+  rows: [[0, 0, 1280, 1925]]
+14-sidebar-visitor.png:
+  size: [1280, 3243]
+  rows: [[0, 0, 1280, 1232], [0, 2424, 1280, 2990]]
+15-register-captcha.png:
+  size: [1280, 2493]
+  rows: [[0, 0, 1280, 1535]]
+16-solo-blocks.png:
+  size: [1280, 4882]
+  rows: [[0, 0, 1280, 1748], [0, 4300, 1280, 4545]]
+16-olivero-club.png:
+  size: [1280, 3275]
+  rows: [[0, 0, 1280, 1040], [0, 1410, 1280, 2240]]
+16-cms-olivero.png:
+  size: [1280, 3397]
+  rows: [[0, 0, 1280, 1770]]
+16-cms-olivero-hike.png:
+  size: [1280, 2822]
+  rows: [[0, 0, 1280, 2045]]
+17-term-alias.png:
+  size: [1280, 2472]
+  rows: [[0, 0, 1280, 1515]]
+18-es-front-interface.png:
+  size: [1280, 3275]
+  rows: [[0, 0, 1280, 1040], [0, 2428, 1280, 3030]]
+18-aliases.png:
+  size: [1280, 3801]
+  rows: [[0, 0, 1280, 1650]]
+18-es-hikes-twice.png:
+  size: [1280, 6072]
+  rows: [[0, 0, 1280, 1560]]
+18-es-hikes.png:
+  size: [1280, 4164]
+  rows: [[0, 0, 1280, 1090], [0, 2640, 1280, 3100]]
+18-es-front.png:
+  size: [1280, 2918]
+  rows: [[0, 0, 1280, 930], [0, 1520, 1280, 2010], [0, 2166, 1280, 2690]]
+18-es-hike.png:
+  size: [1280, 3029]
+  rows: [[0, 0, 1280, 1368], [0, 1715, 960, 2090]]
+22-add-index.png:
+  size: [1280, 3344]
+  columns: [[265, 0, 1280, 1582], [265, 1582, 1280, 3270]]
+22-processors.png:
+  size: [1280, 3446]
+  columns: [[265, 0, 1280, 1543], [265, 1543, 1280, 3360]]
+22-fulltext-filter.png:
+  size: [1280, 3798]
+  columns: [[265, 0, 1280, 1842], [265, 1842, 1280, 3740]]

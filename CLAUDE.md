@@ -1,4 +1,4 @@
-# Developing Open Sourced Web Software with Drupal
+# Building Websites with Drupal
 
 An open (CC BY-SA 4.0) site-building book for people who have never seen Drupal.
 

@@ -1,6 +1,6 @@
 # Preface
 
-Welcome to *Developing Open Sourced Web Software with Drupal*. This is a book for people who have never seen Drupal before, and who want to learn how to build a real website with it. Not a toy website, but the kind of site an organization actually runs: with different kinds of content, people who log in and edit, lists that update themselves, images in all sizes, and more than one language.
+Welcome to *Building Websites with Drupal*. This is a book for people who have never seen Drupal before, and who want to learn how to build a real website with it. Not a toy website, but the kind of site an organization actually runs: with different kinds of content, people who log in and edit, lists that update themselves, images in all sizes, and more than one language.
 
 The book is also open source, meaning that you can freely download, reuse, modify and redistribute any part of it as you like, under the terms of the Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0). Why write a book on open source if we don't do it open-sourcingly! ;-) If you find a mistake, or think something could be explained better, you're very welcome to help. More on that at the end of this preface.
 

@@ -226,6 +226,7 @@ What each chapter adds to the Lens & Trail site. Later chapters and exercises mu
 Ideas that have no chapter yet, or are waiting for one.
 
 - **Change Book 1's title in *Theming Drupal*** (the author, 2026-12-18): to *Building Websites with Drupal*, in its `README.md` and the comments in `tools/setup.sh`; search its manuscript and the module book for the old title too. If this repository is renamed as well, also change the folder name and address in *Theming Drupal*'s `tools/setup.sh`, `data/book1.yml`, `CLAUDE.md`, its `write-chapter` skill and the comments in its Python scripts, and the address in this book's Preface.
+- **Point *Theming Drupal*'s README to the readers' repository** (the author, 2026-12-18), as this book's README does at the top, when that book has a PDF there.
 - **Before publishing under the new title** (2026-12-18): search Amazon and Leanpub themselves for it, and check the Drupal trademark policy on using "Drupal" in a book title.
 - **The readers' repository** (the author, 2026-12-18): <https://github.com/drupalviking/drupal-open-university-books>, created the same day, still empty. Generated from the book repositories, never edited by hand.
   - **Contents:** `site-building/examples/`, `theming/code/` and `theming/design/`, `sites/core` and `sites/cms`, `scripts/` (`setup.sh`, `use-step.sh`, and a new `reset.sh`), a README and a list of which license covers what. The PDFs go in GitHub Releases, not in Git. The slides later.

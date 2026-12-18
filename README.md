@@ -2,6 +2,8 @@
 
 *A beginner's guide to Drupal core and Drupal CMS*
 
+> **Just want to read the book?** Get the PDF, the example files and the finished sites from [drupal-open-university-books](https://github.com/drupalviking/drupal-open-university-books). This repository is where the book is written: report mistakes and send changes here.
+
 An open book about building websites with Drupal, for people who have never seen Drupal before. It
 is written for the Drupal Open University Initiative, and for anyone to use, share, and improve:
 university and college courses, Drupal in a Day workshops at DrupalCons and Drupal Camps, and the
@@ -14,8 +16,6 @@ picks up where this one ends.
 
 Throughout the book the reader builds one site: a website for a **small photography club that also
 goes hiking**: *Lens & Trail*, in Edinburgh, in English and Spanish. Each chapter adds to the site from the chapter before.
-
-Readers get the PDF, the example files and the finished sites from [drupal-open-university-books](https://github.com/drupalviking/drupal-open-university-books). This repository is where the book is written: report mistakes and send changes here.
 
 ## License
 

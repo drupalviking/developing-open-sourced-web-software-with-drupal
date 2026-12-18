@@ -64,7 +64,7 @@ As the **Help text**, type `The license the photo is published under. Use only p
 ![The Manage fields page of the Image media type, with Image, License, Photographer and Source](images/09-image-fields.png)
 *Figure 9.4: The Image media type with its credit fields*
 
-> **Where to find photos you may use.** Until the members' own photos come in, the club can use openly licensed ones. [Wikimedia Commons](https://commons.wikimedia.org) has millions of photos, and [Openverse](https://openverse.org) searches Commons and many other collections at once. Look at the license of every photo: a Creative Commons license such as CC BY-SA or CC BY lets you use the photo if you credit the photographer, CC0 asks for nothing, and "All rights reserved" means you need to ask. The photos in this book are from Wikimedia Commons; you'll find them, with their credits, in the book's `examples/photos/` folder. That's also why we gave every photo a Photographer, a License and a Source: with them, the site can credit each photo where it's shown.
+> **Where to find photos you may use.** Until the members' own photos come in, the club can use openly licensed ones. [Wikimedia Commons](https://commons.wikimedia.org) has millions of photos, and [Openverse](https://openverse.org) searches Commons and many other collections at once. Look at the license of every photo: a Creative Commons license such as CC BY-SA or CC BY lets you use the photo if you credit the photographer, CC0 asks for nothing, and "All rights reserved" means you need to ask. The photos in this book are from Wikimedia Commons; you'll find them, with their credits, in [the book's `examples/photos/` folder](https://github.com/drupalviking/drupal-open-university-books/tree/main/site-building/examples/photos). That's also why we gave every photo a Photographer, a License and a Source: with them, the site can credit each photo where it's shown.
 
 ### Two forms for one media type
 
@@ -82,7 +82,7 @@ There's one more thing to do, and it's one people often miss. Media has two form
 Now let's add a photo to the library: a view of Turnhouse Hill, for our hike.
 
 1. Go to **Content** > **Media**, select **Add media**, and choose **Image**.
-2. Under **Image**, choose the file. (We use `turnhouse-hill-glencorse.jpg` from the book's `examples/photos/` folder; any photo of yours will do.)
+2. Under **Image**, choose the file. (We use `turnhouse-hill-glencorse.jpg` from [the book's `examples/photos/` folder](https://github.com/drupalviking/drupal-open-university-books/tree/main/site-building/examples/photos); any photo of yours will do. The Preface tells you how to download all the book's files at once.)
 3. Drupal uploads the file at once, shows it, and asks for the **Alternative text**. Type `Turnhouse Hill seen across Glencorse Reservoir, with a rowing boat at the landing stage`.
 4. As the **Name**, type `Turnhouse Hill across Glencorse Reservoir`.
 5. Fill in the credits: **Photographer** `dave souza`, **License** **CC BY-SA 4.0**, and as the **Source**, the photo's page on Wikimedia Commons as the **URL**, and `Wikimedia Commons` as the **Link text**.

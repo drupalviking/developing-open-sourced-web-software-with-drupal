@@ -1,6 +1,6 @@
--- Pandoc filter for tools/pdf.py: figures, boxes, and links into the repository.
+-- Pandoc filter for tools/pdf.py: figures, boxes, and links to the book's files.
 local chapter = os.getenv("PDF_CHAPTER")
-local repository = os.getenv("PDF_REPOSITORY")
+local files = os.getenv("PDF_FILES")
 local count = 0
 
 local KINDS = { "Try it", "Drupalism", "Warning", "Under the hood", "Coming from WordPress", "On Drupal CMS" }
@@ -55,7 +55,7 @@ end
 
 function Link(l)
   if l.target:match("^%.%./") then
-    l.target = repository .. "/blob/main/" .. l.target:gsub("^%.%./", "")
+    l.target = files .. l.target:gsub("^%.%./", "")
     return l
   end
 end

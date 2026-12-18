@@ -132,7 +132,7 @@ So go to **Structure** > **Media types** > **Image** > **Manage fields**, and op
 
 Alternative text, the description of an image for people who can't see it (Chapter 9), is the AI feature that saves the most time, because a photo club has a lot of photos and alt text is the first thing people skip.
 
-> **Try it:** Go to **Content** > **Media** > **Add media** > **Image** (`/media/add/image`), and upload `portobello-beach.jpg` from the book's `examples/photos/` folder.
+> **Try it:** Go to **Content** > **Media** > **Add media** > **Image** (`/media/add/image`), and upload `portobello-beach.jpg` from [the book's `examples/photos/` folder](https://github.com/drupalviking/drupal-open-university-books/tree/main/site-building/examples/photos).
 
 Before the photo goes anywhere, Klaro asks whether it may **Transfer image and meta data to chosen AI service**. This is the question to think about on a club site: it sends the photo itself, with whoever is in it.
 

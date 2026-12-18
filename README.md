@@ -15,6 +15,8 @@ picks up where this one ends.
 Throughout the book the reader builds one site: a website for a **small photography club that also
 goes hiking**: *Lens & Trail*, in Edinburgh, in English and Spanish. Each chapter adds to the site from the chapter before.
 
+Readers get the PDF, the example files and the finished sites from [drupal-open-university-books](https://github.com/drupalviking/drupal-open-university-books). This repository is where the book is written: report mistakes and send changes here.
+
 ## License
 
 The text and images are licensed under the

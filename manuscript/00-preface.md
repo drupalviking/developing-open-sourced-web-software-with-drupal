@@ -75,6 +75,12 @@ Each chapter opens with what it covers, and why it matters for our club site. Th
 
 Every chapter ends with a **summary** of what you've learned, a set of **exercises**, and **Want to know more?**, a list of places to read further. The exercises go from repeating what the chapter showed on new data, to small open tasks on the club site. The harder ones are marked *(challenge)*. If you're using the book in a course, the exercises make good assignments.
 
+## The book's files
+
+Some chapters use files we've made for you: the club's photos and logo, the Spanish texts, a few patches. You'll find them at <https://github.com/drupalviking/drupal-open-university-books>, together with the newest version of this book. On that page, select **Code** > **Download ZIP** to get everything at once; you don't need to know Git. When a chapter mentions the `examples/` folder, it's the one inside `site-building/`.
+
+The finished club site is there too, on Drupal core and on Drupal CMS, with a script that builds it on your computer. Use it to compare with your own, or to start over if something breaks.
+
 ## Conventions used
 
 - Text you see on the screen, such as the names of buttons, links, and fields, is in **bold**: click **Save**.
@@ -89,7 +95,7 @@ Every chapter ends with a **summary** of what you've learned, a set of **exercis
 
 ## For teachers
 
-A teachers' kit is being written alongside the book, with slides and teaching notes for each chapter: how long it takes, what to show live, and what to leave for the exercises. It works for a Drupal in a Day workshop and for a university course. You'll find it in the `slides/` folder of the book's repository.
+A teachers' kit is being written alongside the book, with slides and teaching notes for each chapter: how long it takes, what to show live, and what to leave for the exercises. It works for a Drupal in a Day workshop and for a university course. When it's ready, you'll find it with the book's files.
 
 ## How this book was made
 

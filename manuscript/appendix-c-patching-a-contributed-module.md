@@ -32,11 +32,11 @@ Composer can't apply patches on its own. The **composer-patches** plugin, by Cam
 ddev composer require cweagans/composer-patches:^2
 ```
 
-Composer asks whether to trust the plugin, because plugins run code during installs; answer `y`. Then list your patches in `composer.json`, under `extra`, with the module's Composer name, a description, and the file. These are Chapter 22's, in the book's repository:
+Composer asks whether to trust the plugin, because plugins run code during installs; answer `y`. Then list your patches in `composer.json`, under `extra`, with the module's Composer name, a description, and the file. These are Chapter 22's:
 
 <!-- include: examples/search/composer-extra.json as=composer.json -->
 
-The descriptions are for people: say what the patch fixes, and link the issue, so that you, or whoever looks after the site next year, can check whether it's still needed. (Ignore `drupal-lenient` for now; it's the next section.) Copy the three patch files from `examples/search/patches/` into your `patches/` folder. If your `composer.json` already has an `extra` section, as Drupal's usually does, add `patches` inside it, next to what's there.
+The descriptions are for people: say what the patch fixes, and link the issue, so that you, or whoever looks after the site next year, can check whether it's still needed. (Ignore `drupal-lenient` for now; it's the next section.) Copy the three patch files from [the book's `examples/search/patches/` folder](https://github.com/drupalviking/drupal-open-university-books/tree/main/site-building/examples/search/patches) into your `patches/` folder. If your `composer.json` already has an `extra` section, as Drupal's usually does, add `patches` inside it, next to what's there.
 
 Then tell the plugin to read the list, and apply it:
 

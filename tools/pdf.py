@@ -51,6 +51,8 @@ TITLE = "Building Websites with Drupal"
 SUBTITLE = "A beginner’s guide to Drupal core and Drupal CMS"
 AUTHOR = "Hilmar Kári Hallbjörnsson"
 REPOSITORY = "https://github.com/drupalviking/developing-open-sourced-web-software-with-drupal"
+# Where readers get the PDF and the book's files. Links to ../examples/ go there.
+READERS_REPOSITORY = "https://github.com/drupalviking/drupal-open-university-books"
 OUTPUT = "building-websites-with-drupal.pdf"
 
 CM = 72 / 2.54
@@ -84,7 +86,7 @@ def pandoc(source: str, chapter: str = "") -> str:
     result = subprocess.run(
         [program, "-f", "gfm+smart", "-t", "typst", "--wrap=none", "-L", str(ROOT / "tools" / "pdf" / "book.lua")],
         input=source, capture_output=True, text=True,
-        env={**os.environ, "PDF_CHAPTER": chapter, "PDF_REPOSITORY": REPOSITORY})
+        env={**os.environ, "PDF_CHAPTER": chapter, "PDF_FILES": f"{READERS_REPOSITORY}/blob/main/site-building/"})
     if result.returncode:
         raise PdfError(f"{chapter}: {result.stderr.strip()}")
     return result.stdout
@@ -214,6 +216,8 @@ def front_matter() -> str:
 © {date[-4:]} {AUTHOR}. This edition was made in {date} (version {commit}).
 
 The text and images are licensed under the [Creative Commons Attribution-ShareAlike 4.0 International license](https://creativecommons.org/licenses/by-sa/4.0/) (CC BY-SA 4.0). You may share and adapt them, also commercially, as long as you credit the book and share your changes under the same license.
+
+The newest version of this book, and the files it uses: <{READERS_REPOSITORY}>
 
 The book's source, and the place to report a mistake: <{REPOSITORY}>
 

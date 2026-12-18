@@ -106,3 +106,7 @@ The book is built so that this is possible. Screenshots are taken by a script fr
 ## Help make this book better
 
 This book lives in a public Git repository: <https://github.com/drupalviking/developing-open-sourced-web-software-with-drupal>. If you find a mistake, a screen that has changed, or an explanation that didn't work for you, please open an issue there, or, even better, send a pull request with the fix. That's how open source works, and it's how this book will stay current. Come for the code, stay for the community!
+
+## Buy the author a coffee
+
+This book is free to read, share and teach from, and you don't owe anyone anything for it. But writing it, and keeping it up to date with Drupal, takes many evenings. If it helped you, and you'd like to say thanks, you can buy Hilmar a coffee at <https://ko-fi.com/drupalviking>. It's very much appreciated! And if you can't, telling someone else about the book helps just as much.

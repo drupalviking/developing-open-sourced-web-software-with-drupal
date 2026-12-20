@@ -164,7 +164,7 @@ A club never stops having ideas, though. Here are a few the club could ask for n
 - **Favorites and photo of the month**: members mark photos they like, and the most popular wins. The **Flag** module lets people mark content, and a view counts the marks.
 - **A shop**: calendars and prints of the members' photos. **Drupal Commerce** is a whole shop, built from Drupal's own pieces: products are entities, with fields.
 
-You know how to find each of these now (Chapter 11), how to judge them, and how to check whether they support your Drupal version. They're all big, well-kept modules with many sites using them, and their Drupal 12 releases are expected soon after Drupal 12 itself; check the project page all the same, as Chapter 20 showed. Whichever you pick, you'll recognize the pieces: content types, fields, views, roles, and configuration that moves from your computer to the live site.
+You know how to find each of these now (Chapter 11), how to judge them, and how to check whether they support your Drupal version. They're all big, well-kept modules with many sites using them. Not all of them have a Drupal 12 release yet while we write this (Group has, Webform and Commerce are still on their way), so check the project page first, as Chapter 20 showed. Whichever you pick, you'll recognize the pieces: content types, fields, views, roles, and configuration that moves from your computer to the live site.
 
 ## Summary
 

@@ -8,7 +8,7 @@ This chapter builds a search that looks for *meaning* instead of words, with the
 
 Like Chapter 19, this chapter is about Drupal CMS, which has the AI tools installed. We start where Chapter 22 left the Drupal CMS site: the club's content, the AI Assistant from Chapter 19 with Anthropic as its provider, and the Search recipe with its search index view modes.
 
-> **On Drupal core:** none of this is special to Drupal CMS: the AI module and its AI Search work on Drupal 11 core too. On Drupal 12, when we wrote this, the AI module wasn't available yet (Chapter 19).
+> **On Drupal core:** none of this is special to Drupal CMS: the AI module and its AI Search work on Drupal 11 core too. On Drupal 12, when we wrote this, the AI module had no stable release yet (Chapter 19).
 
 ## How a search by meaning works
 

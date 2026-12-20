@@ -73,12 +73,15 @@ Every site you build with DDEV lives in its own folder, and DDEV calls it a *pro
 5. Add Drush:
 
    ```bash
-   ddev composer require drush/drush
+   ddev composer config minimum-stability dev
+   ddev composer require drush/drush:14.x-dev
    ```
 
    **Drush** is Drupal's command-line tool. You don't need it to install Drupal, but it's handy for a lot of things, and we use it a few times in this chapter: you'll recognize its commands by `ddev drush` in front of them.
 
-> **On Drupal 11:** use `--project-type=drupal11` in step 2, and `drupal/recommended-project:^11` in step 4. Everything else is the same.
+   Why two commands? As we write this, no finished release of Drush has the `drush` command and works with Drupal 12, so we use a *development version*, the code its maintainers are working on. The first command tells Composer that development versions are allowed on this site; Composer still picks a finished release whenever there is one. Appendix B explains both.
+
+> **On Drupal 11:** use `--project-type=drupal11` in step 2, `drupal/recommended-project:^11` in step 4, and only `ddev composer require drush/drush` in step 5. Everything else is the same.
 
 We now have all of Drupal's files, but no website yet: Drupal still has to create its database tables and its first user. That's the installer's job.
 
@@ -233,7 +236,7 @@ Drupal CMS is installed the same way, with a different project. We build the clu
    ddev composer create-project drupal/cms
    ```
 
-   At the time of writing, Drupal CMS (version 2.2.9) runs on Drupal 11, so the project type is `drupal11`. It includes Drush, so there's nothing more to add.
+   At the time of writing, Drupal CMS (version 2.3.1) runs on Drupal 11, so the project type is `drupal11`. It includes Drush, so there's nothing more to add.
 
 2. Run `ddev launch`. Drupal CMS has its own installer, with three screens.
 

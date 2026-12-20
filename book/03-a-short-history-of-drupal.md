@@ -135,19 +135,19 @@ At DrupalCon Portland, in May 2024, Dries announced **Starshot**: a new product,
 - **Drupal CMS 1.0** was released on 15 January 2025, Drupal's 24th birthday. It's Drupal core with a carefully chosen set of contributed modules, put together with recipes, and set up with sensible defaults: an SEO setup, a blog, events, forms, a search, and optional AI tools. It also brought Project Browser, which lets you find and install modules from inside the site.
 - **Drupal CMS 2.0** followed on 28 January 2026, with **Drupal Canvas**, a visual page builder where you drag and drop components onto a page, as the default way to build pages, and the first *site templates*, complete starting points for a particular kind of site.
 
-As we write this, the newest version of Drupal CMS is 2.2.9. So today there are two ways to start: Drupal core, and Drupal CMS on top of it. Chapter 1 explains the difference, and this book shows both, in its "On Drupal CMS" boxes. Drupal CMS changes quickly: expect new versions, new site templates, and new features in Canvas more often than in core.
+As we write this, the newest version of Drupal CMS is 2.3.1. So today there are two ways to start: Drupal core, and Drupal CMS on top of it. Chapter 1 explains the difference, and this book shows both, in its "On Drupal CMS" boxes. Drupal CMS changes quickly: expect new versions, new site templates, and new features in Canvas more often than in core.
 
 ## Drupal 12, and what's next
 
-**Drupal 12** is planned for the week of 7 December 2026, together with **Drupal 11.5**. As with Drupal 9, 10 and 11, the major release is mostly a clean-up: for a site builder, 11.5 and 12 are the same. That's why this book is written for Drupal 12, but works with 11.5 too. Default Admin, experimental in 11.4, is stable in both.
+**Drupal 12 was released on 11 December 2026**, the day after **Drupal 11.5**. As with Drupal 9, 10 and 11, the major release is mostly a clean-up: for a site builder, 11.5 and 12 are the same. That's why this book is written for Drupal 12, but works with 11.5 too. Default Admin, experimental in 11.4, is stable in both.
 
-Drupal 10 reaches its end of life in the same week, on 9 December 2026: from then on, it gets no more security updates. If you have a Drupal 10 site, it's time to move it to 11 or 12. (With Upgrade Status, and the deprecation process, that's an afternoon's work for most sites, not a rebuild.)
+Drupal 10 reached its end of life in the same week, on 9 December 2026: it gets no more security updates. If you have a Drupal 10 site, it's time to move it to 11 or 12. (With Upgrade Status, and the deprecation process, that's an afternoon's work for most sites, not a rebuild.)
 
 What comes after is decided in public, like everything else in Drupal: in the issue queues on drupal.org, in the strategic initiatives, and in Dries's keynote at every DrupalCon, called the **Driesnote**, where the plans for the coming year are presented. If you want to know where Drupal is going, the most recent Driesnote is the place to start.
 
 ## Every major version, at a glance
 
-The support dates were checked on 6 November 2026; drupal.org has the current ones.
+The support dates were checked on 20 December 2026; drupal.org has the current ones.
 
 | Version | Released | Supported until | What it meant for site builders |
 |---|---|---|---|
@@ -160,7 +160,7 @@ The support dates were checked on 6 November 2026; drupal.org has the current on
 | 9 | 3 June 2020 | 1 November 2023 | The first easy upgrade: Drupal 8 without the deprecated code. Claro, Olivero, CKEditor 5. |
 | 10 | 15 December 2022 | 9 December 2026 | Claro, Olivero and CKEditor 5 by default. Recipes (10.3). |
 | 11 | 2 August 2024 | December 2028 | Much faster (11.2, 11.3). Recipes that ask questions, the Navigation side menu, links to your own content in the editor. Default Admin and a leaner Standard installation (11.4). 11.5 is a long-term support release. |
-| 12 | December 2026 (planned) | December 2030 | Drupal 11.5 without the deprecated code. |
+| 12 | 11 December 2026 | December 2030 | Drupal 11.5 without the deprecated code. |
 
 And on top of core: **Drupal CMS 1.0** (15 January 2025) and **Drupal CMS 2.0** (28 January 2026).
 
@@ -168,7 +168,7 @@ And on top of core: **Drupal CMS 1.0** (15 January 2025) and **Drupal CMS 2.0** 
 
 You'll see version numbers everywhere: on your site's status report, on every module's page on drupal.org, and in the commands you type. Here's how to read them.
 
-**Drupal core** uses three numbers, *major.minor.patch*. As we write this, the newest stable version is **11.4.11**. Take 11.4.11 as an example:
+**Drupal core** uses three numbers, *major.minor.patch*. As we write this, the newest stable version is **12.0.1**. Take 11.4.11 as an example:
 
 - The **major** version (11) changes every two years or so, and removes deprecated code.
 - The **minor** version (4) changes every six months, and adds features without breaking anything.

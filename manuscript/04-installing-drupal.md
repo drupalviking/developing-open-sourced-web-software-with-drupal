@@ -70,19 +70,20 @@ Every site you build with DDEV lives in its own folder, and DDEV calls it a *pro
 
    This fetches Drupal core and everything it needs, and puts it in the project folder. `drupal/recommended-project` is the Drupal project's own starting point for a new site, and `^12` asks for the newest Drupal 12.
 
-%% Until Drupal 12.0.0 is released (planned for the week of 7 December 2026), this needs `drupal/recommended-project:^12@beta` (or `@rc`). Drop this note after the release. %%
-
 5. Add Drush:
 
    ```bash
-   ddev composer require drush/drush
+   ddev composer config minimum-stability dev
+   ddev composer require drush/drush:14.x-dev
    ```
 
    **Drush** is Drupal's command-line tool. You don't need it to install Drupal, but it's handy for a lot of things, and we use it a few times in this chapter: you'll recognize its commands by `ddev drush` in front of them.
 
-%% No released Drush supports Drupal 12 yet (2026-11-04: Drush 13 needs Guzzle 7, and Drupal 12 uses Guzzle 8). The test site runs 14.x-dev, which needs `minimum-stability dev`. Check before publication that a stable Drush works with `ddev composer require drush/drush`. %%
+   Why two commands? As we write this, no finished release of Drush has the `drush` command and works with Drupal 12, so we use a *development version*, the code its maintainers are working on. The first command tells Composer that development versions are allowed on this site; Composer still picks a finished release whenever there is one. Appendix B explains both.
 
-> **On Drupal 11:** use `--project-type=drupal11` in step 2, and `drupal/recommended-project:^11` in step 4. Everything else is the same.
+%% Tested 2026-12-20 on a new Drupal 12.0.1 project: plain `composer require drush/drush` fails (Drush 13 conflicts with Drupal 12), and the two commands above work. Drush 15 (15.0.0-rc1, 2026-12-10) supports Drupal 12 but removes the `drush` command: its commands run with core's `dr` (`ddev dr`), and some this book uses are gone (`site:install`, `maint:set`, `archive:dump`, `search-api:index`, `devel-generate:content`). Moving the book to `dr` is an open decision; see PROJECT-LOG. %%
+
+> **On Drupal 11:** use `--project-type=drupal11` in step 2, `drupal/recommended-project:^11` in step 4, and only `ddev composer require drush/drush` in step 5. Everything else is the same.
 
 We now have all of Drupal's files, but no website yet: Drupal still has to create its database tables and its first user. That's the installer's job.
 
@@ -191,7 +192,7 @@ The administration pages keep **Default Admin**: Drupal has two themes at a time
 
 > **On Drupal 11:** Olivero is part of core, and the Standard profile already set it as the default theme. Skip this section.
 
-%% Mercury, Drupal CMS's theme, replaces Olivero here once it has a stable Drupal 12 release (see the backlog). %%
+%% Mercury, Drupal CMS's theme, was to replace Olivero here once it had a stable Drupal 12 release. It has one now (1.0.6, which needs Canvas, also ready for Drupal 12): the author's decision (see the backlog). %%
 
 ### Logging in again
 

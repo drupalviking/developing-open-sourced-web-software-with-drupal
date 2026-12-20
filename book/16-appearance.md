@@ -220,7 +220,7 @@ That's a developer's work, with files, a code editor and the command line, and i
 
 Drupal CMS takes a different approach to its look, so this section is longer than usual. Go to **Appearance** on the Drupal CMS site.
 
-![The Appearance page on Drupal CMS, with the tabs List, Update, Settings and Components: Mercury 1.0.5 (default theme), "A scalable, modern Drupal CMS prototype theme, integrating cutting-edge front-end tools and a flexible, component-based design system", which requires CVA (Class Variance Authority); Claro 11.4.11; Gin 5.0.16 (administration theme); and Stark 11.4.11](images/16-cms-appearance.png)
+![The Appearance page on Drupal CMS, with the tabs List, Update, Settings and Components: Mercury 1.0.6 (default theme), "A scalable, modern Drupal CMS prototype theme, integrating cutting-edge front-end tools and a flexible, component-based design system", which requires Drupal Canvas; Claro 11.5.1, marked Deprecated; Gin 5.0.16 (administration theme); and Stark 11.5.1](images/16-cms-appearance.png)
 *Figure 16.15: Appearance on Drupal CMS*
 
 Three differences from our core site:
@@ -231,7 +231,7 @@ Three differences from our core site:
 
 Mercury's **Settings** are short:
 
-![Mercury's settings: a note to see themes/contrib/mercury/CUSTOMIZING.md to learn how to customize Mercury's fonts, colors, and components; Drupal Canvas with Use Drupal Canvas for page templates in this theme (off); Page element display with four toggles; Logo image with Use the logo supplied by the theme (on); and Favicon](images/16-cms-mercury-settings.png)
+![Mercury's settings: a note to see themes/contrib/mercury/CUSTOMIZING.md to learn how to customize Mercury's fonts, colors, and components; Drupal Canvas with Use Drupal Canvas for page templates in this theme (on); Page element display with four toggles; Logo image with Use the logo supplied by the theme (on); and Favicon](images/16-cms-mercury-settings.png)
 *Figure 16.16: Mercury's settings*
 
 A logo, a favicon, a light or dark color scheme further down, and whether Canvas draws the page template (Chapter 14). There's no color picker: Mercury's fonts and colors live in two small files, which you copy next to Drupal's `index.php` and change there (the note at the top points to the instructions). That's a file, not a form, so it's for whoever looks after the site's code, and it's where our companion book, *Theming Drupal*, picks up.
@@ -241,13 +241,10 @@ A logo, a favicon, a light or dark color scheme further down, and whether Canvas
 The logo is a form, though, so let's give the Drupal CMS site the club's logo, as we did for Olivero. Mercury's header is white, and the logo we uploaded to Olivero is drawn in white, for Olivero's colored header: on Mercury, it would be invisible. So use the green version, `examples/club/lens-and-trail-logo-green.svg`, in the club's green from Olivero's settings.
 
 1. Under **Logo image**, turn off **Use the logo supplied by the theme**, and upload `lens-and-trail-logo-green.svg` under **Upload logo image**.
-2. Under **Drupal Canvas**, turn **on** **Use Drupal Canvas for page templates in this theme**. Don't skip this one.
-3. Select **Save configuration**.
+2. Select **Save configuration**. Leave **Use Drupal Canvas for page templates in this theme** on: the club's footer from Chapter 14 is in that page template.
 
-![Mercury's settings with Use Drupal Canvas for page templates in this theme turned on, Use the logo supplied by the theme turned off, and lens-and-trail-logo-green.svg chosen under Upload logo image](images/16-cms-mercury-logo.png)
-*Figure 16.17: The club's logo, and the page template switch turned on*
-
-Why step 2? Look at Figure 16.16 again: the switch is off, but the site *does* use Canvas for its page template; we built the club's footer in it in Chapter 14. As we write this, the switch doesn't notice the page template Drupal CMS comes with, and when you save the form with the switch off, Canvas does what the switch says: it stops using the page template, and every page loses its header and footer. It's a bug in Canvas. Until it's fixed, turn the switch on whenever you save Mercury's settings. (If it has already happened to you, turn it on and save again: the page template comes back as it was.)
+![Mercury's settings with Use Drupal Canvas for page templates in this theme on, Use the logo supplied by the theme turned off, and lens-and-trail-logo-green.svg chosen under Upload logo image](images/16-cms-mercury-logo.png)
+*Figure 16.17: The club's logo in Mercury's settings*
 
 Here's the Welcome page, the Canvas page we built in Chapter 8, in Mercury, with the club's logo at the top left (open the front page in a private window):
 
@@ -264,6 +261,8 @@ ddev composer require drupal/tara drupal/byte_theme
 
 **Tara** is a popular general-purpose theme, with many settings and a slider for the front page. **Byte (theme)** is the theme of *Byte*, a Drupal CMS *site template*: a ready-made starting point for a particular kind of site (Byte's is a marketing site for a software product), with its own content types, pages and theme.
 
+Byte needs a small helper module, **CVA (Class Variance Authority)**, which its components use to choose between their variants, such as a filled or an outlined button. Composer downloaded it along with the theme, but a theme can't install a module, so go to **Extend**, check **CVA**, and select **Install**. Until you do, Appearance shows Byte without an install link, and tells you what it's waiting for.
+
 On **Appearance**, select **Install and set as default** next to each in turn, and open the front page in a private window each time. First Olivero:
 
 ![The Welcome page in Olivero on Drupal CMS: Lens & Trail and the slogan in a blue box, the main menu with a dropdown arrow next to Hikes, and Log in; below, the title twice, the hero's text with the How to join button turned into an arrow and a link, the welcome text, the calendar icon, When and where and the times, no longer in a card, the three hikes and the photos, all in one column; a dark footer with only Powered by Drupal](images/16-cms-olivero.png)
@@ -276,14 +275,14 @@ Then Tara:
 
 And Byte:
 
-![The Welcome page in Byte: a dark page with the title and Powered by Drupal at the top left, the Byte logo, then the hero, the welcome text and the When and where card as in Mercury, in white on dark blue, the hikes and the photos, and the main menu at the very bottom](images/16-cms-byte.png)
+![The Welcome page in Byte: a dark page with the Byte logo and the main menu at the top, then the hero, the welcome text and the When and where card as in Mercury, in white on dark blue, the hikes and the photos, and the club's footer with the meeting times, Join the club and the How to join button](images/16-cms-byte.png)
 *Figure 16.21: The Welcome page in Byte*
 
-Olivero and Tara both look broken, in different ways, and Byte looks almost right. Why?
+Olivero and Tara both look broken, in different ways, and Byte looks right, only dark. Why?
 
 The Welcome page is a Canvas page, built from Mercury's components: a hero with a button, two columns, a text, and an icon card. A component's look comes from its theme. In Olivero and Tara, the page still has Mercury's components, but neither theme knows how they should look: the columns become one, the button becomes a link, the card loses its border, and in Tara the hero's heading, text and button end up side by side. The club's footer is gone too, because it lives in *Mercury's* page template: Olivero and Tara get their own header and footer from Block layout, with Olivero's own blocks (the site's name, the main menu) and Tara's demonstration slider.
 
-Byte was made *from* Mercury: it has the same components, with its own colors and fonts. So the same page, with the same hero, columns and card, looks right, only dark. What's off is the header and footer, which, like Olivero's and Tara's, don't come from Mercury's page template.
+Byte was made *from* Mercury: it has the same components, with its own colors and fonts. So the same page, with the same hero, columns and card, looks right. Even the club's footer is there, with its own button. The one thing that isn't the club's is the logo at the top left, which is Byte's own: the logo is a setting of each theme, and we only changed Mercury's.
 
 Now open a hike, *Turnhouse Hill and Carnethy Hill*, while Olivero is still the default theme (install it again for a moment if you've moved on):
 
@@ -309,7 +308,7 @@ You can now:
 - give Olivero the club's color and logo with its settings;
 - set up the administration theme, and Default Admin's own settings;
 - see which template drew each part of a page, with Twig development mode on a test site;
-- give Mercury the club's logo without switching off its page template;
+- give Mercury the club's logo;
 - explain why, on Drupal CMS, the theme and Canvas pages go together, and why pages built from fields move between themes with less trouble.
 
 ## Exercises

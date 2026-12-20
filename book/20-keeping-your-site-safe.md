@@ -38,7 +38,7 @@ Drupal core has fixed release windows, so you can plan for them:
 
 - **Security releases** for core start at noon New York time, usually on the third Wednesday of the month. Most months there isn't one, but keep the time free.
 - **Bug fix releases** usually come out in the week of the first Wednesday of the month.
-- **Minor and major releases** come in June and December. Drupal 12.0.0 and Drupal 11.5.0 come out in the week of 7 December 2026.
+- **Minor and major releases** come in June and December. Drupal 11.5.0 came out on 10 December 2026, and Drupal 12.0.0 the day after.
 
 For a really serious hole, the security team warns you a few days ahead. On 12 October 2026, it announced "a Drupal core security release for all supported branches on October 14, 2026", rated 19 out of 25, and "urges you to reserve time for core updates at that time because exploits might be developed within hours or days." That's the time to clear your calendar.
 
@@ -75,7 +75,7 @@ The label tells you how fast to act. A highly critical hole in a module you use:
 
 ### Which projects are covered?
 
-The security team covers Drupal core, and contributed projects whose maintainers opted in. On a project's page, that's the shield and the sentence "Stable releases for this project are covered by the security advisory policy", from Chapter 11. Only **stable** releases are covered: development versions, alphas, betas and release candidates aren't, even for a project with the shield. That matters for us. In Chapter 17 we installed development versions of Pathauto and Redirect on our Drupal 12 site, because their stable releases didn't support Drupal 12 yet. That's fine while we learn. On a live site, switch back to a stable release as soon as there is one.
+The security team covers Drupal core, and contributed projects whose maintainers opted in. On a project's page, that's the shield and the sentence "Stable releases for this project are covered by the security advisory policy", from Chapter 11. Only **stable** releases are covered: development versions, alphas, betas and release candidates aren't, even for a project with the shield. That matters for us. In Chapter 17 we installed a development version of Simple XML Sitemap on our Drupal 12 site, because its stable release didn't support Drupal 12 yet. That's fine while we learn. On a live site, switch back to a stable release as soon as there is one.
 
 ### Getting told
 
@@ -257,7 +257,7 @@ ddev drush cache:rebuild
 
 In our workshops we like to show what an out-of-date site looks like, because the first time you see it should be on a site that doesn't matter. Here's how. (Don't do this on a site that matters. We do it on our own computer, and put it back right after.)
 
-The club's site runs Drupal 12.0.0-beta2. Let's go back to beta1, a release with known security holes. In `composer.json`, the line for core says:
+The club's site runs Drupal 12.0.1. Let's go back to 12.0.0, a release with a known security hole: 12.0.1 came out five days after it, on 16 December 2026, to close it. In `composer.json`, the line for core says:
 
 ```json
 "drupal/core-recommended": "^12",
@@ -266,7 +266,7 @@ The club's site runs Drupal 12.0.0-beta2. Let's go back to beta1, a release with
 The `^` means "this version or anything newer in the same major version". Without it, Composer takes exactly the version you name. Change the line to:
 
 ```json
-"drupal/core-recommended": "12.0.0-beta1",
+"drupal/core-recommended": "12.0.0",
 ```
 
 and ask Composer to install it:
@@ -275,17 +275,16 @@ and ask Composer to install it:
 ddev composer update "drupal/core-*" --with-all-dependencies
 ```
 
-When we first ran this workshop, Composer happily went back to the old version. Not anymore. Since version 2.9, Composer refuses to install a release that has a known security advisory, and tells you which advisories it found:
+When we first ran this workshop, Composer happily went back to the old version. Not anymore. Since version 2.9, Composer refuses to install a release that has a known security advisory, and tells you which advisory it found:
 
 ```text
 Your requirements could not be resolved to an installable set of packages.
   ...
-  found drupal/core[12.0.0-beta1] but these were not loaded, because they are
-  affected by security advisories ("SA-CORE-2026-016", "SA-CORE-2026-015",
-  "SA-CORE-2026-014").
+  found drupal/core[12.0.0] but these were not loaded, because they are
+  affected by security advisories ("SA-CORE-2026-020").
 ```
 
-Those are the three core advisories from 14 October 2026. That's a real safety net. Composer won't let you go back to a release with a known hole, even by accident, for example by pinning a version and forgetting about it.
+That's the core advisory from 16 December 2026, and a real safety net. Composer won't let you go back to a release with a known hole, even by accident, for example by pinning a version and forgetting about it.
 
 For the workshop, we tell Composer to install it anyway, this once:
 
@@ -295,7 +294,7 @@ ddev composer update "drupal/core-*" --with-all-dependencies --no-blocking
 
 Now go to **Reports** > **Available updates**, and select **Check manually**.
 
-![Available updates showing Drupal core 12.0.0-beta1 in red, Security update required, with 12.0.0-beta2 recommended](images/20-core-security-update-required.png)
+![Available updates showing Drupal core 12.0.0 in red, Security update required, with 12.0.1 as the security update](images/20-core-security-update-required.png)
 *Figure 20.5: What an out-of-date site looks like*
 
 Red, **Security update required!**, with the release to update to, and links to the advisories it fixes. The **Status report** (`/admin/reports/status`) counts it among its errors, and on almost every other admin page, people with the **View update notifications** permission get a red message: "There is a security update available for your version of Drupal. To ensure the security of your server, you should update immediately!" You can't miss it, and that's the point.
@@ -345,35 +344,35 @@ Don't forget to switch it off again afterwards. `drush updatedb` and Drupal CMS'
 
 Drupal CMS can do all of this without a terminal. It comes with **Automatic Updates**, a contributed module, and **Package Manager**, an experimental module in Drupal core. Package Manager runs Composer for you, on the server, and Automatic Updates uses it to update Drupal core, modules and themes from the browser.
 
-Our Drupal CMS site runs Drupal 11.4.11, and 11.4.12 is out.
+Our Drupal CMS site runs Drupal 11.5.0, and 11.5.1, the security release from 16 December 2026, is out.
 
-1. Go to **Reports** > **Available updates**. Drupal core has an **Update now** link, and so do some of the modules.
+1. Go to **Reports** > **Available updates**. Drupal core is red, with an **Update now** link. A module with an update has one too.
 
-![Available updates on the Drupal CMS site: Drupal core 11.4.11 with 11.4.12 available, and three modules with updates](images/20-cms-available-updates.png)
+![Available updates on the Drupal CMS site: Drupal core 11.5.0, Security update required, with an Update now link, 11.5.1 as the security update and 12.0.1 also available](images/20-cms-available-updates.png)
 *Figure 20.8: Available updates on Drupal CMS*
 
 2. Select **Update now** for Drupal core, or open the **Update** tab (`/admin/reports/updates/update`). The page takes a while to load: it's checking that the site can update itself.
 
-![The Update Drupal core form: currently installed 11.4.11, available update 11.4.12, and the button Update to 11.4.12](images/20-cms-update-form.png)
+![The Update Drupal core form: currently installed 11.5.0 (Security update required!), the security update 11.5.1, and the button Update to 11.5.1; below, There are no available updates for the modules](images/20-cms-update-form.png)
 *Figure 20.9: Ready to update core*
 
-   Below core, the page lists the modules with updates, each with a checkbox: select the ones you want, and the **Update** button at the top updates them in the same way. We do core first, on its own.
+   Below core, the page lists the modules with updates, each with a checkbox: select the ones you want, and the **Update** button at the top updates them in the same way. Ours has none today. If yours does, do core first, on its own.
 3. Read the line under the button: "It's a good idea to back up your database and site code before you begin." It is. Do it.
-4. Select **Update to 11.4.12**. Package Manager makes a copy of the site's code in a separate folder, a **stage**, and runs Composer there. A progress bar shows it working. The live site keeps running in the meantime.
+4. Select **Update to 11.5.1**. Package Manager makes a copy of the site's code in a separate folder, a **stage**, and runs Composer there. A progress bar shows it working. The live site keeps running in the meantime.
 
 ![The Downloading updates progress bar](images/20-cms-downloading.png)
 *Figure 20.10: Downloading the update into a stage*
 
-5. When it's done, you see **Ready to update**: "Drupal core will be updated to 11.4.12". Leave **Perform updates with site in maintenance mode (strongly recommended)** on.
+5. When it's done, you see **Ready to update**: "Drupal core will be updated to 11.5.1". Leave **Perform updates with site in maintenance mode (strongly recommended)** on.
 
 ![The Ready to update page, with the maintenance mode switch, and the Continue and Cancel update buttons](images/20-cms-ready.png)
 *Figure 20.11: The last step before the update*
 
 6. Select **Continue**. Package Manager copies the updated code from the stage over the site's code, runs the database updates, and takes the site out of maintenance mode.
 
-7. You're back on **Available updates**, with "Update complete!", and Drupal core 11.4.12 is green.
+7. You're back on **Available updates**, with "Update complete!", and Drupal core 11.5.1 is green.
 
-![Available updates after the update: Update complete!, and Drupal core 11.4.12 up to date](images/20-cms-updated.png)
+![Available updates after the update: Update complete!, and Drupal core 11.5.1 up to date](images/20-cms-updated.png)
 *Figure 20.12: Drupal CMS has updated itself*
 
 On our site, the whole update took a few minutes. Then look at the site, as after any update.
@@ -402,9 +401,9 @@ Minor and major updates are never unattended: they always need a person. And "Wh
 
 Should the club switch it on? For a small site with nobody checking it every week, **Security updates only** is a good choice: a security release installed at night, with nobody watching, is far safer than one waiting a week for the webmaster to come back from holiday. It needs a server where the site can write to its own code, and it needs cron (Chapter 21). And it doesn't replace the backups: keep those running.
 
-## Getting ready for Drupal 12
+## From Drupal 11 to Drupal 12
 
-Drupal 12.0.0 comes out in December 2026. Drupal 11 is supported until December 2028, so there's no hurry, but it's good to know early what stands between your site and the next major version. That's why we built a Drupal 11 site.
+Drupal 12.0.0 came out on 11 December 2026. Drupal 11 is supported until December 2028, so there's no hurry, but it's good to know early what stands between your site and the next major version. That's why we built a Drupal 11 site, to see what the upgrade takes, and then to do it.
 
 > **Try it:** If you'd like to follow along, build the same site. These commands make a Drupal 11.4 site with the club's contributed modules, and some generated content:
 >
@@ -413,7 +412,7 @@ Drupal 12.0.0 comes out in December 2026. Drupal 11 is supported until December 
 > ddev config --project-type=drupal11 --docroot=web
 > ddev composer create-project "drupal/recommended-project:^11.4"
 > ddev composer require drush/drush drupal/pathauto drupal/redirect drupal/metatag drupal/simple_sitemap drupal/diff drupal/module_filter
-> ddev composer require --dev drupal/devel "drupal/upgrade_status:^5@alpha"
+> ddev composer require --dev drupal/devel drupal/upgrade_status
 > ddev drush site:install standard --site-name="Lens & Trail" --account-pass=12345 -y
 > ddev drush pm:install pathauto redirect metatag simple_sitemap diff module_filter devel_generate upgrade_status -y
 > ```
@@ -422,10 +421,16 @@ Drupal 12.0.0 comes out in December 2026. Drupal 11 is supported until December 
 
 ### First, the patch release
 
-The site runs 11.4.11, and Available updates says 11.4.12 is out. It also lists 11.5.0-beta1 and 12.0.0-beta2, as **Also available**: those are test releases, for trying, not for live sites. Do the patch update first, with Composer, as before. Upgrade from an up-to-date site: it's one thing at a time, so when something goes wrong, you know what it was.
+The site runs 11.4.14, and Available updates is red: it's missing a security update. It offers three releases, and it's worth knowing how they differ:
 
-![Available updates on the Drupal 11 site: 11.4.12 recommended, with 11.5.0-beta1 and 12.0.0-beta2 also available](images/20-d11-available-updates.png)
-*Figure 20.14: A Drupal 11 site, with three kinds of new release*
+- **11.4.15**, a **security update**: the next patch release of the minor version we're on. The smallest possible step.
+- **11.5.1**, the **recommended version**, and a security update too: the newest release of Drupal 11.
+- **12.0.1**, **also available**: the next major version.
+
+On a live site that has to be safe today, take the smallest step, 11.4.15. Our site is on its way to Drupal 12, so it goes to 11.5.1, the last stop before it. Upgrade from an up-to-date site, and take one step at a time, so when something goes wrong, you know what it was.
+
+![Available updates on the Drupal 11 site: Drupal core 11.4.14, Security update required, with 11.5.1 recommended, 11.4.15 as a security update, and 12.0.1 also available](images/20-d11-available-updates.png)
+*Figure 20.14: A Drupal 11 site, with three releases to choose from*
 
 ### Upgrade Status
 
@@ -436,17 +441,71 @@ The **Upgrade Status** module checks a site for the next major version. It's a d
 ![The Upgrade Status report on the Drupal 11 site, with the environment checks and the list of projects](images/20-d11-upgrade-status.png)
 *Figure 20.15: Upgrade Status on the Drupal 11 site*
 
-The report has three steps: **Gather data**, **Fix incompatibilities**, and **Relax**. At the top it checks the environment, and on our site it finds the first real problem:
+At the top is the answer in one line. Ours says **Not ready for Drupal 12 yet**: "7 of 9 projects are compatible." Below it, the report checks **Drupal core and hosting environment**, and on our site two requirements aren't met:
 
-- **Drupal core**: at least 11.3.0. We have it.
-- **PHP**: Drupal 12 needs at least PHP 8.5, and our site runs 8.4. Upgrade Status suggests `ddev composer why-not php 8.5.0` first: it lists the packages that don't allow PHP 8.5 yet. On DDEV, changing PHP is one line, `ddev config --php-version=8.5`, and `ddev restart`. On a live server, ask the host. Drupal 11.4 runs on PHP 8.5 too, so switch PHP first, check the site still works, and only then upgrade Drupal: one thing at a time.
-- **Database**: MariaDB 10.11 or newer. Fine.
+- **PHP**: Drupal 12 needs at least PHP 8.5, and our site runs 8.4. Upgrade Status suggests `ddev composer why-not php 8.5.0` first: it lists the packages that don't allow PHP 8.5 yet. Ours answers that there are none.
+- **Drush**: version 13 doesn't work with Drupal 12. Chapter 4 explains which version does, and why.
 
-Then the projects, sorted by what to do with them. Each contributed module either declares that it supports Drupal 12, or it doesn't yet. Under **Compatible with next major Drupal core version**, our site has Token, Metatag, Diff and Module Filter. Under **Collaborate with maintainers**, it has Pathauto, Redirect and Simple XML Sitemap, whose newest stable releases don't support Drupal 12 yet (we met that in Chapter 17), and Devel. Devel is a nice example of a project that's partly ready: the Devel module itself declares Drupal 12, but its Devel Generate submodule doesn't. For those, there's nothing for a site builder to fix: we wait for a release, or we help (Chapter 24). Upgrade Status can also scan each module's code (select the projects, then **Scan selected**) and list what would break, line by line. That list is for the module's maintainers, and it's mostly a sign of how much work is left.
+**Drupal core** is fine: the upgrade needs 11.3.0 or later. So is the **database**, where Drupal 12 asks for MariaDB 10.11 or newer.
 
-Under **Remove**, it lists projects that are on the server but not installed: "Why invest in updating them to be compatible if you are not using them?" On our site that's Chaos Tools, and three core themes, Stable 9, Stark and Starterkit. Upgrade Status calls those three "Custom theme", which they aren't: they're Drupal 11's own, and they go away with Drupal 11's code when you upgrade. Chaos Tools is a different story. Pathauto runs without it, but Pathauto's Composer file still asks for it (`ddev composer why drupal/ctools` tells you so), so we can't remove it ourselves. It goes when Pathauto stops asking for it. Upgrade Status's advice is good, but it's advice: check before you remove anything.
+Then the projects, sorted by what to do with them. Each contributed module either declares that it supports Drupal 12, or it doesn't yet. Seven of ours do, and there's **nothing to do** for those. The other two are under **Collaborate with maintainers**: Simple XML Sitemap, which has no release for Drupal 12 while we write this (we met that in Chapter 17), and Devel. For those, there's nothing for a site builder to fix: we wait for a release, or we help (Chapter 24). Upgrade Status can also scan each module's code and list what would break, line by line. That list is for the module's maintainers, and it's mostly a sign of how much work is left.
+
+Further down is a list of Drush commands that stop working with Drush 15, the next version. You can skip it for now; it's for people who have put Drush commands in scripts.
 
 ### The upgrade itself
+
+One thing at a time, with a snapshot and a copy of the Composer files before each step, as before. We ran these steps on our Drupal 11 site on 20 December 2026.
+
+**1. PHP first.** On DDEV, changing PHP is two commands. On a live server, ask the host. Drupal 11 runs on PHP 8.5 too, so switch, check that the site still works, and only then go on:
+
+```bash
+ddev config --php-version=8.5
+ddev restart
+```
+
+**2. The newest Drupal 11.** The same commands as for any core update. This one brings more database updates than a patch release, because 11.5 is a new minor version:
+
+```bash
+ddev composer update "drupal/core-*" --with-all-dependencies
+ddev drush updatedb
+ddev drush cache:rebuild
+```
+
+**3. Uninstall what isn't coming along.** Devel and Upgrade Status are development tools. They've done their job, and neither has to work on Drupal 12 for our site to upgrade:
+
+```bash
+ddev drush pm:uninstall devel_generate devel upgrade_status
+ddev composer remove --dev drupal/devel drupal/upgrade_status
+```
+
+The same goes for **Claro**, Drupal 11's earlier administration theme. It isn't part of Drupal 12's core anymore, and our site doesn't use it, because its administration theme is Default Admin. Uninstall it on **Appearance**. If your site does use Claro, change the administration theme to Default Admin first, at the bottom of the same page.
+
+**4. Tell Composer what we want.** Three things change in `composer.json`: core goes to version 12, Olivero becomes a project of its own, and two packages need a development version. We change the list first, with `--no-update`, so that Composer works it all out together in the next step:
+
+```bash
+ddev composer config minimum-stability dev
+ddev composer require --no-update "drupal/core-recommended:^12" \
+  "drupal/core-composer-scaffold:^12" "drupal/core-project-message:^12" \
+  "drupal/core-recipe-unpack:^12"
+ddev composer require --no-update drupal/olivero
+ddev composer require --no-update drush/drush:14.x-dev drupal/simple_sitemap:5.x-dev
+```
+
+**Olivero** is the one that surprises people. Like Claro, it left core in Drupal 12 (that's why Chapter 4 downloaded it). Our visitors see the site in Olivero, so without that line the theme would be gone after the upgrade. We left it out on our first try, and the upgrade stopped halfway: the code was Drupal 12, and `drush updatedb` refused to run, because two installed themes, Olivero and Claro, weren't there anymore.
+
+The development versions are fine for our test site. On a live site, this is the moment to decide to wait: if a module you can't do without has no Drupal 12 release, stay on 11.5, which is supported until December 2028.
+
+**5. Upgrade.**
+
+```bash
+ddev composer update --with-all-dependencies
+ddev drush updatedb
+ddev drush cache:rebuild
+```
+
+If Composer answers "Your requirements could not be resolved to an installable set of packages", nothing has changed yet. Read the first lines: they name the module that asks for Drupal 11. Update it, wait for it, or remove it, and try again.
+
+**6. Check.** Look at **Reports** > **Status report**, then **Available updates**, and click through the pages that matter. On our site the status report had no errors, and the pages looked the same as before, which is what you want from a major upgrade. For a site builder, 11.5 and 12 are the same; that's what made it an afternoon's work.
 
 ## Live-site safety basics
 
@@ -478,7 +537,7 @@ In this chapter you learned:
 - What a site is made of (code, database, files), and how to back it up with DDEV snapshots and Drush, and on Drupal CMS with Backup and Migrate.
 - How to update a module and core with Composer, run the database updates, and how Composer refuses to install a release with a known hole.
 - How to update Drupal CMS from the browser, and what unattended updates do.
-- How to check a Drupal 11 site for Drupal 12 with Upgrade Status.
+- How to check a Drupal 11 site for Drupal 12 with Upgrade Status, and how to upgrade it, one step at a time.
 - A short list of habits for keeping a live site safe.
 
 ## Exercises

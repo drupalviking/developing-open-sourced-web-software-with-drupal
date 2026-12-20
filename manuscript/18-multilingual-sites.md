@@ -455,7 +455,7 @@ Canvas Translate can also suggest translations with AI, through a submodule, Can
 >
 > And some that aren't:
 >
-> - **Layout Builder Asymmetric Translation** gives each translation a layout of its own, for when How to join should look different in Spanish. As we write this, it has no release for Drupal 12 yet.
+> - **Layout Builder Asymmetric Translation** gives each translation a layout of its own, for when How to join should look different in Spanish.
 > - **Translation Management Tool** (TMGMT) is for sites with a lot to translate: it sends content to translators or translation services, and back, with jobs and reviews.
 
 ## Summary

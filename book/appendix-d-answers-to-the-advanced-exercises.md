@@ -234,4 +234,4 @@ Search for `arthur`. Under **Coming up**, only *Arthur's Seat by night*; below i
 
 The upcoming hike now shows twice: in **Coming up**, and in the full list. We think that's fine: the first answers "what can I join?", the second "what does the club have?". If it bothers you, you could give the page the opposite filter (dates before `now`), but that leaves out albums and pages too, so it only suits a search for hikes. As in Chapter 13's exercise about the next hike, an attachment and a page are two separate lists, and keeping them apart is up to you.
 
-We tested this on the club's core site (Drupal 12.0.0-beta2, Search API 1.43) on 14 November 2026.
+We tested this on the club's core site (then Drupal 12.0.0-beta2 and Search API 1.43) on 14 November 2026.

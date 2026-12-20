@@ -112,7 +112,7 @@ This book lives in a public Git repository: <https://github.com/drupalviking/dev
 There's one name on the cover, but this book wouldn't exist without many more people. The names in parentheses are the ones they use on drupal.org.
 
 - **Martin Anderson-Clutz** (mandclu) and **Gareth Alexander** (the_g_bomb), who have presented Drupal in a Day together with Hilmar.
-- **Guzman Bellows** (guzmanb), **Jean-Paul Vosmeer** (jean-paul) and **Rachel Lawson** (Rachel Norfolk), who founded the Drupal Open University Initiative together with Hilmar.
+- **Guzman Bellows** (guzmanb), **Jean-Paul Vosmeer** (jean-paul) and **Rachel Lawson** (Rachel Norfolk), who founded the [Drupal Open University Initiative](https://www.drupal.org/project/open_university) together with Hilmar.
 - **Everyone in the initiative**, for all their hard work, with special thanks to **Kwasi Afreh** (kafreh), **Nico Grienauer**, **Norah Schrum** (tekNorah) and **Fei Lauren** for what they've done for Drupal in a Day.
 - **The photographers** who share their pictures of Edinburgh and the hills around it on Wikimedia Commons, so that our club has something to show.
 - **The Drupal community**, who write the software, answer the questions, and make newcomers feel at home.

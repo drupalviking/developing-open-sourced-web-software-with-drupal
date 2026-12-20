@@ -109,8 +109,20 @@ The book is built so that this is possible. Screenshots are taken by a script fr
 
 This book lives in a public Git repository: <https://github.com/drupalviking/developing-open-sourced-web-software-with-drupal>. If you find a mistake, a screen that has changed, or an explanation that didn't work for you, please open an issue there, or, even better, send a pull request with the fix. That's how open source works, and it's how this book will stay current. Come for the code, stay for the community!
 
+## Acknowledgments
+
+There's one name on the cover, but this book wouldn't exist without many more people. The names in parentheses are the ones they use on drupal.org.
+
+- **Martin Anderson-Clutz** (mandclu) and **Gareth Alexander** (the_g_bomb), who have presented Drupal in a Day together with Hilmar.
+- **Guzman Bellows** (guzmanb), **Jean-Paul Vosmeer** (jean-paul) and **Rachel Lawson** (Rachel Norfolk), who founded the Drupal Open University Initiative together with Hilmar.
+- **Everyone in the initiative**, for all their hard work, with special thanks to **Kwasi Afreh** (kafreh), **Nico Grienauer**, **Norah Schrum** (tekNorah) and **Fei Lauren** for what they've done for Drupal in a Day.
+- **The photographers** who share their pictures of Edinburgh and the hills around it on Wikimedia Commons, so that our club has something to show.
+- **The Drupal community**, who write the software, answer the questions, and make newcomers feel at home.
+
+And if your name should be here and isn't: that's Hilmar's memory, not your work. Tell us, and we'll put it right in the next version.
+
+%% Author: you said you're forgetting someone. Reviewers? einardarri (fixed the image markup, November 2025)? %%
+
 ## Buy the author a coffee
 
 This book is free to read, share and teach from, and you don't owe anyone anything for it. But writing it, and keeping it up to date with Drupal, takes many evenings. If it helped you, and you'd like to say thanks, you can buy Hilmar a coffee at <https://ko-fi.com/drupalviking>. It's very much appreciated! And if you can't, telling someone else about the book helps just as much.
-
-%% Author: add acknowledgments here (Drupal in a Day co-presenters, reviewers, contributors)? %%

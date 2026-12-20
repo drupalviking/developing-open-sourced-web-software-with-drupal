@@ -14,7 +14,7 @@ Read this first when picking the work up in a new session.
 - **Waiting for the author:**
   - Post the core issue about purged field schema data (draft and patch in `~/websites/open-university/drupal-core-dev/`; core takes a merge request from the issue fork, not a patch file). Then replace `NNNNNNN` in Chapter 24 (two places), and delete `drupal-core-dev` (`ddev delete -O drupal-core-dev`, then the folder).
   - Two screenshots from drupal.org, taken by hand (it shows our script a CAPTCHA): `24-issue.png` (the issue page) and `24-queue.png` (Pathauto's queue filtered by Needs review). Their places are `%%` notes in Chapter 24.
-  - Chapter 3: memories of the move from Drupal 7 to 8 (`%%`). Appendix B: the new section "How Drupal's code has changed". The Preface: acknowledgments, and the Drupal in a Day co-presenters (also a `%%` in Chapter 22).
+  - Chapter 3: memories of the move from Drupal 7 to 8 (`%%`). Appendix B: the new section "How Drupal's code has changed". The Preface's Acknowledgments: anyone missing?
   - The other `%%` notes: `grep -c "%%" manuscript/*.md` lists the chapters that still have some.
 - **Waiting for Drupal 12.0.0** (week of 7 December 2026): Chapter 20's upgrade section on `lens-and-trail-d11` (snapshot `ch20-start`); Chapter 4's installer walk-through; the README's "Check before publication" (among others Drush, Config Split, and the Drupal 12 releases of Webform, Registration, Group, Simplenews and Commerce in Chapter 22).
 - **Candidates for the next session** (from the Backlog): Appendix A in the book's voice; marking and answering advanced exercises in Chapters 1 to 12; the teachers' kit (`slides/` doesn't exist yet).
@@ -243,7 +243,7 @@ Ideas that have no chapter yet, or are waiting for one.
 
 - **Chapter 20, the major upgrade** (the author, 2026-11-07: "Only prepare now"). When Drupal 12.0.0 is out (week of 7 December 2026), write *The upgrade itself* on `lens-and-trail-d11` from snapshot `ch20-start`: PHP 8.5, 11.4 to 11.5, then 12.0 (constraints to `^12`, `composer update "drupal/core-*" -W`, `updatedb`), Upgrade Status along the way, and what to do with modules without Drupal 12 releases (Pathauto, Redirect and Simple XML Sitemap as of 2026-11-07). Add its screenshots to `safe20_d11_steps`.
 
-- **Name the Drupal in a Day co-presenters** (the author, 2026-11-07: later): in Chapter 24's Meeting people ("This book grew out of it", a `%%` note) and the Preface's acknowledgments. The Arthur's Seat joke in Chapter 24 stays (the author).
+- ~~**Name the Drupal in a Day co-presenters**~~ Done (2026-12-20), in Chapter 24 and in the Preface's new Acknowledgments. The author is still thinking about who's missing (a `%%` note there). The Arthur's Seat joke in Chapter 24 stays (the author).
 - ~~**"I" becomes "we" everywhere** (the author, 2026-11-06).~~ Done (2026-11-07, on `chore/i-to-we`; see History).
 - **Appendix A in the book's voice** (the author, 2026-11-07: "another time"). The Xdebug introduction is rewritten; the rest is still the old draft style: about ten tone words ("very easy", "just", "easily"), "therefor", and the Conclusion's "Drupalviking … the tool he uses" (ask the author: "we", the name, or as it is). Rewrite it the way Chapter 1 was rewritten.
 

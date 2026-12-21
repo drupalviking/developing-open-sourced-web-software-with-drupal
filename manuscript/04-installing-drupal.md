@@ -194,7 +194,11 @@ The administration pages keep **Default Admin**: Drupal has two themes at a time
 
 > **On Drupal 11:** Olivero is part of core, and the Standard profile already set it as the default theme. Skip this section.
 
-%% Mercury, Drupal CMS's theme, was to replace Olivero here once it had a stable Drupal 12 release. It has one now (1.0.6, which needs Canvas, also ready for Drupal 12): the author's decision (see the backlog). %%
+> **Why Olivero, and not something newer?** Drupal 12 is the first version that doesn't come with a finished theme for visitors: Olivero left core and became a project of its own, which is why we downloaded it with Composer. Drupal CMS has a newer theme, **Mercury**, which you'll meet later in this chapter, so why don't we use it here too? Mercury is built for Drupal Canvas, the page builder we look at in Chapter 8, and it needs Canvas installed to work at all. On the core site we want to learn how Drupal itself puts a page together first, with Layout Builder in Chapter 8 and the regions and blocks of Chapter 14, and Olivero does that without bringing in a page builder on the first day. It's also well tested, it's accessible, and you'll find it in countless tutorials, because it was core's theme for years.
+>
+> This may change. Drupal is still working out how Canvas, Layout Builder and the block layout fit together, and Mercury is a young theme. When that's settled, a later edition of this book may switch to Mercury, or whatever comes next. If you're reading this box, you have a version of the book from before that decision (December 2026), and Olivero works fine for everything in it.
+
+%% Author's decision, 2026-12-21: stay with Olivero for now, and say why (see the backlog, "Mercury instead of Olivero"). Drop or rewrite this box when the decision changes. %%
 
 ### Logging in again
 

@@ -327,7 +327,7 @@ Install **Canvas Translate** on **Extend**, with the four modules (it needs Lang
 >
 > We install the modules one by one in this chapter, so that you see what each of them does, and so that Drupal CMS works the same as core. The add-on is a good choice for your next multilingual site, once you know what it does for you. If you install it on the club's site instead, the Content language and translation page won't look like Figure 18.29: it's the same settings, on a different page.
 
-%% The Multilingual recipe (`drupal/drupal_cms_multilingual` 2.2.9, checked 2026-11-14 from its recipe.yml and the two modules' READMEs) has not been tried on the test site. Try it once, and add a screenshot of the checklist if the author wants one. %%
+%% The Multilingual recipe (`drupal/drupal_cms_multilingual` 2.2.9, checked 2026-11-14 from its recipe.yml and the two modules' READMEs; 2.3.1 requires the same modules, 2026-12-21) has not been tried on the test site. Try it once, and add a screenshot of the checklist if the author wants one. %%
 
 > **A bug to work around.** As we write this, Canvas Translate stops with "Something went wrong on our end" on a new Drupal CMS site. The cause is a small mistake in the data of Drupal CMS's Basic page template: the heading's link is stored as empty text, and Canvas can't read it. Until it's fixed, remove the empty link with a short script. Save [remove-empty-heading-links.php](../examples/canvas-translate/remove-empty-heading-links.php) in your project folder, and run it:
 >
@@ -337,7 +337,7 @@ Install **Canvas Translate** on **Extend**, with the four modules (it needs Lang
 >
 > It changes nothing on the page: the heading had no link.
 
-%% Canvas 1.12.0 (Drupal CMS 2.2.8, and still in 2.2.9's `drupal_cms_starter` recipe on 2026-11-14): `ComponentInputsTranslatablesExtractor::extractTranslatables(): Argument #2 ($config_data) must be of type array, string given`, because node.page.full's Mercury Heading has `"url": ""`. No issue found in the Canvas or Canvas Translate queues (2026-11-06). See the PROJECT-LOG backlog: open an issue, link it here, and drop this box when it's fixed. %%
+%% Canvas 1.12.0 (Drupal CMS 2.2.8, and still in 2.2.9's `drupal_cms_starter` recipe on 2026-11-14): `ComponentInputsTranslatablesExtractor::extractTranslatables(): Argument #2 ($config_data) must be of type array, string given`, because node.page.full's Mercury Heading has `"url": ""`. Still there on 2026-12-21, on a new Drupal CMS 2.3.1 site with Canvas 1.14.2 and Canvas Translate 1.0.0-beta2 (the dashboard's `/canvas-translate/api/items` answers 500; after the script it lists the pages and templates). No issue found in the Canvas or Canvas Translate queues (2026-11-06, again 2026-12-21). See the PROJECT-LOG backlog: open an issue, link it here, and drop this box when it's fixed. %%
 
 
 ### The language switcher, in the page template

@@ -30,63 +30,15 @@ drupal.org's [Contributor guide](https://www.drupal.org/community/contributor-gu
 > - **The DA**: the Drupal Association (Chapter 2).
 > - **A camp**: a DrupalCamp, a local or regional conference.
 
-## How an issue works: a story from this book
+## How an issue works: two stories from this book
 
-Every change to Drupal, from a typo in a help text to a new feature, starts as an **issue**: a page on drupal.org that describes a problem, where people discuss it, propose a fix, and test it. Each project, core included, has its own list of issues, its **issue queue**. Here's how one of them came to be, while we were writing this book.
+Every change to Drupal, from a typo in a help text to a new feature, starts as an **issue**: a page on drupal.org that describes a problem, where people discuss it, propose a fix, and test it. Each project, core included, has its own list of issues, its **issue queue**. Here are two that came out of writing this book.
 
-### Something isn't right
+### One bug, two fixes
 
-While we retook the screenshots for Chapter 15, our script deleted the user fields *Camera* and *About me*, and made them again, with the same names. A few days later, the club's Status report showed an error we hadn't seen before: **Entity/field definitions: Mismatched entity and/or field definitions**, with "The user.field_camera field needs to be updated." Nothing on the site was broken. The fields worked, the data was there. But an error on the Status report is an error, and Chapter 20 told you not to ignore them.
+The first story goes all the way, from a crash to a fix in Drupal, and it shows the newer way many Drupal projects work now. It had more bumps than we expected, too. We've left them all in, because they're part of how it goes.
 
-### Search first
-
-The first rule on drupal.org is to search the queue before you report anything: the chances are that someone has seen it before you. We searched Drupal core's queue for the message. There were many issues with it, because it can have many causes, and one that looked like ours: an issue from 2016 about deleting a field and making a new one with the same name. It was fixed, though: it was about the field's *data*, and our data was fine. Ours was something else.
-
-So we tried to make it happen again, on purpose, on a fresh copy of the newest development version of Drupal core (the second rule: check that the problem is still there in the newest code). Add a field, give it a value, delete the field, make a new one with the same name, run cron. The error came back every time. That's the most valuable thing a bug report can have: **steps to reproduce**, a recipe anyone can follow to see the problem for themselves.
-
-### Find the cause, if you can
-
-Deleting a field that has data doesn't remove the data at once: Drupal keeps it until cron cleans it up, a little at a time. When it finally cleaned up the old *Camera* field, it also threw away a small record that Drupal keeps about each field's database table, and by then that record belonged to the new *Camera* field. Hence the error.
-
-That part took a developer, and you don't need it to report a bug: a clear report with steps to reproduce is a real contribution on its own. But since we had found the cause, we wrote a fix (a few lines), and a test: a small program that runs the steps and checks that the record is still there afterwards. The test fails without the fix and passes with it, which is how the people who look after core know the fix does what it says.
-
-### Write it up
-
-A good issue has a clear title, and a summary that a stranger can follow. Drupal core's issues use the same headings, and ours had them all:
-
-- **Problem/Motivation**: what goes wrong, and why it matters.
-- **Steps to reproduce**: the recipe.
-- **Proposed resolution**: what we think should change.
-- **Remaining tasks**: what's left to do, such as a review, or a decision about sites that already have the error.
-- Changes to the **user interface**, the **API** (what other code relies on) and the **data model**: none, in our case.
-
-We posted it as [issue #NNNNNNN](https://www.drupal.org/project/drupal/issues/NNNNNNN), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016.
-
-### What happens next
-
-An issue moves through **statuses**, which you can see at the top of every issue, and filter by in every queue:
-
-1. **Active**: reported, nobody has proposed a fix yet.
-2. **Needs review**: there's a proposed fix, and it needs someone to look at it and test it. That's where ours started.
-3. **Needs work**: someone looked, and something needs changing. Issues go back and forth between these two, often several times. It's normal, and nobody takes it personally.
-4. **Reviewed & tested by the community** (RTBC): someone other than the author has tested it and is happy with it.
-5. **Fixed**: a core committer (Chapter 2) has accepted it into Drupal. Two weeks later it becomes **Closed (fixed)**.
-
-There are other endings too: **Closed (duplicate)** if it was reported before, **Closed (works as designed)** if it isn't a bug after all, **Postponed** if it waits for something else. None of them is a failure: they all save somebody's time.
-
-This can take days or years, depending on how many people care about the issue and how risky the change is. When it's fixed, everyone who helped gets **credit** on drupal.org (Chapter 2): not only whoever wrote the code, but the people who reported it, tested it, and commented usefully. 
-
-> **Note:** Security holes are the one exception to "report it in the queue". Never post them in public: report them to the security team, which works in private until a fix is out (Chapter 20).
-
-> **Try it:** Look at a queue. Go to the Pathauto project page (Chapter 17), and select **All issues** in the box on the right. You'll see the queue, with a filter at the top. Set **Status** to **Needs review**, and open one of the issues. Read the summary and the comments: what's the problem, who proposed the fix, and what did the reviewers say?
->
-> 
-
-### A second story: one bug, two fixes
-
-The first story stops where most stories start: with a report, waiting for someone. Here's one that went further, from a crash to a fix in Drupal, and it shows the newer way many Drupal projects work now. It had more bumps than we expected, too. We've left them all in, because they're part of how it goes.
-
-**A crash in Chapter 18.** In Chapter 18, Canvas Translate stopped with "Something went wrong on our end" on a new Drupal CMS site. The site's log (Chapter 20) had the real message: a *TypeError*, PHP's way of saying that a piece of code got a different kind of value from the one it expected. The cause was tiny. One of the page templates that come with Drupal CMS has a Heading with an optional link, and the template stores the empty link as empty text (`''`) instead of leaving it out. Canvas expects a link to be a small bundle of values, an address and its options, not text, and the code that gathers the texts to translate crashed on it. We searched the Canvas and Canvas Translate queues, found nothing, and gave Chapter 18 a workaround: a short script that removes the empty link. Then we moved on to the next chapter, as you do when you're writing a book.
+**A crash in Chapter 18.** In Chapter 18, Canvas Translate stopped with "Something went wrong on our end" on a new Drupal CMS site. The site's log (Chapter 20) had the real message: a *TypeError*, PHP's way of saying that a piece of code got a different kind of value from the one it expected. The cause was tiny. Drupal CMS comes with a page template for its **Utility page** content type, with a Heading at the top. The Heading has an optional link, and the template stores the empty link as empty text (`''`) instead of leaving it out. Canvas expects a link to be a small bundle of values, an address and its options, not text, and the code that gathers the texts to translate crashed on it. We searched the Canvas and Canvas Translate queues, found nothing, and gave Chapter 18 a workaround: a short script that removes the empty link. Then we moved on to the next chapter, as you do when you're writing a book.
 
 **Two projects, two fixes.** Six weeks later, while we moved the book to the December releases, we checked again: still there. This time we decided to fix it instead of working around it. The bug sits between two projects, and each could fix its half:
 
@@ -110,6 +62,50 @@ Both are worth doing, so we wrote two issues, one in each queue, and linked them
 The Canvas fix is a change to code that many sites run, and as we write, it's waiting for review. That's normal: someone has to read it and test it, perhaps ask for changes, and the Canvas team decides when it's ready. Until a Canvas release has it, Chapter 18 keeps its workaround. 
 
 **What it took.** Look at what we did: we noticed something wrong, searched, read the log, described the problem so a stranger could follow it, tested, read the documentation, rewrote our work when the rules had changed, and read a failed pipeline. Only one of those was writing code, and an AI did a lot of that part. Everything else is what this chapter is about, and you can do all of it.
+
+### A second story: a bug in Drupal core
+
+The second story is at an earlier stage: a report with a fix, waiting for someone to review it. It's also a good example of what a bug report needs.
+
+**Something isn't right.** While we retook the screenshots for Chapter 15, our script deleted the user fields *Camera* and *About me*, and made them again, with the same names. A few days later, the club's Status report showed an error we hadn't seen before: **Entity/field definitions: Mismatched entity and/or field definitions**, with "The user.field_camera field needs to be updated." Nothing on the site was broken. The fields worked, the data was there. But an error on the Status report is an error, and Chapter 20 told you not to ignore them.
+
+**Search first.** The first rule on drupal.org is to search the queue before you report anything: the chances are that someone has seen it before you. We searched Drupal core's queue for the message. There were many issues with it, because it can have many causes, and one that looked like ours: an issue from 2016 about deleting a field and making a new one with the same name. It was fixed, though: it was about the field's *data*, and our data was fine. Ours was something else.
+
+So we tried to make it happen again, on purpose, on a fresh copy of the newest development version of Drupal core (the second rule: check that the problem is still there in the newest code). Add a field, give it a value, delete the field, make a new one with the same name, run cron. The error came back every time. That's the most valuable thing a bug report can have: **steps to reproduce**, a recipe anyone can follow to see the problem for themselves.
+
+**Find the cause, if you can.** Deleting a field that has data doesn't remove the data at once: Drupal keeps it until cron cleans it up, a little at a time. When it finally cleaned up the old *Camera* field, it also threw away a small record that Drupal keeps about each field's database table, and by then that record belonged to the new *Camera* field. Hence the error.
+
+That part took a developer, and you don't need it to report a bug: a clear report with steps to reproduce is a real contribution on its own. But since we had found the cause, we wrote a fix (a few lines), and a test that runs the steps and checks that the record is still there afterwards. The test fails without the fix and passes with it, which is how the people who look after core know the fix does what it says.
+
+**Write it up.** A good issue has a clear title, and a summary that a stranger can follow. Drupal core's issues use the same headings, and ours had them all:
+
+- **Problem/Motivation**: what goes wrong, and why it matters.
+- **Steps to reproduce**: the recipe.
+- **Proposed resolution**: what we think should change.
+- **Remaining tasks**: what's left to do, such as a review, or a decision about sites that already have the error.
+- Changes to the **user interface**, the **API** (what other code relies on) and the **data model**: none, in our case.
+
+We posted it as [issue #NNNNNNN](https://www.drupal.org/project/drupal/issues/NNNNNNN), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016.
+
+### What happens next
+
+An issue moves through **statuses**, which you can see at the top of every issue, and filter by in every queue:
+
+1. **Active**: reported, nobody has proposed a fix yet.
+2. **Needs review**: there's a proposed fix, and it needs someone to look at it and test it. That's where our core issue started.
+3. **Needs work**: someone looked, and something needs changing. Issues go back and forth between these two, often several times. It's normal, and nobody takes it personally.
+4. **Reviewed & tested by the community** (RTBC): someone other than the author has tested it and is happy with it.
+5. **Fixed**: a core committer (Chapter 2) has accepted it into Drupal. Two weeks later it becomes **Closed (fixed)**.
+
+There are other endings too: **Closed (duplicate)** if it was reported before, **Closed (works as designed)** if it isn't a bug after all, **Postponed** if it waits for something else. None of them is a failure: they all save somebody's time.
+
+This can take days or years, depending on how many people care about the issue and how risky the change is. When it's fixed, everyone who helped gets **credit** on drupal.org (Chapter 2): not only whoever wrote the code, but the people who reported it, tested it, and commented usefully. 
+
+> **Note:** Security holes are the one exception to "report it in the queue". Never post them in public: report them to the security team, which works in private until a fix is out (Chapter 20).
+
+> **Try it:** Look at a queue. Go to the Pathauto project page (Chapter 17), and select **All issues** in the box on the right. You'll see the queue, with a filter at the top. Set **Status** to **Needs review**, and open one of the issues. Read the summary and the comments: what's the problem, who proposed the fix, and what did the reviewers say?
+>
+> 
 
 ### Your first contribution
 

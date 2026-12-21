@@ -325,7 +325,7 @@ Install **Canvas Translate** on **Extend**, with the four modules (it needs Lang
 >
 > We install the modules one by one in this chapter, so that you see what each of them does, and so that Drupal CMS works the same as core. The add-on is a good choice for your next multilingual site, once you know what it does for you. If you install it on the club's site instead, the Content language and translation page won't look like Figure 18.29: it's the same settings, on a different page.
 
-> **A bug to work around.** As we write this, Canvas Translate stops with "Something went wrong on our end" on a new Drupal CMS site. The cause is a small mistake in the data of Drupal CMS's Basic page template: the heading's link is stored as empty text, and Canvas can't read it. Until it's fixed, remove the empty link with a short script. Save [remove-empty-heading-links.php](../examples/canvas-translate/remove-empty-heading-links.php) in your project folder, and run it:
+> **A bug to work around.** As we write this, Canvas Translate stops with "Something went wrong on our end" on a new Drupal CMS site. The cause is a small mistake in the data of Drupal CMS's Utility page template: the heading's link is stored as empty text, and Canvas can't read it. Until it's fixed, remove the empty link with a short script. Save [remove-empty-heading-links.php](../examples/canvas-translate/remove-empty-heading-links.php) in your project folder, and run it:
 >
 > ```
 > ddev drush php:script remove-empty-heading-links.php

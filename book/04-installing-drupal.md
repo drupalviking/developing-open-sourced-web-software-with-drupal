@@ -81,6 +81,8 @@ Every site you build with DDEV lives in its own folder, and DDEV calls it a *pro
 
    Why two commands? As we write this, no finished release of Drush has the `drush` command and works with Drupal 12, so we use a *development version*, the code its maintainers are working on. The first command tells Composer that development versions are allowed on this site; Composer still picks a finished release whenever there is one. Appendix B explains both.
 
+   > **Drush, meet `dr`:** Drupal is getting a command-line tool of its own. Since Drupal 11.4, core comes with a command called `dr`, and the next version of Drush, Drush 15, moves over to it: there's no `drush` command anymore, and `ddev drush cache:rebuild` becomes `ddev dr cache:rebuild`. Yes, a new way of doing things, once again. ;-) Don't worry about it for now: as we write this, Drush 15 is a release candidate, `dr` is marked experimental, and some of the commands we use in this book haven't moved over yet, so we stay with `drush` all the way through. When you meet `dr` in newer tutorials, it's mostly the same commands with a shorter name in front. Appendix B has a little more on it.
+
 > **On Drupal 11:** use `--project-type=drupal11` in step 2, `drupal/recommended-project:^11` in step 4, and only `ddev composer require drush/drush` in step 5. Everything else is the same.
 
 We now have all of Drupal's files, but no website yet: Drupal still has to create its database tables and its first user. That's the installer's job.

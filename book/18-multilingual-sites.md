@@ -332,6 +332,8 @@ Install **Canvas Translate** on **Extend**, with the four modules (it needs Lang
 > ```
 >
 > It changes nothing on the page: the heading had no link.
+>
+> We've reported the bug, to Canvas as [issue #3592580](https://git.drupalcode.org/project/canvas/-/work_items/3592580) and to Drupal CMS, and proposed a fix to both. Chapter 24 tells the story.
 
 ### The language switcher, in the page template
 

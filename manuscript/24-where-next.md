@@ -2,7 +2,7 @@
 
 Twenty-three chapters ago, Lens & Trail was an idea: a small club in Edinburgh that wanted a place for its hikes and its photos. Now it has a site, in two languages, with hikes, albums, news, members, roles, nice addresses, a search box, backups, and a plan for going live. And you built it.
 
-This last chapter has no new screens on the club's site. It's about what comes after the book: the people behind Drupal, and how you can be one of them. Chapter 2 told you who makes Drupal. Here we show you how you can take part, even if you never write a line of code, with a real example from the writing of this book. Then we look at where to learn more, where Drupal skills can take you, and what the club could build next.
+This last chapter has no new screens on the club's site. It's about what comes after the book: the people behind Drupal, and how you can be one of them. Chapter 2 told you who makes Drupal. Here we show you how you can take part, even if you never write a line of code, with two real examples from the writing of this book. Then we look at where to learn more, where Drupal skills can take you, and what the club could build next.
 
 ## You're already part of it
 
@@ -83,6 +83,35 @@ This can take days or years, depending on how many people care about the issue a
 > **Try it:** Look at a queue. Go to the Pathauto project page (Chapter 17), and select **All issues** in the box on the right. You'll see the queue, with a filter at the top. Set **Status** to **Needs review**, and open one of the issues. Read the summary and the comments: what's the problem, who proposed the fix, and what did the reviewers say?
 >
 > %% For the author: a screenshot of Pathauto's queue filtered by Needs review (images/24-queue.png), taken by hand. %%
+
+### A second story: one bug, two fixes
+
+The first story stops where most stories start: with a report, waiting for someone. Here's one that went further, from a crash to a fix in Drupal, and it shows the newer way many Drupal projects work now. It had more bumps than we expected, too. We've left them all in, because they're part of how it goes.
+
+**A crash in Chapter 18.** In Chapter 18, Canvas Translate stopped with "Something went wrong on our end" on a new Drupal CMS site. The site's log (Chapter 20) had the real message: a *TypeError*, PHP's way of saying that a piece of code got a different kind of value from the one it expected. The cause was tiny. One of the page templates that come with Drupal CMS has a Heading with an optional link, and the template stores the empty link as empty text (`''`) instead of leaving it out. Canvas expects a link to be a small bundle of values, an address and its options, not text, and the code that gathers the texts to translate crashed on it. We searched the Canvas and Canvas Translate queues, found nothing, and gave Chapter 18 a workaround: a short script that removes the empty link. Then we moved on to the next chapter, as you do when you're writing a book.
+
+**Two projects, two fixes.** Six weeks later, while we moved the book to the December releases, we checked again: still there. This time we decided to fix it instead of working around it. The bug sits between two projects, and each could fix its half:
+
+- **Drupal CMS** could stop storing the empty link. That helps every new site, but not the sites that are already installed.
+- **Canvas** could treat empty text where it expects a link as "no link", the way it already treats a link that's missing. That helps every site, old and new.
+
+Both are worth doing, so we wrote two issues, one in each queue, and linked them to each other. On the way we found two Canvas issues about empty links that looked related. We read them, saw that they were about other parts of the code, and mentioned them in ours anyway, so the maintainers wouldn't have to wonder.
+
+**With an AI, and saying so.** Claude, the AI assistant that helps with this book (the Preface tells you how), did much of the technical work. It traced the crash to the exact line in Canvas, wrote both fixes, and wrote a **test** for Canvas: a small program that builds a template with the empty link and checks that nothing crashes. It ran the test with the fix and without it (without it, the test fails, as it should), ran Canvas's other translation tests, and installed a new Drupal CMS site from the corrected template to check the Drupal CMS fix. Then Hilmar went through it all again on his own computer, step by step: install, watch it fail, apply the fix, watch it work. The projects ask you to say when you've used AI: the issues in these queues have a section for it, **AI disclosure**, and Canvas's merge requests have a line for it. We filled in both. An AI can write a fix, but a person has to understand it, test it, and answer for it in the issue.
+
+**No more patches.** Our drafts ended with patch files, the way fixes were shared on drupal.org for twenty years. Hilmar spotted the catch: the Canvas and Drupal CMS queues have moved to **GitLab**, on git.drupalcode.org, where an issue is called a **work item**, and fixes come as **merge requests** (Appendix C shows you what one looks like from the outside). A merge request needs somewhere to live: an **issue fork**, a copy of the project's code that belongs to the issue, where everyone working on the issue can add their changes. So the drafts were rewritten.
+
+**Where's the button?** The drupal.org documentation we found said to select **Create issue fork** on the issue. There was no such button. On GitLab, a bot, **DrupalBot**, posts the first comment on every issue, with a link to a page on drupal.org where you create the fork (writing `/do:fork` as a comment does the same). Documentation lags behind changes like this one, and fixing it is one of the ways you can help.
+
+**A bug in the way of the bug.** To try the fixes himself, Hilmar installed a new Drupal CMS site, and the installation stopped: `"gin_toolbar" is not a known module or theme`. That had nothing to do with us. A new release of the Gin admin theme no longer brought along a module that Drupal CMS expected to come with it. One extra Composer command got us past it, and Drupal CMS fixed it the same day, in its 2.3.2 release. Our own step-by-step instructions had two mistakes in them as well, which Hilmar found by following them. Open source moves fast, sometimes in several directions at once.
+
+**The robots' verdict.** Hilmar posted both issues and opened the two merge requests. Every merge request starts a **pipeline**: the project's automatic checks, which run on drupal.org's servers, test the change on several versions of Drupal, and check the code's style. Canvas's pipeline said no. One of its checks, **PHPStan**, reads code for mistakes in the kinds of values it passes around, and it found one in our new test, of all places. A one-line change in a second commit fixed it. (The merge request's description had a stray line in it that turned half of it into code, too. Hilmar edited it.) Then the pipeline failed again, this time in the tests on Drupal 12. We read the logs: every failure came from another module that Canvas uses in its tests, which doesn't work with Drupal 12 yet, and the other Canvas merge requests that week failed in exactly the same way. Our own test passed everywhere it ran. Not every red cross is yours, but the only way to know is to read the log.
+
+**Twenty-two minutes.** Hilmar posted the Drupal CMS issue at 14:38 (UTC), and opened its merge request at 14:49. At 15:00, Adam G-H (phenaproxima on drupal.org), one of the people who look after Drupal CMS, had merged it and closed the issue. It goes out in the next Drupal CMS release, so new sites won't get the empty link.
+
+The Canvas fix is a change to code that many sites run, and as we write, it's waiting for review. That's normal: someone has to read it and test it, perhaps ask for changes, and the Canvas team decides when it's ready. Until a Canvas release has it, Chapter 18 keeps its workaround. %% For the author: update this with what happens to Canvas MR !2348 before publication, and drop Chapter 18's workaround once a Canvas release has the fix. %%
+
+**What it took.** Look at what we did: we noticed something wrong, searched, read the log, described the problem so a stranger could follow it, tested, read the documentation, rewrote our work when the rules had changed, and read a failed pipeline. Only one of those was writing code, and an AI did a lot of that part. Everything else is what this chapter is about, and you can do all of it.
 
 ### Your first contribution
 
@@ -176,6 +205,7 @@ In this chapter you learned:
 
 - That contributing to Drupal isn't only code: reporting, testing, documentation, translation, answering questions, and organizing all count.
 - How an issue works, from a report with steps to reproduce to a fix with credit for everyone who helped, and what the statuses mean.
+- How a fix gets into a project that uses GitLab: an issue fork, a merge request, and a pipeline of automatic checks.
 - Where to start: the contributor guide, Novice issues, localize.drupal.org, and Drupal Slack.
 - What events there are, from a meetup to DrupalCon, and why the contribution day is worth going to.
 - What the Drupal Association does, and how to support it.
@@ -196,6 +226,7 @@ In this chapter you learned:
 - drupal.org's [Contributor guide](https://www.drupal.org/community/contributor-guide): ways to help, by task, role and skill.
 - [Issue etiquette](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/issue-etiquette), before you post your first comment.
 - Our issue: [#NNNNNNN](https://www.drupal.org/project/drupal/issues/NNNNNNN), *Purging a deleted field removes the schema data of a new field with the same name*.
+- Our second story: Canvas [#3592580](https://git.drupalcode.org/project/canvas/-/work_items/3592580), *TMGMT extractor crashes with a TypeError when a link input is stored as an empty string*, and Drupal CMS [#3591556](https://git.drupalcode.org/project/drupal_cms/-/work_items/3591556), *Starter's Utility page template stores the heading's link as an empty string, which crashes Canvas Translate*.
 - [localize.drupal.org](https://localize.drupal.org/), for translators.
 - [Drupal Slack](https://www.drupal.org/slack), and how to join.
 - drupal.org's [events](https://www.drupal.org/community/events), and [DrupalCon Edinburgh 2027](https://events.drupal.org/edinburgh2027).

@@ -254,12 +254,12 @@ Drupal CMS is installed the same way, with a different project. We build the clu
 ![Drupal CMS installer, Choose a site template, with Starter selected](images/04-cms-choose-a-site-template.png)
 *Figure 4.7: Choosing a site template*
 
-**Choose a site template.** A *site template* is a ready-made starting point for a particular kind of site: modules, a theme, content types and settings, and sometimes example content, all chosen for that use. There are more than twenty, from **Blank** to templates for a portfolio, an event, a restaurant or a nonprofit, and a few premium (paid) ones from companies. New templates appear all the time, so your list will look different from ours. Site templates are built from recipes, which we look at in Chapter 11. Choose **Starter**, the plainest one that still has a theme, and select **Next**.
+**Choose a site template.** A *site template* is a ready-made starting point for a particular kind of site: modules, a theme, content types and settings, and sometimes example content, all chosen for that use. There are about thirty, from **Blank** to templates for a portfolio, a conference, a cafe or a nonprofit, many of them made by Drupal companies, and the occasional premium (paid) one. New templates appear all the time, so your list will look different from ours. Site templates are built from recipes, which we look at in Chapter 11. Choose **Starter**, the plainest one that still has a theme, and select **Next**.
 
 ![Drupal CMS installer, Create your account, with email, password and time zone](images/04-cms-create-your-account.png)
 *Figure 4.8: Creating the administrator account*
 
-**Create your account.** Notice the difference from core's installer: Drupal CMS asks for an **Email** instead of a username, and you log in with your email address. Type `admin@lens-and-trail-cms.ddev.site` and the password `12345` (the same warning applies). There's no question about the time zone here: Drupal CMS sets one for you, and you can check it under **Configuration** > **Region and language** > **Regional settings**, as we do for the core site in Chapter 5. Select **Finish**.
+**Create your account.** Notice the difference from core's installer: Drupal CMS asks for an **Email** instead of a username, and you log in with your email address. Type `admin@lens-and-trail-cms.ddev.site` and the password `12345` (the same warning applies). There's no question about the time zone here: Drupal CMS takes it from your browser, so it's your own, not necessarily the site's. You can check it under **Configuration** > **Region and language** > **Regional settings**, as we do for the core site in Chapter 5. Select **Finish**.
 
 ![Drupal CMS installing, with a progress bar](images/04-cms-finishing-setup.png)
 *Figure 4.9: Drupal CMS installs the site template*

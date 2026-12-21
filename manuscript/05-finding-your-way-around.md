@@ -169,7 +169,7 @@ From this chapter on, each chapter ends with a section like this one: it does th
 The two settings pages are the same pages on Drupal CMS, in Gin's colors.
 
 1. Go to **Configuration** > **System** > **Basic site settings**. The **Site name** is the one you typed in the installer, `Lens & Trail`. The **Email address** isn't: the installer didn't ask for one, so Drupal CMS used your account's address. Change it to `hello@lens-and-trail-cms.ddev.site`, type the same **Slogan**, `Photos and hikes around Edinburgh`, and select **Save configuration**.
-2. Go to **Configuration** > **Region and language** > **Regional settings**. Set **Default country** to **United Kingdom** and **First day of week** to **Monday**. **Default time zone** is already **London**. Select **Save configuration**.
+2. Go to **Configuration** > **Region and language** > **Regional settings**. Set **Default country** to **United Kingdom** and **First day of week** to **Monday**. Drupal CMS took the **Default time zone** from your browser when you installed it, so set it to **London**, unless you live in the UK, where it already is. Select **Save configuration**.
 
 Now look at the Drupal CMS site in a private window.
 

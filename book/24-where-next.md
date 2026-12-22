@@ -85,7 +85,7 @@ That part took a developer, and you don't need it to report a bug: a clear repor
 - **Remaining tasks**: what's left to do, such as a review, or a decision about sites that already have the error.
 - Changes to the **user interface**, the **API** (what other code relies on) and the **data model**: none, in our case.
 
-We posted it as [issue #NNNNNNN](https://www.drupal.org/project/drupal/issues/NNNNNNN), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016.
+We posted it as [issue #3648796](https://www.drupal.org/project/drupal/issues/3648796), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016.
 
 ### What happens next
 
@@ -217,7 +217,7 @@ In this chapter you learned:
 
 - drupal.org's [Contributor guide](https://www.drupal.org/community/contributor-guide): ways to help, by task, role and skill.
 - [Issue etiquette](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/issue-etiquette), before you post your first comment.
-- Our issue: [#NNNNNNN](https://www.drupal.org/project/drupal/issues/NNNNNNN), *Purging a deleted field removes the schema data of a new field with the same name*.
+- Our issue: [#3648796](https://www.drupal.org/project/drupal/issues/3648796), *Purging a deleted field removes the schema data of a new field with the same name*.
 - Our second story: Canvas [#3592580](https://git.drupalcode.org/project/canvas/-/work_items/3592580), *TMGMT extractor crashes with a TypeError when a link input is stored as an empty string*, and Drupal CMS [#3591556](https://git.drupalcode.org/project/drupal_cms/-/work_items/3591556), *Starter's Utility page template stores the heading's link as an empty string, which crashes Canvas Translate*.
 - [localize.drupal.org](https://localize.drupal.org/), for translators.
 - [Drupal Slack](https://www.drupal.org/slack), and how to join.

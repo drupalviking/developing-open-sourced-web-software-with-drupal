@@ -26,7 +26,7 @@ A theme is a folder of files that turns Drupal's content into pages: templates f
 
 Go to **Appearance** (`/admin/appearance`).
 
-![The Appearance page: under Installed themes, Olivero 2.0.0 (default theme) with a Settings link, and Default Admin 12.0.0-beta2 (administration theme) with Settings and Set as default; under Uninstalled themes, Solo 1.0.39, Solo Sub-theme 1.0.39 and Stark 12.0.0-beta2, each with Install and Install and set as default; and at the bottom, the Administration theme settings](images/16-appearance.png)
+![The Appearance page: under Installed themes, Olivero 2.0.0 (default theme) with a Settings link, and Default Admin 12.0.1 (administration theme) with Settings and Set as default; under Uninstalled theme, Stark 12.0.1, with Install and Install and set as default; and at the bottom, the Administration theme settings](images/16-appearance.png)
 *Figure 16.1: The Appearance page*
 
 The page lists the themes Drupal can find, in two groups:

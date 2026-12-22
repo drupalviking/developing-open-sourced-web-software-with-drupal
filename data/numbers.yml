@@ -26,7 +26,7 @@
 # Options: pick: first|max, stable: true (skip beta, rc...), add: N,
 # format: thousands.
 
-checked: '2026-12-20'
+checked: '2026-12-22'
 
 numbers:
 
@@ -39,7 +39,7 @@ numbers:
       path: 0.latest
 
   drupal_cms_version:
-    value: '2.3.1'
+    value: '2.3.2'
     label: Drupal CMS, newest version (Chapter 3)
     source: https://new.drupal.org/drupal-cms
     fetch:

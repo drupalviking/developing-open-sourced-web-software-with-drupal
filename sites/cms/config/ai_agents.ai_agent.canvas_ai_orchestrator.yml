@@ -4,9 +4,10 @@ status: true
 dependencies:
   module:
     - canvas_ai
+    - canvas_ai_legacy
   enforced:
     module:
-      - canvas_ai
+      - canvas_ai_legacy
 _core:
   default_config_hash: LWpYfpzHQflrfSRWKrJAOcDAAqWDT3dgtpbMZ4Y-xQw
 id: canvas_ai_orchestrator

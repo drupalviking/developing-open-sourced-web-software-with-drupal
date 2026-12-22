@@ -4,3 +4,8 @@ http_client_options:
   timeout: 300
 file_upload_size: 2
 chat_history_max_messages: 10
+main_agent: canvas_agent
+tools:
+  - canvas_component_agent
+  - drupal_canvas_page_agent
+keep_tool_calls_in_history: false

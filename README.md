@@ -85,7 +85,7 @@ Numbers without an automatic source (support dates that haven't been announced, 
 tools/export-sites.sh          # both sites; or: tools/export-sites.sh core|cms
 ```
 
-The sites must be running, in the state the last chapter leaves them in. What's exported, what's left out (users 0 and 1, API keys, Focal Point's crops, which `after-import.php` puts back), and why, is at the top of `tools/export-sites.sh`. *Theming Drupal* pins the commit it builds on, so a new export changes nothing there until it's picked up on purpose.
+The sites must be running, in the state the last chapter leaves them in. What's exported, what's left out (users 0 and 1, API keys, Focal Point's crops and the Spanish texts of Canvas's page template, which `after-import.php` puts back), and why, is at the top of `tools/export-sites.sh`. *Theming Drupal* pins the commit it builds on, so a new export changes nothing there until it's picked up on purpose.
 
 ### Screenshots
 

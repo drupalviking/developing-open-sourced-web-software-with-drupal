@@ -1,0 +1,42 @@
+uuid: 8cc09c3c-07a2-4b02-933b-445b865b8097
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.page_variant.theme_mercury
+id: es.canvas.page_variant.theme_mercury
+config_name: canvas.page_variant.theme_mercury
+source:
+  -
+    key: component_tree.e4410b88-d07a-4d37-9c47-7522c57b23c4.inputs.label
+    text: 'Albums from this hike'
+  -
+    key: component_tree.e4410b88-d07a-4d37-9c47-7522c57b23c4.inputs.views_label
+    text: ''
+  -
+    key: component_tree.aa3884ff-e4d9-40c7-9cb4-576dec126e87.inputs.label
+    text: 'Site branding'
+  -
+    key: component_tree.7b62b82a-e5e9-4f4b-876c-88a28caa6bbb.inputs.label
+    text: 'Main navigation'
+  -
+    key: component_tree.eb3c5c17-79b6-4703-8478-1a042ee8732e.inputs.label
+    text: 'Language switcher'
+  -
+    key: component_tree.fee1ecab-1c6c-468c-9c00-091f07e629a7.inputs.text.value
+    text: '<p><strong>Hikes:</strong> every other Saturday at 9:30.<br><strong>Photo evenings:</strong> the first Thursday of the month at 19:00, in a café in Leith.</p><p><a href="mailto:hello@lens-and-trail-cms.ddev.site">hello@lens-and-trail-cms.ddev.site</a> · Follow us on <a href="https://www.flickr.com/groups/lens-and-trail/">Flickr</a></p>'
+  -
+    key: component_tree.f2e61161-49b0-401e-bd87-a3ff0c7c15ec.inputs.heading_text
+    text: 'Join the club'
+  -
+    key: component_tree.b547ca8a-08d0-480c-8142-cd5d334c3c4b.inputs.text.value
+    text: '<p>New members are always welcome, whether you bring a camera, boots, or both. Membership is £20 a year, £10 for students.</p>'
+  -
+    key: component_tree.4ca952ef-7007-406b-9857-5631f44719a6.inputs.label
+    text: 'How to join'
+  -
+    key: component_tree.4ca952ef-7007-406b-9857-5631f44719a6.inputs.href.uri
+    text: 'internal:/join'
+  -
+    key: component_tree.d12f78a0-2cce-4d7d-a1f1-7aaf9ad92d80.inputs.label
+    text: Footer

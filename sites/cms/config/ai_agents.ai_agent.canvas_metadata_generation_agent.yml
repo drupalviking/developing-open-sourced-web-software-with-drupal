@@ -4,10 +4,10 @@ status: true
 dependencies:
   module:
     - canvas
-    - canvas_ai
+    - canvas_ai_legacy
   enforced:
     module:
-      - canvas_ai
+      - canvas_ai_legacy
 _core:
   default_config_hash: VGE7geesfCuylnQMJcLZKPjpnvTeEmUpkT5jl2p3EDw
 id: canvas_metadata_generation_agent

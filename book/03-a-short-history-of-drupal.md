@@ -141,7 +141,7 @@ As we write this, the newest version of Drupal CMS is 2.3.2. So today there are 
 
 **Drupal 12 was released on 11 December 2026**, the day after **Drupal 11.5**. As with Drupal 9, 10 and 11, the major release is mostly a clean-up: for a site builder, 11.5 and 12 are the same. That's why this book is written for Drupal 12, but works with 11.5 too. Default Admin, experimental in 11.4, is stable in both.
 
-Drupal 10 reached its end of life in the same week, on 9 December 2026: it gets no more security updates. If you have a Drupal 10 site, it's time to move it to 11 or 12. (With Upgrade Status, and the deprecation process, that's an afternoon's work for most sites, not a rebuild.)
+Drupal 10 reached its end of life the same day, 11 December 2026: it gets no more security updates. If you have a Drupal 10 site, it's time to move it to 11 or 12. (With Upgrade Status, and the deprecation process, that's an afternoon's work for most sites, not a rebuild.)
 
 What comes after is decided in public, like everything else in Drupal: in the issue queues on drupal.org, in the strategic initiatives, and in Dries's keynote at every DrupalCon, called the **Driesnote**, where the plans for the coming year are presented. If you want to know where Drupal is going, the most recent Driesnote is the place to start.
 
@@ -158,7 +158,7 @@ The support dates were checked on 22 December 2026; drupal.org has the current o
 | 7 | 5 January 2011 | 5 January 2025 | Fields and entities in core, image styles, the Seven and Bartik themes. The longest-lived Drupal. |
 | 8 | 19 November 2015 | 2 November 2021 | The big rewrite, on Symfony. Views, CKEditor, configuration management and multilingual in core. A new minor release every six months. |
 | 9 | 3 June 2020 | 1 November 2023 | The first easy upgrade: Drupal 8 without the deprecated code. Claro, Olivero, CKEditor 5. |
-| 10 | 15 December 2022 | 9 December 2026 | Claro, Olivero and CKEditor 5 by default. Recipes (10.3). |
+| 10 | 15 December 2022 | 11 December 2026 | Claro, Olivero and CKEditor 5 by default. Recipes (10.3). |
 | 11 | 2 August 2024 | December 2028 | Much faster (11.2, 11.3). Recipes that ask questions, the Navigation side menu, links to your own content in the editor. Default Admin and a leaner Standard installation (11.4). 11.5 is a long-term support release. |
 | 12 | 11 December 2026 | December 2030 | Drupal 11.5 without the deprecated code. |
 

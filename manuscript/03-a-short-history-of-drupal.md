@@ -143,7 +143,7 @@ As we write this, the newest version of Drupal CMS is {{ number:drupal_cms_versi
 
 **Drupal 12 was released on 11 December 2026**, the day after **Drupal 11.5**. As with Drupal 9, 10 and 11, the major release is mostly a clean-up: for a site builder, 11.5 and 12 are the same. That's why this book is written for Drupal 12, but works with 11.5 too. Default Admin, experimental in 11.4, is stable in both.
 
-Drupal 10 reached its end of life in the same week, on 9 December 2026: it gets no more security updates. If you have a Drupal 10 site, it's time to move it to 11 or 12. (With Upgrade Status, and the deprecation process, that's an afternoon's work for most sites, not a rebuild.)
+Drupal 10 reached its end of life the same day, 11 December 2026: it gets no more security updates. If you have a Drupal 10 site, it's time to move it to 11 or 12. (With Upgrade Status, and the deprecation process, that's an afternoon's work for most sites, not a rebuild.)
 
 What comes after is decided in public, like everything else in Drupal: in the issue queues on drupal.org, in the strategic initiatives, and in Dries's keynote at every DrupalCon, called the **Driesnote**, where the plans for the coming year are presented. If you want to know where Drupal is going, the most recent Driesnote is the place to start.
 

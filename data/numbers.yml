@@ -48,8 +48,8 @@ numbers:
       stable: true
 
   drupal10_supported_until:
-    value: '9 December 2026'
-    label: Drupal 10, end of life (Chapter 3, release table)
+    value: '11 December 2026'
+    label: Drupal 10, end of life, the day Drupal 12.0.0 came out; the schedule's table and PSA-2026-12-11 (https://www.drupal.org/psa-2026-12-11), checked 2026-12-22 (Chapter 3, release table)
     source: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
 
   drupal11_supported_until:

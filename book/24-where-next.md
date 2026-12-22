@@ -89,6 +89,11 @@ That part took a developer, and you don't need it to report a bug: a clear repor
 
 Then Hilmar posted it as [issue #3648796](https://www.drupal.org/project/drupal/issues/3648796), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016. He made an issue fork, pushed the fix to it and opened a merge request, and this time the pipeline passed on the first try.
 
+![Our core issue on drupal.org: the title, the summary under its headings, and a box with the status Needs review, the project, version, component, priority and category](images/24-issue.png)
+*Figure 24.1: Our issue in Drupal core's queue*
+
+The box on the right is the issue's metadata. **Needs review** is its status, which we come to next. Under the summary, further down the page, are the issue fork, the merge request and the comments.
+
 ### What happens next
 
 An issue moves through **statuses**, which you can see at the top of every issue, and filter by in every queue:
@@ -105,9 +110,10 @@ This can take days or years, depending on how many people care about the issue a
 
 > **Note:** Security holes are the one exception to "report it in the queue". Never post them in public: report them to the security team, which works in private until a fix is out (Chapter 20).
 
-> **Try it:** Look at a queue. Go to the Pathauto project page (Chapter 17), and select **All issues** in the box on the right. You'll see the queue, with a filter at the top. Set **Status** to **Needs review**, and open one of the issues. Read the summary and the comments: what's the problem, who proposed the fix, and what did the reviewers say?
+> **Try it:** Look at a queue. Go to the Pathauto project page (Chapter 17), and select **All issues** in the box on the right. You'll see the queue, with a filter at the top. Set **Status** to **Needs review**, select **Search**, and open one of the issues. Read the summary and the comments: what's the problem, who proposed the fix, and what did the reviewers say?
 >
-> 
+> ![Pathauto's issue queue, filtered to show only issues with the status Needs review, with the filter at the top and a table of issues below](images/24-queue.png)
+> *Figure 24.2: Pathauto's queue, filtered by Needs review*
 
 ### Your first contribution
 

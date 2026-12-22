@@ -340,6 +340,8 @@ While you update a live site, visitors may see errors for a moment, or save a fo
 
 Don't forget to switch it off again afterwards. `drush updatedb` and Drupal CMS's automatic updates put the site in maintenance mode on their own, while the database updates run, and take it out again.
 
+> **A maintenance page in the club's colors?** Here you can only change the message. The page around it comes from the theme, from a template called `maintenance-page.html.twig`. Olivero has its own, with the site's name, in Olivero's style. Mercury doesn't, so on Drupal CMS you get the plain one that comes with Drupal core. Giving the maintenance page the club's look, with its logo, colors and fonts, is theming work, with templates and CSS. That's in the companion book, *Theming Drupal*, together with the page Drupal shows when it can't reach its database at all.
+
 ## On Drupal CMS: updates from the browser
 
 Drupal CMS can do all of this without a terminal. It comes with **Automatic Updates**, a contributed module, and **Package Manager**, an experimental module in Drupal core. Package Manager runs Composer for you, on the server, and Automatic Updates uses it to update Drupal core, modules and themes from the browser.

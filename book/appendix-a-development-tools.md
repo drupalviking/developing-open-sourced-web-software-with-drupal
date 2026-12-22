@@ -178,7 +178,8 @@ The next step is to configure PHPStorm to work with Xdebug.
 
 Lastly, you need to search for the listening **"Bug"** and click it, to change it from off to on:
 
-![Debugging off](images/appendix-a-debugging-off.png) -> ![Debugging on](images/appendix-a-debugging-on.png)
+![PhpStorm's listening button switched off: a white bug with a red cross](images/appendix-a-debugging-off.png) -> ![PhpStorm's listening button switched on: the same bug with green radio waves](images/appendix-a-debugging-on.png)
+*Figure A.1: PhpStorm's listening button, off (left) and on (right)*
 
 #### Configure VS Code to listen to Xdebug
 VS Code doesn't understand Xdebug on its own: it needs an extension. The one to use is **PHP Debug**, made by the Xdebug project itself, and it's the one DDEV's documentation recommends. It teaches VS Code to listen for Xdebug, stop on breakpoints, and show you the variables.
@@ -244,12 +245,12 @@ What each line does:
 6. Open the **Run and Debug** view (`Cmd`+`Shift`+`D`, or `Ctrl`+`Shift`+`D`), pick **Listen for Xdebug** at the top, and click the green arrow (or press `F5`). The terminal at the bottom shows `ddev xdebug on` running, and the bar along the bottom of the window changes color: VS Code is listening.
 
 ![VS Code with the Run and Debug view open and Listen for Xdebug selected at the top. The editor shows web/index.php with a red breakpoint dot next to line 16, return new DrupalKernel. The debug toolbar floats at the top of the editor, the Call Stack says Running, the Breakpoints list has index.php line 16 ticked, and the bar along the bottom of the window is orange-red and says Listen for Xdebug (lens-and-trail).](images/appendix-a-vscode-listening.png)
-*Figure A.1: VS Code listening for Xdebug, with a breakpoint on line 16 of index.php*
+*Figure A.2: VS Code listening for Xdebug, with a breakpoint on line 16 of index.php*
 
 7. Load any page of your site in the browser. The browser waits, and VS Code stops on the red dot, with the line highlighted. On the left, **Variables** shows what PHP knows at this moment, and **Call Stack** shows how it got there.
 
 ![VS Code stopped on the breakpoint: line 16 of web/index.php is highlighted in yellow. Variables shows Locals, Superglobals and User defined constants. Call Stack says Paused on breakpoint and lists the closure in /var/www/html/web/index.php, then require and require_once in the autoload files, then main in index.php line 13.](images/appendix-a-vscode-breakpoint.png)
-*Figure A.2: Paused on the breakpoint. The Call Stack shows how PHP got there, with the paths inside the container*
+*Figure A.3: Paused on the breakpoint. The Call Stack shows how PHP got there, with the paths inside the container*
 
 8. Move through the code with the small toolbar at the top: **Continue** (`F5`) runs on to the next breakpoint, **Step Over** (`F10`) runs the next line, **Step Into** (`F11`) follows a function call into the function, and **Step Out** (`Shift`+`F11`) runs to the end of the function you're in. When you continue past the last breakpoint, the page finishes loading in the browser.
 9. When you're done, click the red square (**Stop**, `Shift`+`F5`). VS Code runs `ddev xdebug off`, and the site is fast again.

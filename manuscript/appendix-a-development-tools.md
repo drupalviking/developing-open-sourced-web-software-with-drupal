@@ -146,7 +146,7 @@ Today, Xdebug comes with DDEV and Lando, so all that's left is to turn it on, an
 
 #### DDEV configuration
 In order to enable Xdebug in DDEV you have two options:
-1. Locate your `config.yml` file. This file is typically under the `.ddev` folder.
+1. Locate your `config.yaml` file. This file is typically under the `.ddev` folder.
 2. Edit the file. Add or modify the `xdebug_enabled` key to `true`.
 3. Rebuild your DDEV environment by running `ddev restart`
 
@@ -169,7 +169,7 @@ The next step is to configure PHPStorm to work with Xdebug.
 2. Navigate to **PHP -> Servers**. The best way is to enter **Servers** into the search window.
 3. Press the **+** key to add a new server. 
 4. Give it a name, although the name is irrelevant for functionality.
-5. The host name should be `YOUR_PROJECT_NAME.ddev.site`. Port should be **80** and Debugger should be **Xdebug**
+5. The host name should be `YOUR_PROJECT_NAME.ddev.site`. Port should be **80** and Debugger should be **Xdebug**. Port 80 is right even though your site's address starts with `https`, and even if it has another port in it, such as `:8443`: DDEV's router takes the request, and passes it on to the web container on port 80, so that's the port PHP sees.
 6. Check the **"Use path mappings (select if the server is remote or symlinks are used)"**
 7. Press the **+** key to add these two path mappings:
    1. **PATH_TO_YOUR_PROJECT/web**  ->  **/var/www/html/web**
@@ -180,8 +180,41 @@ Lastly, you need to search for the listening **"Bug"** and click it, to change i
 
 ![Debugging off](images/appendix-a-debugging-off.png) -> ![Debugging on](images/appendix-a-debugging-on.png)
 
-#### Configure VSCode to listen to Xdebug
-@TODO
+#### Configure VS Code to listen to Xdebug
+VS Code doesn't understand Xdebug on its own: it needs an extension. The one to use is **PHP Debug**, made by the Xdebug project itself, and it's the one DDEV's documentation recommends. It teaches VS Code to listen for Xdebug, stop on breakpoints, and show you the variables.
+
+VS Code keeps a project's debugging settings in two small files, in a folder called `.vscode` at the top of the project: `launch.json` says how to listen for Xdebug, and `tasks.json` holds two commands that switch Xdebug on and off. Both come from DDEV's documentation, and we tried them with DDEV 1.25.5, VS Code 1.151 and PHP Debug 1.40.2.
+
+1. Install the extension. Open the **Extensions** view (`Cmd`+`Shift`+`X` on a Mac, `Ctrl`+`Shift`+`X` on Windows and Linux), search for **PHP Debug**, and install the one by **Xdebug**.
+2. Open your project in VS Code with **File** > **Open Folder**. Open the project's own folder, the one with `.ddev` and `composer.json` in it, not the `web` folder inside it: the settings below count paths from the folder you open.
+3. Make a folder called `.vscode` at the top of the project, and in it a file called `launch.json`, with this in it:
+
+<!-- include: examples/vscode/launch.json as=.vscode/launch.json -->
+
+What each line does:
+- `"type": "php"` hands the job to PHP Debug.
+- `"request": "launch"` sounds like it starts something, but for PHP Debug it means "listen": VS Code waits for Xdebug to call.
+- `"hostname": "0.0.0.0"` and `"port": 9003` say where to listen. Xdebug calls from inside DDEV's web container, so VS Code listens on all of the computer's network connections, not only its own internal one. 9003 is Xdebug's own port.
+- `"pathMappings"` is the most important part. Inside the container, your project is in `/var/www/html`; on your computer, it's the folder you opened in VS Code (`${workspaceFolder}`). When Xdebug says "I've stopped in `/var/www/html/web/index.php`", this is how VS Code knows which file to show you.
+- `"preLaunchTask"` and `"postDebugTask"` run the two commands from `tasks.json`: Xdebug goes on when you start listening, and off again when you stop. That way it only slows your site down while you're debugging.
+
+4. In the same folder, make a file called `tasks.json`:
+
+<!-- include: examples/vscode/tasks.json as=.vscode/tasks.json -->
+
+5. Set a breakpoint. Open `web/index.php` and click in the margin to the left of the line number of `return new DrupalKernel('prod', require 'autoload.php');`. A red dot appears: VS Code will stop there.
+6. Open the **Run and Debug** view (`Cmd`+`Shift`+`D`, or `Ctrl`+`Shift`+`D`), pick **Listen for Xdebug** at the top, and click the green arrow (or press `F5`). The terminal at the bottom shows `ddev xdebug on` running, and the bar along the bottom of the window changes color: VS Code is listening.
+
+%% For the author: a screenshot goes here, `images/appendix-a-vscode-listening.png`: the Run and Debug view with Listen for Xdebug selected, VS Code listening (the bottom bar in color), and the breakpoint on line 16 of web/index.php. Screenshot to take by hand (see PROJECT-LOG). %%
+
+7. Load any page of your site in the browser. The browser waits, and VS Code stops on the red dot, with the line highlighted. On the left, **Variables** shows what PHP knows at this moment, and **Call Stack** shows how it got there.
+
+%% For the author: a screenshot goes here, `images/appendix-a-vscode-breakpoint.png`: VS Code stopped on the breakpoint, with the highlighted line and the Variables and Call Stack panels. Screenshot to take by hand (see PROJECT-LOG). %%
+
+8. Move through the code with the small toolbar at the top: **Continue** (`F5`) runs on to the next breakpoint, **Step Over** (`F10`) runs the next line, **Step Into** (`F11`) follows a function call into the function, and **Step Out** (`Shift`+`F11`) runs to the end of the function you're in. When you continue past the last breakpoint, the page finishes loading in the browser.
+9. When you're done, click the red square (**Stop**, `Shift`+`F5`). VS Code runs `ddev xdebug off`, and the site is fast again.
+
+If VS Code never stops, check that the red dot is solid (a gray, hollow dot means VS Code doesn't think the line can be reached), and that the bottom bar changed color. Then try `ddev utility xdebug-diagnose`: it checks whether VS Code is listening on port 9003, whether the web container can reach your computer, and how Xdebug is set up. Its `--interactive` option walks you through a test, step by step.
 
 ## Conclusion
 We've mentioned a lot of tools you can use when developing for Drupal. Drupalviking develops using Macbook Pro, DDEV, PHPStorm, XDebug and Git+GitLab. That does not mean that's the best, these are just the tool he uses. Feel free to explore all the possibilities for your development work! The processes described in this book are mainly using these technologies, but because it's written collaboratively and it's a live document, as other writers come to the project, we will offer explanations using different technologies.

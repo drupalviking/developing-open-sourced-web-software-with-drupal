@@ -85,7 +85,9 @@ That part took a developer, and you don't need it to report a bug: a clear repor
 - **Remaining tasks**: what's left to do, such as a review, or a decision about sites that already have the error.
 - Changes to the **user interface**, the **API** (what other code relies on) and the **data model**: none, in our case.
 
-We posted it as [issue #3648796](https://www.drupal.org/project/drupal/issues/3648796), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016.
+**Check again before you post.** We wrote the fix in November, and only posted it six weeks later, in December. Core changes every day, so first we checked it again on the newest code. The bug was still there, the fix still applied, and the test still failed without it and passed with it. This time Claude also ran PHPStan, the check that said no to our Canvas test, and it found a mistake in the fix itself. The fix asked Drupal for the list of fields in a way that works on every real site, but that Drupal's code doesn't promise will always be there, and PHPStan doesn't let that through. The merge request's pipeline would have said no, as Canvas's did. The code turned out to keep the same list already, so the fix got shorter, too.
+
+Then Hilmar posted it as [issue #3648796](https://www.drupal.org/project/drupal/issues/3648796), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016. Then came an issue fork, the fix pushed to it and a merge request, and this time the pipeline passed on the first try.
 
 %% For the author: posted by the author on 2026-12-22, with a merge request from the issue fork; the pipeline passed. A screenshot of the issue page would fit here: drupal.org shows our screenshot script a CAPTCHA, so it has to be taken by hand (images/24-issue.png). %%
 

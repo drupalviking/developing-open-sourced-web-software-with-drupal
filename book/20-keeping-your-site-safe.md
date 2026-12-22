@@ -407,6 +407,10 @@ Should the club switch it on? For a small site with nobody checking it every wee
 
 Drupal 12.0.0 came out on 11 December 2026. Drupal 11 is supported until December 2028, so there's no hurry, but it's good to know early what stands between your site and the next major version. That's why we built a Drupal 11 site, to see what the upgrade takes, and then to do it.
 
+Drupal 11 to 12 is our example, but the order of the steps is the same for every major version: PHP first, then the newest minor version of the one you're on, then Upgrade Status, then out with what isn't coming along, and only then Composer and the database updates. When Drupal 13 comes, you'll do the same again, with other version numbers.
+
+> **Still on Drupal 10?** Then don't wait. Drupal 10 stopped getting security fixes when Drupal 12 came out, in December 2026, and the security team's advice is to "upgrade to at least Drupal 11.4". The steps are the ones in this section, one major version down: the newest Drupal 10 first, then Upgrade Status, which on a Drupal 10 site checks for Drupal 11, and then Drupal 11. Go to Drupal 11 first, make sure the site works, and take on Drupal 12 later, as a separate step.
+
 > **Try it:** If you'd like to follow along, build the same site. These commands make a Drupal 11.4 site with the club's contributed modules, and some generated content:
 >
 > ```bash
@@ -450,7 +454,7 @@ At the top is the answer in one line. Ours says **Not ready for Drupal 12 yet**:
 
 **Drupal core** is fine: the upgrade needs 11.3.0 or later. So is the **database**, where Drupal 12 asks for MariaDB 10.11 or newer.
 
-Then the projects, sorted by what to do with them. Each contributed module either declares that it supports Drupal 12, or it doesn't yet. Seven of ours do, and there's **nothing to do** for those. The other two are under **Collaborate with maintainers**: Simple XML Sitemap, which has no release for Drupal 12 while we write this (we met that in Chapter 17), and Devel. For those, there's nothing for a site builder to fix: we wait for a release, or we help (Chapter 24). Upgrade Status can also scan each module's code and list what would break, line by line. That list is for the module's maintainers, and it's mostly a sign of how much work is left.
+Then the projects, sorted by what to do with them. Each contributed module either declares that it supports Drupal 12, or it doesn't yet. Seven of ours do, and there's **nothing to do** for those. The other two, as we write this, are under **Collaborate with maintainers**: Simple XML Sitemap, which has no release for Drupal 12 yet (we met that in Chapter 17), and Devel. For those, there's nothing for a site builder to fix: we wait for a release, or we help (Chapter 24). Upgrade Status can also scan each module's code and list what would break, line by line. That list is for the module's maintainers, and it's mostly a sign of how much work is left.
 
 Further down is a list of Drush commands that stop working with Drush 15, the next version. You can skip it for now; it's for people who have put Drush commands in scripts.
 
@@ -482,7 +486,7 @@ ddev composer remove --dev drupal/devel drupal/upgrade_status
 
 The same goes for **Claro**, Drupal 11's earlier administration theme. It isn't part of Drupal 12's core anymore, and our site doesn't use it, because its administration theme is Default Admin. Uninstall it on **Appearance**. If your site does use Claro, change the administration theme to Default Admin first, at the bottom of the same page.
 
-**4. Tell Composer what we want.** Three things change in `composer.json`: core goes to version 12, Olivero becomes a project of its own, and two packages need a development version. We change the list first, with `--no-update`, so that Composer works it all out together in the next step:
+**4. Tell Composer what we want.** Three things change in `composer.json`: core goes to version 12, Olivero becomes a project of its own, and, as we write this, two packages need a development version, because they have no stable release for Drupal 12 yet. By the time you read this, they may well have one: check each project's page, and use the stable release if there is one. We change the list first, with `--no-update`, so that Composer works it all out together in the next step:
 
 ```bash
 ddev composer config minimum-stability dev
@@ -539,7 +543,7 @@ In this chapter you learned:
 - What a site is made of (code, database, files), and how to back it up with DDEV snapshots and Drush, and on Drupal CMS with Backup and Migrate.
 - How to update a module and core with Composer, run the database updates, and how Composer refuses to install a release with a known hole.
 - How to update Drupal CMS from the browser, and what unattended updates do.
-- How to check a Drupal 11 site for Drupal 12 with Upgrade Status, and how to upgrade it, one step at a time.
+- How to check a site for the next major version with Upgrade Status, and how to upgrade it, one step at a time, with Drupal 11 to 12 as the example. The steps are the same for every major version, and a Drupal 10 site takes them now, to Drupal 11.
 - A short list of habits for keeping a live site safe.
 
 ## Exercises

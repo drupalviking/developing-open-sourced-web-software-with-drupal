@@ -4,9 +4,9 @@ Everything we've built so far (the content types, the views, the blocks, the rol
 
 This chapter is about choosing and setting up themes, all from the browser. We look at the site without any styling at all, try a theme from drupal.org and see what changes (and what doesn't), go back to Olivero, and give it the club's own color and logo. Then we do the same on Drupal CMS, where the theme and Canvas work closely together, and try four very different themes on one site.
 
-We don't write any code in this chapter. Making a theme of your own (writing templates and CSS, and building components) is a craft of its own, for front-end developers, and it's the subject of our companion book, *Theming Drupal*. Here, we stay with what a site builder decides.
+We don't write any code in this chapter. Making a theme of your own (writing templates and CSS, and building components) is a craft of its own, for front-end developers, and it's the subject of our companion book, *Theming Drupal: Building Themes with Single Directory Components*. Here, we stay with what a site builder decides.
 
-%% Author: *Theming Drupal* is the working title of the companion book (the author, 2026-11-06; writing starts December 2026). Update the title, and add a link, when it exists. %%
+%% Author: the companion book's title is *Theming Drupal: Building Themes with Single Directory Components* (the author, 2026-12-22); later mentions use the short title, *Theming Drupal*. Add a link when it's out. %%
 
 We start where Chapter 15 left the club's site: Olivero, with Chapter 14's blocks and menus, and the club's members, roles and permissions in place.
 

@@ -346,7 +346,7 @@ Don't forget to switch it off again afterwards. `drush updatedb` and Drupal CMS'
 
 > **A maintenance page in the club's colors?** Here you can only change the message. The page around it comes from the theme, from a template called `maintenance-page.html.twig`. Olivero has its own, with the site's name, in Olivero's style. Mercury doesn't, so on Drupal CMS you get the plain one that comes with Drupal core. Giving the maintenance page the club's look, with its logo, colors and fonts, is theming work, with templates and CSS. That's in the companion book, *Theming Drupal*, together with the page Drupal shows when it can't reach its database at all.
 
-%% For the author: *Theming Drupal* is the working title (see Chapter 16's note); its outline has the maintenance and database-offline pages in chapter 23, *Error and Maintenance Pages*, not written yet. Update the title, and add the chapter and a link, when it's out. Checked 2026-12-22: Olivero's template is `web/themes/contrib/olivero/templates/maintenance-page.html.twig`; Mercury 1.0.6 has none, so core's `system` template is used. %%
+%% For the author: *Theming Drupal* is the short title (see Chapter 16's note); its outline has the maintenance and database-offline pages in chapter 23, *Error and Maintenance Pages*, not written yet. Update the title, and add the chapter and a link, when it's out. Checked 2026-12-22: Olivero's template is `web/themes/contrib/olivero/templates/maintenance-page.html.twig`; Mercury 1.0.6 has none, so core's `system` template is used. %%
 
 ## On Drupal CMS: updates from the browser
 

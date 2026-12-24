@@ -38,6 +38,15 @@ numbers:
       json: https://endoflife.date/api/drupal.json
       path: 0.latest
 
+  drupal_cms_ai_version:
+    value: '2.3.2'
+    label: The AI Assistant recipe (drupal/drupal_cms_ai), newest stable version; 2.3.2 requires drupal/core ^11.4, so no Drupal 12 yet (Chapter 19, On Drupal core). When it allows Drupal 12, rewrite the box and try it on the core site.
+    source: https://www.drupal.org/project/drupal_cms_ai
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/drupal_cms_ai.json
+      path: packages.drupal/drupal_cms_ai.*.version
+      stable: true
+
   drupal_cms_version:
     value: '2.3.2'
     label: Drupal CMS, newest version (Chapter 3)
@@ -107,8 +116,8 @@ numbers:
       stable: true
 
   ai_version:
-    value: '1.5.4'
-    label: The AI module, newest stable version; 1.5.x requires Drupal ^10.5 || ^11.2, so no Drupal 12 support yet (Chapter 19, On Drupal core). When it supports Drupal 12, rewrite the box and try it on the core site.
+    value: '1.6.0'
+    label: The AI module, newest stable version; 1.6.0 (21 December 2026) requires ^11.4 || ^12, the first with Drupal 12 (Chapter 19, On Drupal core)
     source: https://www.drupal.org/project/ai
     fetch:
       json: https://packages.drupal.org/files/packages/8/p2/drupal/ai.json

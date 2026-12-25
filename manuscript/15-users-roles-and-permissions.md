@@ -300,7 +300,7 @@ There's the **Hikes** tab from Chapter 13, with the hikes he leads. Visitors who
 
 **Manage display** on the same page decides what a profile shows, exactly as for content (Chapter 8), and **Manage form display** what the edit form asks for. The registration form has a form display of its own, **Register**, so you can keep it short: an email address and a username, and the rest later.
 
-Careful with personal information. Anything on a profile is visible to everyone with **View user information**, and core can't show a field to some roles and hide it from others. A phone number for hike leaders only, for example, needs a contributed module, such as [Field Permissions](https://www.drupal.org/project/field_permissions) (which, as we write this, supports Drupal 11 but not yet Drupal 12). Ask only for what the club needs, and tell members who will see it.
+Careful with personal information. Anything on a profile is visible to everyone with **View user information**, and core can't show a field to some roles and hide it from others. A phone number for hike leaders only, for example, needs a contributed module, such as [Field Permissions](https://www.drupal.org/project/field_permissions). Ask only for what the club needs, and tell members who will see it.
 
 ### Time zones
 

@@ -22,6 +22,7 @@ module:
   breakpoint: 0
   canvas: 0
   canvas_ai: 0
+  canvas_ai_legacy: 0
   canvas_page_template_component: 0
   canvas_translate: 0
   canvas_translate_ai: 0
@@ -36,7 +37,6 @@ module:
   content_moderation: 0
   contextual: 0
   crop: 0
-  cva: 0
   dashboard: 0
   datetime: 0
   dblog: 0

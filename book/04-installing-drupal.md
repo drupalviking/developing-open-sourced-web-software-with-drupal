@@ -73,12 +73,17 @@ Every site you build with DDEV lives in its own folder, and DDEV calls it a *pro
 5. Add Drush:
 
    ```bash
-   ddev composer require drush/drush
+   ddev composer config minimum-stability dev
+   ddev composer require drush/drush:14.x-dev
    ```
 
    **Drush** is Drupal's command-line tool. You don't need it to install Drupal, but it's handy for a lot of things, and we use it a few times in this chapter: you'll recognize its commands by `ddev drush` in front of them.
 
-> **On Drupal 11:** use `--project-type=drupal11` in step 2, and `drupal/recommended-project:^11` in step 4. Everything else is the same.
+   Why two commands? As we write this, no finished release of Drush has the `drush` command and works with Drupal 12, so we use a *development version*, the code its maintainers are working on. The first command tells Composer that development versions are allowed on this site; Composer still picks a finished release whenever there is one. Appendix B explains both.
+
+   > **Drush, meet `dr`:** Drupal is getting a command-line tool of its own. Since Drupal 11.4, core comes with a command called `dr`, and the next version of Drush, Drush 15, moves over to it: there's no `drush` command anymore, and `ddev drush cache:rebuild` becomes `ddev dr cache:rebuild`. Yes, a new way of doing things, once again. ;-) Don't worry about it for now: as we write this, Drush 15 is a release candidate, `dr` is marked experimental, and some of the commands we use in this book haven't moved over yet, so we stay with `drush` all the way through. When you meet `dr` in newer tutorials, it's mostly the same commands with a shorter name in front. Appendix B has a little more on it.
+
+> **On Drupal 11:** use `--project-type=drupal11` in step 2, `drupal/recommended-project:^11` in step 4, and only `ddev composer require drush/drush` in step 5. Everything else is the same.
 
 We now have all of Drupal's files, but no website yet: Drupal still has to create its database tables and its first user. That's the installer's job.
 
@@ -187,6 +192,10 @@ The administration pages keep **Default Admin**: Drupal has two themes at a time
 
 > **On Drupal 11:** Olivero is part of core, and the Standard profile already set it as the default theme. Skip this section.
 
+> **Why Olivero, and not something newer?** Drupal 12 is the first version that doesn't come with a finished theme for visitors: Olivero left core and became a project of its own, which is why we downloaded it with Composer. Drupal CMS has a newer theme, **Mercury**, which you'll meet later in this chapter, so why don't we use it here too? Mercury is built for Drupal Canvas, the page builder we look at in Chapter 8, and it needs Canvas installed to work at all. On the core site we want to learn how Drupal itself puts a page together first, with Layout Builder in Chapter 8 and the regions and blocks of Chapter 14, and Olivero does that without bringing in a page builder on the first day. It's also well tested, it's accessible, and you'll find it in countless tutorials, because it was core's theme for years.
+>
+> This may change. Drupal is still working out how Canvas, Layout Builder and the block layout fit together, and Mercury is a young theme. When that's settled, a later edition of this book may switch to Mercury, or whatever comes next. If you're reading this box, you have a version of the book from before that decision (December 2026), and Olivero works fine for everything in it.
+
 ### Logging in again
 
 You're logged in now, but some day you won't be, and you'll have forgotten the password (not `12345`, though 😉). Log in at `/user/login`, or let Drush make you a one-time login link:
@@ -233,7 +242,7 @@ Drupal CMS is installed the same way, with a different project. We build the clu
    ddev composer create-project drupal/cms
    ```
 
-   At the time of writing, Drupal CMS (version 2.2.9) runs on Drupal 11, so the project type is `drupal11`. It includes Drush, so there's nothing more to add.
+   At the time of writing, Drupal CMS (version 2.3.2) runs on Drupal 11, so the project type is `drupal11`. It includes Drush, so there's nothing more to add.
 
 2. Run `ddev launch`. Drupal CMS has its own installer, with three screens.
 
@@ -245,12 +254,12 @@ Drupal CMS is installed the same way, with a different project. We build the clu
 ![Drupal CMS installer, Choose a site template, with Starter selected](images/04-cms-choose-a-site-template.png)
 *Figure 4.7: Choosing a site template*
 
-**Choose a site template.** A *site template* is a ready-made starting point for a particular kind of site: modules, a theme, content types and settings, and sometimes example content, all chosen for that use. There are more than twenty, from **Blank** to templates for a portfolio, an event, a restaurant or a nonprofit, and a few premium (paid) ones from companies. New templates appear all the time, so your list will look different from ours. Site templates are built from recipes, which we look at in Chapter 11. Choose **Starter**, the plainest one that still has a theme, and select **Next**.
+**Choose a site template.** A *site template* is a ready-made starting point for a particular kind of site: modules, a theme, content types and settings, and sometimes example content, all chosen for that use. There are about thirty, from **Blank** to templates for a portfolio, a conference, a cafe or a nonprofit, many of them made by Drupal companies, and the occasional premium (paid) one. New templates appear all the time, so your list will look different from ours. Site templates are built from recipes, which we look at in Chapter 11. Choose **Starter**, the plainest one that still has a theme, and select **Next**.
 
 ![Drupal CMS installer, Create your account, with email, password and time zone](images/04-cms-create-your-account.png)
 *Figure 4.8: Creating the administrator account*
 
-**Create your account.** Notice the difference from core's installer: Drupal CMS asks for an **Email** instead of a username, and you log in with your email address. Type `admin@lens-and-trail-cms.ddev.site` and the password `12345` (the same warning applies). There's no question about the time zone here: Drupal CMS sets one for you, and you can check it under **Configuration** > **Region and language** > **Regional settings**, as we do for the core site in Chapter 5. Select **Finish**.
+**Create your account.** Notice the difference from core's installer: Drupal CMS asks for an **Email** instead of a username, and you log in with your email address. Type `admin@lens-and-trail-cms.ddev.site` and the password `12345` (the same warning applies). There's no question about the time zone here: Drupal CMS takes it from your browser, so it's your own, not necessarily the site's. You can check it under **Configuration** > **Region and language** > **Regional settings**, as we do for the core site in Chapter 5. Select **Finish**.
 
 ![Drupal CMS installing, with a progress bar](images/04-cms-finishing-setup.png)
 *Figure 4.9: Drupal CMS installs the site template*

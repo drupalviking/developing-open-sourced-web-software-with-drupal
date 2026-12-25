@@ -556,7 +556,7 @@ def cms13_steps(page: Page, site: dict, snap) -> None:
 CLUB_INFO14 = (
     "<p><strong>Hikes:</strong> every other Saturday at 9:30.<br><strong>Photo evenings:</strong> the first Thursday of "
     "the month at 19:00, in a café in Leith.</p>"
-    "<p><a href=\"mailto:hello@lens-and-trail.ddev.site\">hello@lens-and-trail.ddev.site</a> · Follow us on "
+    "<p><a href=\"mailto:hello@lens-and-trail-cms.ddev.site\">hello@lens-and-trail-cms.ddev.site</a> · Follow us on "
     "<a href=\"https://www.flickr.com/groups/lens-and-trail/\">Flickr</a></p>"
 )
 JOIN14 = "<p>New members are always welcome, whether you bring a camera, boots, or both. Membership is £20 a year, £10 for students.</p>"
@@ -3931,6 +3931,7 @@ def themes16_cms_steps(page: Page, site: dict, snap) -> None:
     cms_submit(page)
     as_visitor(page, site, "/", "16-cms-mercury")
     composer(site, "require", "drupal/tara", "drupal/byte_theme")
+    drush(site, "pm:install", "cva", "-y")  # Byte needs it; Mercury 1.0.6 doesn't bring it along anymore
     for theme in ["olivero", "tara", "byte_theme"]:
         theme_link(page, url, theme)
         as_visitor(page, site, "/", f"16-cms-{theme.replace('_theme', '')}")
@@ -4685,7 +4686,9 @@ def i18n18_people_steps(page: Page, site: dict, snap) -> None:
 
 CMS18_PAGES = {
     "About the club": ES18_PAGES["About the club"] + ("Un club de fotografía y senderismo en Edimburgo: quiénes somos y cuándo nos reunimos.",),
-    "How to join": ES18_PAGES["How to join"] + ("Cómo hacerse miembro de Lens & Trail y cuánto cuesta.",),
+    # The Drupal CMS site has its own address (Chapter 6).
+    "How to join": tuple(s.replace("hello@lens-and-trail.ddev.site", "hello@lens-and-trail-cms.ddev.site") for s in ES18_PAGES["How to join"])
+                   + ("Cómo hacerse miembro de Lens & Trail y cuánto cuesta.",),
     "Privacy policy": ("Política de privacidad", "/privacidad", ES18_PAGES["Privacy"][2], "Qué datos guarda Lens & Trail, y para qué."),
 }
 CMS18_LINKS = {"Home": "Inicio", "About": "Nosotros", "Join us": "Únete", "Hike archive": "Archivo de excursiones",
@@ -4852,7 +4855,7 @@ CMS18_TEMPLATE = {"Join the club": "Únete al club", "How to join": "Cómo unirs
 CMS18_TEMPLATE_RICH = [
     "<p><strong>Excursiones:</strong> un sábado sí y otro no, a las 9:30.<br><strong>Tardes de fotografía:</strong> el "
     "primer jueves de cada mes a las 19:00, en un café de Leith.</p>"
-    "<p><a href=\"mailto:hello@lens-and-trail.ddev.site\">hello@lens-and-trail.ddev.site</a> · Síguenos en "
+    "<p><a href=\"mailto:hello@lens-and-trail-cms.ddev.site\">hello@lens-and-trail-cms.ddev.site</a> · Síguenos en "
     "<a href=\"https://www.flickr.com/groups/lens-and-trail/\">Flickr</a></p>",
     "<p>Siempre damos la bienvenida a nuevos miembros, traigas cámara, botas o las dos cosas. La cuota es de 20 £ al "
     "año, 10 £ para estudiantes.</p>",
@@ -5320,12 +5323,12 @@ def cms21_steps(page: Page, site: dict, snap) -> None:
     cms_snapshot(site, "ch21-cms-done")
 
 
-def safe20_restore(site: dict) -> None:
-    """Back to the start of Chapter 20: the ch20-start snapshot, and the Composer files saved with it."""
+def safe20_restore(site: dict, name: str = "ch20-start") -> None:
+    """Back to the start of Chapter 20: a snapshot, and the Composer files saved with it."""
     d = Path(site["dir"])
-    subprocess.run(["ddev", "snapshot", "restore", "ch20-start"], cwd=d, check=True, capture_output=True)
+    subprocess.run(["ddev", "snapshot", "restore", name], cwd=d, check=True, capture_output=True)
     for f in ["composer.json", "composer.lock"]:
-        shutil.copy(d / ".ddev" / f"ch20-start.{f}", d / f)
+        shutil.copy(d / ".ddev" / f"{name}.{f}", d / f)
     subprocess.run(["ddev", "composer", "install"], cwd=d, check=True, capture_output=True)
     drush(site, "cache:rebuild")
 
@@ -5346,9 +5349,11 @@ def safe20_composer(site: dict, *args: str) -> str:
 
 
 def safe20_core_steps(page: Page, site: dict, snap) -> None:
-    """Chapter 20 on core: Available updates, its settings, a module update, the update emergency, maintenance mode."""
+    """Chapter 20 on core: Available updates, its settings, a module update, the update emergency, maintenance mode.
+
+    Starts from ch20-12-start: Drupal 12.0.1, and Project Browser one release behind (2.1.5)."""
     url = site["url"]
-    safe20_restore(site)
+    safe20_restore(site, "ch20-12-start")
     log_in(page, site)
     safe20_check(page, url)
     page.get_by_label("Update available").first.check()
@@ -5370,11 +5375,11 @@ def safe20_core_steps(page: Page, site: dict, snap) -> None:
     snap("20-core-up-to-date")
     print(safe20_composer(site, "audit"))
 
-    # The update emergency: back to 12.0.0-beta1, which Composer refuses without --no-blocking.
+    # The update emergency: back to 12.0.0, before the security release 12.0.1, which Composer refuses without --no-blocking.
     d = Path(site["dir"])
     keep = (d / "composer.json").read_text(), (d / "composer.lock").read_text()
     try:
-        (d / "composer.json").write_text(keep[0].replace('"drupal/core-recommended": "^12"', '"drupal/core-recommended": "12.0.0-beta1"'))
+        (d / "composer.json").write_text(keep[0].replace('"drupal/core-recommended": "^12"', '"drupal/core-recommended": "12.0.0"'))
         print(safe20_composer(site, "update", "drupal/core-*", "--with-all-dependencies")[-3000:])
         print(safe20_composer(site, "update", "drupal/core-*", "--with-all-dependencies", "--no-blocking")[-1500:])
         drush(site, "updatedb", "-y")
@@ -5398,13 +5403,13 @@ def safe20_core_steps(page: Page, site: dict, snap) -> None:
     page.check("input[name='maintenance_mode']")
     page.fill("textarea[name='maintenance_mode_message']", "Lens & Trail is being updated. Back in a few minutes.")
     snap("20-core-maintenance")
-    safe20_restore(site)
+    safe20_restore(site, "ch20-12-start")
 
 
 def safe20_cms_steps(page: Page, site: dict, snap) -> None:
-    """Chapter 20 on Drupal CMS: core 11.4.11 to 11.4.12 from the browser, unattended updates, Backup and Migrate."""
+    """Chapter 20 on Drupal CMS: core 11.5.0 to 11.5.1 from the browser, unattended updates, Backup and Migrate."""
     url = site["url"]
-    safe20_restore(site)
+    safe20_restore(site, "ch20-cms-start")
     log_in(page, site)
     page.set_default_timeout(300000)
     safe20_check(page, url)
@@ -5439,13 +5444,14 @@ def safe20_cms_steps(page: Page, site: dict, snap) -> None:
     page.goto(url + "/admin/config/development/backup_migrate")
     page.wait_for_load_state("networkidle")
     snap("20-cms-backup-migrate")
-    safe20_restore(site)
+    safe20_restore(site, "ch20-cms-start")
 
 
 def safe20_d11_steps(page: Page, site: dict, snap) -> None:
-    """Chapter 20 on the Drupal 11 site: Available updates, and Upgrade Status."""
+    """Chapter 20 on the Drupal 11 site: Available updates, and Upgrade Status. Starts from
+    ch20-11-start: Drupal 11.4.14, with 11.4.15, 11.5.1 and 12.0.1 out."""
     url = site["url"]
-    safe20_restore(site)
+    safe20_restore(site, "ch20-11-start")
     log_in(page, site)
     safe20_check(page, url)
     snap("20-d11-available-updates")

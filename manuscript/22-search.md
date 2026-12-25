@@ -40,7 +40,7 @@ We tried it on the club's site, so you don't have to. With the contributed Searc
 
 None of that is a bug. It's what a simple search was, fifteen years ago. Visitors today expect more, and Drupal has a better tool for it. We uninstalled the module, and removed it with `ddev composer remove drupal/search`.
 
-%% Author: tested 2026-11-13 on Drupal 12.0.0-beta2 with drupal/search 1.0.0 (requires ^11.5 || ^12; the content search is the submodule `search_node`, page `/search/node`, permission `search content`). Change records: https://www.drupal.org/node/3616233 (deprecated in 11.x) and https://www.drupal.org/node/3624697 (removed from 12). Check the release and the module names before publication. %%
+%% Author: tested 2026-11-13 on Drupal 12.0.0-beta2, installs on 12.0.1 (2026-12-20), with drupal/search 1.0.0 (requires ^11.5 || ^12; the content search is the submodule `search_node`, page `/search/node`, permission `search content`). Change records: https://www.drupal.org/node/3616233 (deprecated in 11.x) and https://www.drupal.org/node/3624697 (removed from 12). Check the release and the module names before publication. %%
 
 ## Search API: the parts
 
@@ -62,10 +62,6 @@ Download Search API with Composer, as in Chapter 11:
 ```
 ddev composer require drupal/search_api
 ```
-
-> **A note on Drupal 12.** As we write this, Search API's newest release says it supports Drupal 12, but two parts of it don't quite: its pages for managing an index show empty tables, and its **Database Search** module, the backend we need, refuses to install, because its own description file still lists Drupal 10 and 11 only. Both are fixed in Search API's development code, but not yet in a release. Until they are, the club's site uses the fixes as *patches*: small files that change a module's code in a way Composer can repeat every time it installs the module. The two patches are in the book's repository, in `examples/search/patches/`, and **Appendix C, *Patching a Contributed Module***, shows how to add them to your site, step by step. Do that first, then come back here. By the time you read this, a new release of Search API may have made the appendix unnecessary for this chapter; the appendix tells you how to check.
-
-%% Author: Search API 1.43 (2026-11-14): the admin tables need the "initial preprocess" fix (#3552883, committed to 8.x-1.x as ece4453f after 1.43 was tagged), and `search_api_db`'s `.info.yml` needs `^12` (the `.info.yml` part of MR !371, #3630149). Drop the box when a release has both. %%
 
 Go to **Extend**, filter on `search`, and check **Search API** and **Database Search**. Leave **Database Search Defaults** alone: it makes a ready-made server, index and view for you, which is handy, but we want to see how the parts fit together, and build them ourselves. Select **Install**.
 
@@ -171,7 +167,7 @@ Back on the **View** tab, the index says **0%** and **0/26 indexed**: it knows a
 
 > **On the command line.** Drush has Search API commands too, such as `ddev drush search-api:index`. As we write this, that one fails with Drush 14's development version ("The log level "success" does not exist"), so use **Index now**, or let cron do it.
 
-%% Author: `drush search-api:index` fails with Drush 14.x-dev on Drupal 12.0.0-beta2 (2026-11-14). Check with a Drush 14 release. %%
+%% Author: `drush search-api:index` fails with Drush 14.x-dev on Drupal 12.0.0-beta2 (2026-11-14), and still on 12.0.1 with Search API 1.44 (2026-12-20). Drush 15 doesn't have the command. %%
 
 ## The search page
 
@@ -289,10 +285,6 @@ Why not the header, where most sites have their search box? Because of how Olive
 ## Suggestions while you type: Search API Autocomplete
 
 Most visitors know search boxes that suggest words as they type, and show the first results before they've finished. **Search API Autocomplete** adds that to any Search API view. It's a separate contributed module, by the same team as Search API.
-
-> **On Drupal 12.** As we write this, Search API Autocomplete has no release for Drupal 12. Its maintainers have the changes it needs in a *merge request*, a proposed change waiting to be accepted, and it works on the club's site with it. Appendix C shows how to install a module like this: Composer's *lenient* plugin lets Composer install it anyway, and the merge request goes in as a patch. If you followed the appendix for Search API, the autocomplete patch is already in the same list.
-
-%% Author: Search API Autocomplete 1.12 requires ^10.1 || ^11 (2026-11-14); MR !64 on #3634845 adds Drupal 12. Drop the box when a release supports 12. %%
 
 ```
 ddev composer require drupal/search_api_autocomplete

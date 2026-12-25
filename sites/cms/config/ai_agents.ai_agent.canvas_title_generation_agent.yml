@@ -4,10 +4,10 @@ status: true
 dependencies:
   module:
     - canvas
-    - canvas_ai
+    - canvas_ai_legacy
   enforced:
     module:
-      - canvas_ai
+      - canvas_ai_legacy
 _core:
   default_config_hash: yaXCyeei2jqqswKdhxrNzAm8I1EvYEuhws0NtauLdSM
 id: canvas_title_generation_agent

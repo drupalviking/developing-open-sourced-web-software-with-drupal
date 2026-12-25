@@ -26,20 +26,29 @@
 # Options: pick: first|max, stable: true (skip beta, rc...), add: N,
 # format: thousands.
 
-checked: '2026-11-06'
+checked: '2026-12-22'
 
 numbers:
 
   drupal_version:
-    value: '11.4.11'
+    value: '12.0.1'
     label: Drupal core, newest stable version (Chapter 3, reading version numbers)
     source: https://www.drupal.org/project/drupal
     fetch:
       json: https://endoflife.date/api/drupal.json
       path: 0.latest
 
+  drupal_cms_ai_version:
+    value: '2.3.2'
+    label: The AI Assistant recipe (drupal/drupal_cms_ai), newest stable version; 2.3.2 requires drupal/core ^11.4, so no Drupal 12 yet (Chapter 19, On Drupal core). When it allows Drupal 12, rewrite the box and try it on the core site.
+    source: https://www.drupal.org/project/drupal_cms_ai
+    fetch:
+      json: https://packages.drupal.org/files/packages/8/p2/drupal/drupal_cms_ai.json
+      path: packages.drupal/drupal_cms_ai.*.version
+      stable: true
+
   drupal_cms_version:
-    value: '2.2.9'
+    value: '2.3.2'
     label: Drupal CMS, newest version (Chapter 3)
     source: https://new.drupal.org/drupal-cms
     fetch:
@@ -48,8 +57,8 @@ numbers:
       stable: true
 
   drupal10_supported_until:
-    value: '9 December 2026'
-    label: Drupal 10, end of life (Chapter 3, release table)
+    value: '11 December 2026'
+    label: Drupal 10, end of life, the day Drupal 12.0.0 came out; the schedule's table and PSA-2026-12-11 (https://www.drupal.org/psa-2026-12-11), checked 2026-12-22 (Chapter 3, release table)
     source: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
 
   drupal11_supported_until:
@@ -58,7 +67,7 @@ numbers:
     source: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
 
   drupal12_released:
-    value: 'December 2026 (planned)'
+    value: '11 December 2026'
     label: Drupal 12, release date; write the date once it's out (Chapter 3, release table)
     source: https://www.drupal.org/about/core/policies/core-release-cycles/schedule
 
@@ -98,7 +107,7 @@ numbers:
     source: https://www.drupal.org/community/events
 
   canvas_version:
-    value: '1.12.0'
+    value: '1.14.2'
     label: Drupal Canvas, newest version; 1.12.0 and 1.x-dev require Drupal ^11.3, so no Drupal 12 support yet (Chapter 6). When it supports Drupal 12, rewrite Chapter 6's Canvas section for the core site.
     source: https://www.drupal.org/project/canvas
     fetch:
@@ -107,8 +116,8 @@ numbers:
       stable: true
 
   ai_version:
-    value: '1.5.2'
-    label: The AI module, newest stable version; 1.5.x requires Drupal ^10.5 || ^11.2, so no Drupal 12 support yet (Chapter 19, On Drupal core). When it supports Drupal 12, rewrite the box and try it on the core site.
+    value: '1.6.0'
+    label: The AI module, newest stable version; 1.6.0 (21 December 2026) requires ^11.4 || ^12, the first with Drupal 12 (Chapter 19, On Drupal core)
     source: https://www.drupal.org/project/ai
     fetch:
       json: https://packages.drupal.org/files/packages/8/p2/drupal/ai.json

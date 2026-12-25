@@ -115,7 +115,7 @@ component_tree:
     component_version: 16c79c28a4108f9b
     inputs:
       text:
-        value: '<p><strong>Hikes:</strong> every other Saturday at 9:30.<br><strong>Photo evenings:</strong> the first Thursday of the month at 19:00, in a café in Leith.</p><p><a href="mailto:hello@lens-and-trail.ddev.site">hello@lens-and-trail.ddev.site</a> · Follow us on <a href="https://www.flickr.com/groups/lens-and-trail/">Flickr</a></p>'
+        value: '<p><strong>Hikes:</strong> every other Saturday at 9:30.<br><strong>Photo evenings:</strong> the first Thursday of the month at 19:00, in a café in Leith.</p><p><a href="mailto:hello@lens-and-trail-cms.ddev.site">hello@lens-and-trail-cms.ddev.site</a> · Follow us on <a href="https://www.flickr.com/groups/lens-and-trail/">Flickr</a></p>'
         format: canvas_html_block
       text_size: normal
       text_color: default

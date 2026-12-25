@@ -34,7 +34,9 @@ content:
     weight: 0
     region: content
 hidden:
+  created: true
   field_about_me: true
   field_camera: true
   langcode: true
   member_for: true
+  search_api_excerpt: true

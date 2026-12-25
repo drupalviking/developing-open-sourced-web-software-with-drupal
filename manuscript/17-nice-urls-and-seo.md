@@ -28,15 +28,15 @@ While we're installing, we add the two other modules of this chapter, **Redirect
 ddev composer require drupal/pathauto drupal/redirect drupal/simple_sitemap
 ```
 
-> **A note on Drupal 12.** As we write this, Pathauto, Redirect and Simple XML Sitemap have no release for Drupal 12 yet, only *development versions*: the code the maintainers are working on, which hasn't been released. If Composer answers that it can't find a version that matches your Drupal, ask for the development versions by name:
+> **A note on Drupal 12.** As we write this, Pathauto and Redirect have releases for Drupal 12, but Simple XML Sitemap doesn't yet: Composer installs a *development version* of it, the code the maintainers are working on, which hasn't been released. (It can, because we allowed development versions in Chapter 4, when we added Drush.) If Composer answers that it can't find a version that matches your Drupal, ask for that version by name:
 >
 > ```
-> ddev composer require drupal/pathauto:1.x-dev@dev drupal/ctools:4.1.x-dev@dev drupal/redirect:1.x-dev@dev drupal/simple_sitemap:5.x-dev@dev
+> ddev composer require drupal/pathauto drupal/redirect drupal/simple_sitemap:5.x-dev@dev
 > ```
 >
-> They work on the club's test site, and that's all we ask of them: development versions aren't covered by the security advisory policy (Chapter 11), and they can change from one day to the next. Don't put them on a live site. Most contributed modules get their Drupal 12 release soon after Drupal 12.0.0 comes out, so by the time you read this, the first command will probably do.
+> It works on the club's test site, and that's all we ask of it: development versions aren't covered by the security advisory policy (Chapter 11), and they can change from one day to the next. On a live site, wait for the release; by the time you read this, it may be out.
 
-%% Author: as we write this (2026-11-06), Pathauto 8.x-1.15, Redirect 8.x-1.13 and Simple XML Sitemap 4.2.3 don't support Drupal 12; the test site runs pathauto dev-1.x, ctools dev-4.1.x, redirect dev-1.x and simple_sitemap dev-5.x, picked by Composer because the test site has `minimum-stability: dev` (for Drush, Chapter 4). Token 1.18 supports Drupal 12. The second command (with `@dev` on a site with stable minimum stability) hasn't been tried on a fresh site. Check before publication: drop the note when the three have Drupal 12 releases. %%
+%% Author: checked 2026-12-20: Pathauto 8.x-1.16, Redirect 8.x-1.14, Chaos Tools 4.1.2 and Token 1.18 support Drupal 12; Simple XML Sitemap's newest release, 4.2.3, doesn't. On a new 12.0.1 project set up as in Chapter 4, the first command installs all of them, with simple_sitemap dev-5.x. Drop the note when Simple XML Sitemap has a Drupal 12 release. %%
 
 Go to **Extend**, check **Pathauto**, **Redirect**, **Redirect 404** and **Simple XML Sitemap**, and select **Install**. Drupal asks to install Token and Chaos Tools as well; select **Continue**.
 
@@ -211,7 +211,7 @@ Notice that every one of these helps people first. Accessibility and search engi
 >
 > <!-- include: examples/structured-data/hike-event.html as=hike-event.html -->
 >
-> With it, a search engine can show the hike as an event, with its date, in the results. Nobody types this by hand for every hike. The **Schema.org Metatag** module fills it in from the page's fields with tokens, as Pathauto does for addresses: `[node:field_date]` for the start date, `[node:field_meeting_place]` for the place. It builds on Metatag, and, like Metatag, it doesn't install on Drupal 12 yet.
+> With it, a search engine can show the hike as an event, with its date, in the results. Nobody types this by hand for every hike. The **Schema.org Metatag** module fills it in from the page's fields with tokens, as Pathauto does for addresses: `[node:field_date]` for the start date, `[node:field_meeting_place]` for the place. It builds on Metatag. As we write this, Metatag works with Drupal 12, but Schema.org Metatag doesn't yet.
 >
 > You've met one kind of structured data already: Easy Breadcrumb on Drupal CMS (Chapter 14) can add the breadcrumb as a Schema.org `BreadcrumbList`, so search engines can show where a page sits on the site. It does that on pages where the **Breadcrumbs** block is placed. Mercury draws its breadcrumb itself, without the block, so on the Drupal CMS site there's none to find: one more reason to look at a page's source, rather than trust a setting.
 

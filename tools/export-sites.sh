@@ -17,7 +17,8 @@
 #                    rebuilt site's sites/default/files/.
 #   after-import.php run on the rebuilt site after the content recipe: puts
 #                    back what the import can't bring (Focal Point's crops,
-#                    from focal-points.json).
+#                    from focal-points.json; the Spanish texts of Canvas's page
+#                    template, from canvas-translations.json).
 #   content/         a recipe holding the site's content, from core's
 #                    content:export (nodes, terms, media and their files, blocks,
 #                    menu links, users, comments...). Applied with `drush recipe`.
@@ -37,8 +38,6 @@
 #     focal point exported with each image (tools/export-content.php).
 #   - key.key.*: API keys (AI providers, Chapter 19). Even encrypted, they don't
 #     belong in a public repository; enter your own on a rebuilt site.
-#   - Spanish translations of Canvas templates (the Drupal CMS site's page
-#     template): an import can't install them (see below).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -63,6 +62,12 @@ export_site() {
   mkdir -p "$out/codebase/.ddev"
   cp "$site_dir/composer.json" "$site_dir/composer.lock" "$out/codebase/"
   [[ -d "$site_dir/patches" ]] && cp -R "$site_dir/patches" "$out/codebase/"
+  # Only the patches composer.json still applies: a module's new release can
+  # make one unnecessary, and its file stays behind in the site's folder.
+  for patch in "$out"/codebase/patches/*; do
+    [[ -f "$patch" ]] || continue
+    grep -q "patches/$(basename "$patch")\"" "$out/codebase/composer.json" || rm "$patch"
+  done
   [[ -f "$site_dir/patches.lock.json" ]] && cp "$site_dir/patches.lock.json" "$out/codebase/"
   cp "$site_dir/.ddev/config.yaml" "$out/codebase/.ddev/config.yaml"
 
@@ -78,6 +83,28 @@ export_site() {
     cp "$REPO/tools/export-content.php" "$tmp/"
     ddev drush php:script "$tmp/export-content.php" -- "/var/www/html/$tmp/content" "${CONTENT_TYPES[@]}" 2>&1 \
       | grep -v -e '^$' -e 'referenced by Term Parents'
+    # Translations of Canvas page and content templates (Chapter 18's Canvas
+    # Translate) hold only the translated inputs, without component_id. A
+    # running site imports them (config:import saves them as language
+    # overrides), but site:install --existing-config can save them as plain
+    # configuration, and Canvas's schema check stops the install (Canvas
+    # 1.14.2, Canvas Translate 1.0.0-beta2, 2026-12-22). So they go in
+    # canvas-translations.json, and after-import.php saves them after the
+    # install, as language overrides.
+    ddev drush php:eval '
+      $dir = "/var/www/html/'"$tmp"'";
+      $out = [];
+      foreach (glob("$dir/config/language/*/canvas.*.yml") as $file) {
+        $data = \Drupal\Component\Serialization\Yaml::decode(file_get_contents($file));
+        if (!isset($data["component_tree"])) {
+          continue;
+        }
+        $out[basename(dirname($file))][basename($file, ".yml")] = $data;
+        unlink($file);
+      }
+      if ($out) {
+        file_put_contents("$dir/canvas-translations.json", json_encode($out, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+      }'
   )
 
   rm -rf "$out/config" "$out/content" "$out/after-import.php"
@@ -97,21 +124,9 @@ export_site() {
       perl -pi -e 's/^status: true$/status: false/' "$index"
     done
   done
-  # Translations of Canvas page and content templates (Chapter 18's Canvas
-  # Translate) can't be imported: the override holds only the translated
-  # inputs, without component_id, and Canvas's schema check stops the import
-  # (Canvas 1.12.0, Canvas Translate 1.0.0-beta1). Leave them out, with Canvas
-  # Translate's record of the source text they were made from; the rebuilt
-  # site shows those templates in English on its Spanish pages. Not reported
-  # yet (PROJECT-LOG backlog); drop this when it's fixed.
-  for override in "$out"/config/language/*/canvas.*.yml; do
-    [[ -f "$override" ]] && grep -q "^component_tree:" "$override" || continue
-    local lang name
-    lang=$(basename "$(dirname "$override")"); name=$(basename "$override" .yml)
-    rm "$override" "$out/config/canvas_translate.baseline.$lang.$name.yml" 2>/dev/null || true
-  done
   rsync -a "$site_dir/$tmp/content/" "$out/content/content/"
-  rm -f "$out/focal-points.json"
+  rm -f "$out/focal-points.json" "$out/canvas-translations.json"
+  [[ -f "$site_dir/$tmp/canvas-translations.json" ]] && cp "$site_dir/$tmp/canvas-translations.json" "$out/"
   [[ -f "$site_dir/$tmp/focal-points.json" ]] && cp "$site_dir/$tmp/focal-points.json" "$out/"
   cp "$REPO/tools/after-import.php" "$out/"
   # core's exporter saves each file under its file name (photo.jpg), but the

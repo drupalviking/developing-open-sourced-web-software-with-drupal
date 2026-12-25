@@ -1,0 +1,129 @@
+_meta:
+  version: '1.0'
+  entity_type: media
+  uuid: 6b362ebb-c2ce-4c29-9b65-a98a1c33c680
+  bundle: image
+  default_langcode: en
+  depends:
+    a546e32c-8c27-4ca9-b0fa-d1fa333a9c08: file
+    0f27673a-6631-4cc7-ad2b-fe0b6770dd63: taxonomy_term
+    55c7aaac-b3b9-4b8e-aeb5-aa7b5ad9e23f: taxonomy_term
+default:
+  mid:
+    -
+      value: 21
+  revision_created:
+    -
+      value: 1798242661
+  status:
+    -
+      value: true
+  uid:
+    -
+      target_id: 1
+  name:
+    -
+      value: 'North Berwick Law above the town'
+  created:
+    -
+      value: 1798242661
+  changed:
+    -
+      value: 1798242661
+  revision_translation_affected:
+    -
+      value: true
+  path:
+    -
+      alias: null
+      langcode: en
+      pathauto: 1
+  content_translation_source:
+    -
+      value: und
+  content_translation_outdated:
+    -
+      value: false
+  field_license:
+    -
+      value: cc_by_sa_4_0
+  field_media_image:
+    -
+      alt: 'North Berwick Law above the old houses and church spire of North Berwick, with a green in front'
+      title: ''
+      width: 2489
+      height: 1689
+      entity: a546e32c-8c27-4ca9-b0fa-d1fa333a9c08
+  field_photographer:
+    -
+      value: 'Kim Traynor'
+  field_source:
+    -
+      uri: 'https://commons.wikimedia.org/wiki/File:Berwick_Law,_North_Berwick.JPG'
+      title: 'Wikimedia Commons'
+      options: {}
+  field_themes:
+    -
+      entity: 0f27673a-6631-4cc7-ad2b-fe0b6770dd63
+    -
+      entity: 55c7aaac-b3b9-4b8e-aeb5-aa7b5ad9e23f
+translations:
+  es:
+    mid:
+      -
+        value: 21
+    revision_created:
+      -
+        value: 1798242661
+    status:
+      -
+        value: true
+    uid:
+      -
+        target_id: 1
+    name:
+      -
+        value: 'North Berwick Law sobre el pueblo'
+    created:
+      -
+        value: 1798242661
+    changed:
+      -
+        value: 1798242661
+    revision_translation_affected:
+      -
+        value: true
+    path:
+      -
+        alias: null
+        langcode: es
+        pathauto: 1
+    content_translation_source:
+      -
+        value: en
+    content_translation_outdated:
+      -
+        value: false
+    field_license:
+      -
+        value: cc_by_sa_4_0
+    field_media_image:
+      -
+        alt: 'North Berwick Law sobre las casas antiguas y la aguja de la iglesia de North Berwick, con un prado delante'
+        title: ''
+        width: 2489
+        height: 1689
+        entity: a546e32c-8c27-4ca9-b0fa-d1fa333a9c08
+    field_photographer:
+      -
+        value: 'Kim Traynor'
+    field_source:
+      -
+        uri: 'https://commons.wikimedia.org/wiki/File:Berwick_Law,_North_Berwick.JPG'
+        title: 'Wikimedia Commons'
+        options: {}
+    field_themes:
+      -
+        entity: 0f27673a-6631-4cc7-ad2b-fe0b6770dd63
+      -
+        entity: 55c7aaac-b3b9-4b8e-aeb5-aa7b5ad9e23f

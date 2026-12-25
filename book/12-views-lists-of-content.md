@@ -100,6 +100,8 @@ The wizard sorted the hikes by **Authored on**, newest first: the hike *written*
 
 In the summer, when the club has a break, there may be no upcoming hikes at all. An empty page looks broken, so let's say so in words.
 
+(Your own list can be empty for another reason, too: if you typed the dates from our figures, they may already have passed, and a passed hike drops off the list. Give your hikes dates in the coming weeks. The box "About the dates in this book" in Chapter 7 explains why our figures say 2026, and why the finished sites you can download say 2037.)
+
 1. Next to **No results behavior**, select **Add**.
 2. Search for `text`, check **Text area** (in the **Global** category), and select **Apply (all displays)**.
 3. In **Content**, type something friendly, such as: `No hikes are planned right now. New hikes are usually announced a month ahead, so check back soon.` Select **Apply (all displays)**.

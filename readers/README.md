@@ -43,6 +43,8 @@ It downloads Drupal and its modules, so it takes a while. At the end it shows th
 
 They have names of their own, so they never touch the website you build yourself while you read.
 
+The upcoming hikes on these websites are in December 2037 and January 2038, so they stay upcoming for years; the book's figures say 2026. Chapter 7 of *Building Websites with Drupal* explains why ("About the dates in this book").
+
 > **Warning:** These websites are for your own computer only. Never put one on the internet: everyone can read its password here.
 
 ### Start over

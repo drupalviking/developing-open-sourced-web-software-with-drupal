@@ -63,7 +63,15 @@ The dashboard shows which providers are set up, and which model is used for each
 > ddev drush recipe ../recipes/drupal_cms_ai
 > ```
 >
-> The first downloads the recipe and every module it needs. Composer puts recipes in a `recipes/` folder next to `web/`, not inside it, which is why the second command starts with `../`. Composer also *unpacks* the recipe: it copies the recipe's own list of modules into your site's `composer.json`, so they stay when you no longer need the recipe. The second command applies it, as we applied core's *Default comments* recipe in Chapter 11. Drush asks for an OpenAI or Anthropic API key; press **Enter** twice to skip both and start with amazee.ai. We tried this on a new Drupal 11.4 core site: the same modules, the assistant in the toolbar of the Default Admin theme, and the same dashboard. On Drupal 12, not yet. The AI module itself supports Drupal 12 since version 1.6, from December 2026 (the newest is 1.6.0), but when we wrote this, the recipe (2.3.2) and the Anthropic provider still asked for Drupal 11. Don't let Composer talk you into it anyway. On our Drupal 12 core site, `composer require drupal/drupal_cms_ai` didn't refuse: it went back to an early release candidate of the recipe, 1.0.0-rc2, which doesn't say which Drupal versions it needs, and offered that with development versions of two modules. That isn't the recipe this chapter describes. If you followed this book on Drupal 11.5, the rest of this chapter works on your site too. Canvas AI needs Canvas, and the recipe installs that for you too, so the Canvas parts work on Drupal 11 core as well.
+> The first downloads the recipe and every module it needs. Composer puts recipes in a `recipes/` folder next to `web/`, not inside it, which is why the second command starts with `../`. Composer also *unpacks* the recipe: it copies the recipe's own list of modules into your site's `composer.json`, so they stay when you no longer need the recipe.
+>
+> The second command applies it, as we applied core's *Default comments* recipe in Chapter 11. Drush asks for an OpenAI or Anthropic API key; press **Enter** twice to skip both and start with amazee.ai.
+>
+> We tried this on a new Drupal 11.4 core site: the same modules, the assistant in the toolbar of the Default Admin theme, and the same dashboard. If you followed this book on Drupal 11.5, the rest of this chapter works on your site too. Canvas AI needs Canvas, and the recipe installs that for you too, so the Canvas parts work on Drupal 11 core as well.
+>
+> **On Drupal 12, not yet.** The AI module itself supports Drupal 12 since version 1.6, from December 2026 (the newest is 1.6.0). But when we wrote this, the recipe (2.3.2) and the Anthropic provider still asked for Drupal 11.
+>
+> Don't let Composer talk you into it. On our Drupal 12 core site, `composer require drupal/drupal_cms_ai` didn't refuse. It went back to an early release candidate of the recipe, 1.0.0-rc2, which doesn't say which Drupal versions it needs, and offered that with development versions of two modules. That isn't the recipe this chapter describes.
 
 ## Asking the assistant
 

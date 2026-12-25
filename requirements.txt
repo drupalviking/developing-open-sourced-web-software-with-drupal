@@ -1,2 +1,6 @@
 PyYAML>=6.0
 playwright
+# tools/pdf.py
+typst>=0.15
+Pillow
+PyMuPDF

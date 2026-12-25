@@ -1,0 +1,4 @@
+.DS_Store
+
+# The websites scripts/setup.sh builds.
+built-sites/

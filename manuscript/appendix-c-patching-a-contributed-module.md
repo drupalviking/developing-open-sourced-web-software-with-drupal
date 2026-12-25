@@ -36,7 +36,7 @@ Composer asks whether to trust the plugin, because plugins run code during insta
 
 <!-- include: examples/search/composer-extra.json as=composer.json -->
 
-The descriptions are for people: say what the patch fixes, and link the issue, so that you, or whoever looks after the site next year, can check whether it's still needed. (Ignore `drupal-lenient` for now; it's the next section.) The patch files themselves go in your `patches/` folder; ours are in `examples/search/patches/`, if you want to see what they look like. If your `composer.json` already has an `extra` section, as Drupal's usually does, add `patches` inside it, next to what's there.
+The descriptions are for people: say what the patch fixes, and link the issue, so that you, or whoever looks after the site next year, can check whether it's still needed. (Ignore `drupal-lenient` for now; it's the next section.) The patch files themselves go in your `patches/` folder; ours are in [the book's `examples/search/patches/` folder](https://github.com/drupalviking/drupal-open-university-books/tree/main/site-building/examples/search/patches), if you want to see what they look like. If your `composer.json` already has an `extra` section, as Drupal's usually does, add `patches` inside it, next to what's there.
 
 Then tell the plugin to read the list, and apply it:
 

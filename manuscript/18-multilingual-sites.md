@@ -152,7 +152,7 @@ The form that opens is the page's edit form, with the English text in it, ready 
 
 Notice also that the field labels, **Body** for example, are still in English. They're configuration, which we translate later.
 
-Fill in the Spanish from `examples/club/spanish.md`, where you'll find all the Spanish texts of this chapter: the [title, the text and the address](../examples/club/spanish.md) of every page, hike, news item, album, term, photo and block. The About page is "Sobre el club", at `/sobre-el-club`. The Basic pages have no pattern, so we type their addresses by hand, as we did in English.
+Fill in the Spanish from `examples/club/spanish.md`, one of the book's files (see the Preface), where you'll find all the Spanish texts of this chapter: the [title, the text and the address](../examples/club/spanish.md) of every page, hike, news item, album, term, photo and block. The About page is "Sobre el club", at `/sobre-el-club`. The Basic pages have no pattern, so we type their addresses by hand, as we did in English.
 
 ![The Create Spanish translation of About the club form, in Spanish: Título Sobre el club, the body in Spanish, and URL alias /sobre-el-club in the sidebar](images/18-translate-about.png)
 *Figure 18.12: Translating the About page, on a form in Spanish*

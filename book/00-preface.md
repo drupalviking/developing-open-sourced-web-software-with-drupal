@@ -1,6 +1,6 @@
 # Preface
 
-Welcome to *Developing Open Sourced Web Software with Drupal*. This is a book for people who have never seen Drupal before, and who want to learn how to build a real website with it. Not a toy website, but the kind of site an organization actually runs: with different kinds of content, people who log in and edit, lists that update themselves, images in all sizes, and more than one language.
+Welcome to *Building Websites with Drupal*. This is a book for people who have never seen Drupal before, and who want to learn how to build a real website with it. Not a toy website, but the kind of site an organization actually runs: with different kinds of content, people who log in and edit, lists that update themselves, images in all sizes, and more than one language.
 
 The book is also open source, meaning that you can freely download, reuse, modify and redistribute any part of it as you like, under the terms of the Creative Commons Attribution-ShareAlike 4.0 International license (CC BY-SA 4.0). Why write a book on open source if we don't do it open-sourcingly! ;-) If you find a mistake, or think something could be explained better, you're very welcome to help. More on that at the end of this preface.
 
@@ -75,6 +75,12 @@ Each chapter opens with what it covers, and why it matters for our club site. Th
 
 Every chapter ends with a **summary** of what you've learned, a set of **exercises**, and **Want to know more?**, a list of places to read further. The exercises go from repeating what the chapter showed on new data, to small open tasks on the club site. The harder ones are marked *(challenge)*. If you're using the book in a course, the exercises make good assignments.
 
+## The book's files
+
+Some chapters use files we've made for you: the club's photos and logo, the Spanish texts, a few patches. You'll find them at <https://github.com/drupalviking/drupal-open-university-books>, together with the newest version of this book. On that page, select **Code** > **Download ZIP** to get everything at once; you don't need to know Git. When a chapter mentions the `examples/` folder, it's the one inside `site-building/`.
+
+The finished club site is there too, on Drupal core and on Drupal CMS, with a script that builds it on your computer. Use it to compare with your own, or to start over if something breaks.
+
 ## Conventions used
 
 - Text you see on the screen, such as the names of buttons, links, and fields, is in **bold**: click **Save**.
@@ -89,7 +95,7 @@ Every chapter ends with a **summary** of what you've learned, a set of **exercis
 
 ## For teachers
 
-A teachers' kit is being written alongside the book, with slides and teaching notes for each chapter: how long it takes, what to show live, and what to leave for the exercises. It works for a Drupal in a Day workshop and for a university course. You'll find it in the `slides/` folder of the book's repository.
+A teachers' kit is being written alongside the book, with slides and teaching notes for each chapter: how long it takes, what to show live, and what to leave for the exercises. It works for a Drupal in a Day workshop and for a university course. When it's ready, you'll find it with the book's files.
 
 ## How this book was made
 
@@ -100,3 +106,19 @@ The book is built so that this is possible. Screenshots are taken by a script fr
 ## Help make this book better
 
 This book lives in a public Git repository: <https://github.com/drupalviking/developing-open-sourced-web-software-with-drupal>. If you find a mistake, a screen that has changed, or an explanation that didn't work for you, please open an issue there, or, even better, send a pull request with the fix. That's how open source works, and it's how this book will stay current. Come for the code, stay for the community!
+
+## Acknowledgments
+
+There's one name on the cover, but this book wouldn't exist without many more people. The names in parentheses are the ones they use on drupal.org.
+
+- **Martin Anderson-Clutz** (mandclu) and **Gareth Alexander** (the_g_bomb), who have presented Drupal in a Day together with Hilmar.
+- **Guzman Bellows** (guzmanb), **Jean-Paul Vosmeer** (jean-paul) and **Rachel Lawson** (Rachel Norfolk), who founded the [Drupal Open University Initiative](https://www.drupal.org/project/open_university) together with Hilmar.
+- **Everyone in the initiative**, for all their hard work, with special thanks to **Kwasi Afreh** (kafreh), **Nico Grienauer**, **Norah Schrum** (tekNorah) and **Fei Lauren** for what they've done for Drupal in a Day.
+- **The photographers** who share their pictures of Edinburgh and the hills around it on Wikimedia Commons, so that our club has something to show.
+- **The Drupal community**, who write the software, answer the questions, and make newcomers feel at home.
+
+And if your name should be here and isn't: that's Hilmar's memory, not your work. Tell us, and we'll put it right in the next version.
+
+## Buy the author a coffee
+
+This book is free to read, share and teach from, and you don't owe anyone anything for it. But writing it, and keeping it up to date with Drupal, takes many evenings. If it helped you, and you'd like to say thanks, you can buy Hilmar a coffee at <https://ko-fi.com/drupalviking>. It's very much appreciated! And if you can't, telling someone else about the book helps just as much.

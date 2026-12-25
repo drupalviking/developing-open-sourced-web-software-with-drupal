@@ -133,7 +133,7 @@ Olivero has fewer settings than Solo, but enough to make it the club's own. On *
 The tabs at the top are worth a look. **Global settings** apply to every theme; each theme's own tab overrides them for that theme. We set everything on Olivero's tab, so it doesn't affect any other theme.
 
 - **Page element display**: whether to show user pictures next to content and comments, the "(not verified)" mark next to comments from visitors without an account, and the shortcut icon. Leave them.
-- **Logo image**: Olivero comes with **Use the logo supplied by the theme** turned off, which is why the club has had no logo so far. Under **Upload logo image**, choose the club's logo, `lens-and-trail-logo.svg` from the book's `examples/club/` folder (or a logo of your own).
+- **Logo image**: Olivero comes with **Use the logo supplied by the theme** turned off, which is why the club has had no logo so far. Under **Upload logo image**, choose the club's logo, `lens-and-trail-logo.svg` from [the book's `examples/club/` folder](https://github.com/drupalviking/drupal-open-university-books/tree/main/site-building/examples/club) (or a logo of your own).
 
 ![The Logo image settings with Use the logo supplied by the theme off and lens-and-trail-logo.svg chosen under Upload logo image; below, Favicon with Use the favicon supplied by the theme on, and the start of Olivero Utilities](images/16-olivero-logo.png)
 *Figure 16.9: The club's logo*

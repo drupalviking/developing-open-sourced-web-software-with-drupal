@@ -4,6 +4,9 @@ PDF Exports
 # Obsidian: which notes are open, per person. Changes every time the vault is opened.
 .obsidian/workspace.json
 
+# Obsidian: each person's own look (theme, ribbon). The settings the book needs are in app.json.
+.obsidian/appearance.json
+
 # Python venv for tools/ (Playwright, PyYAML)
 .venv/
 

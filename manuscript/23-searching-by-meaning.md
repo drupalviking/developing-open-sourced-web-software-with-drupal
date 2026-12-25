@@ -167,7 +167,7 @@ You can build an agent like this by hand, on this page, and give it to an assist
 
 A chatbot for visitors would be a block in the site's header or footer. Here we hit a wall. On Drupal CMS, the header and footer are a Canvas page template (Chapter 14), and Canvas only offers blocks whose settings it can check fully, which the chatbot block's aren't, yet. So visitors can't get the chatbot.
 
-We tried the guide in the admin chatbot instead. Go to **Structure** > **Block layout**, select the **Default Admin** theme, configure the **Drupal Agent Chatbot** block, and choose **Hike guide** as its **AI Assistant**. Remember to switch it back to the Drupal CMS Assistant afterwards, if you use that one for building the site.
+We tried the guide in the admin chatbot instead. Go to **Structure** > **Block layout**, select the **Gin** tab, configure the **Drupal Agent Chatbot** block, and choose **Hike guide** as its **AI Assistant**. Remember to switch it back to the Drupal CMS Assistant afterwards, if you use that one for building the site.
 
 %% Author: the hike guide was tested 2026-11-14 (agent `hike_guide`, assistant `hike_guide`, tool `ai_search:rag_search` with index forced). The assistant was saved through its form on 2026-11-14 with the RAG threshold 0.2, which forced min_score 0.2 on the agent (scores for good matches were 0.30 to 0.44 with text-embedding-3-small). Labels still to check: the chatbot block's settings. Issue drafts for the tracker default and for the chatbot block in Canvas are in the author's `issue-drafts` folder (PROJECT-LOG Backlog); if either is fixed, update the text, and place the chatbot in Mercury's footer. %%
 

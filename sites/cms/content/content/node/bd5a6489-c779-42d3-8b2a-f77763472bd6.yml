@@ -65,7 +65,7 @@ default:
       format: content_format
   field_date:
     -
-      value: '2026-12-19T09:30:00'
+      value: '2037-12-19T09:30:00'
   field_difficulty:
     -
       value: easy
@@ -142,7 +142,7 @@ translations:
         format: content_format
     field_date:
       -
-        value: '2026-12-19T09:30:00'
+        value: '2037-12-19T09:30:00'
     field_difficulty:
       -
         value: easy

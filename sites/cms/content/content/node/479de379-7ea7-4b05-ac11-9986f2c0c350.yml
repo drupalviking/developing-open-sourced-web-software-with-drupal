@@ -55,7 +55,7 @@ default:
       value: false
   field_date:
     -
-      value: '2027-01-16T17:30:00'
+      value: '2038-01-16T17:30:00'
   field_difficulty:
     -
       value: moderate
@@ -119,7 +119,7 @@ translations:
         value: false
     field_date:
       -
-        value: '2027-01-16T17:30:00'
+        value: '2038-01-16T17:30:00'
     field_difficulty:
       -
         value: moderate

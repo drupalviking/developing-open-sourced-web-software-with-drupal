@@ -68,7 +68,7 @@ default:
       format: basic_html
   field_date:
     -
-      value: '2027-01-02T09:00:00'
+      value: '2038-01-02T09:00:00'
   field_difficulty:
     -
       value: hard
@@ -142,7 +142,7 @@ translations:
         format: basic_html
     field_date:
       -
-        value: '2027-01-02T09:00:00'
+        value: '2038-01-02T09:00:00'
     field_difficulty:
       -
         value: hard

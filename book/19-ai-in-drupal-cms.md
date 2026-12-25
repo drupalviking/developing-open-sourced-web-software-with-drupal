@@ -46,7 +46,7 @@ Project Browser downloads the modules and applies the recipe, which takes a minu
 The recipe installs more than a dozen modules. The ones to know are:
 
 - **AI** (`ai`), the base: it talks to providers, and the other modules use it. It never talks to a provider itself; a *provider module* does that, one per provider (`ai_provider_amazeeio`, `ai_provider_openai`, `ai_provider_anthropic`).
-- **AI Assistant API**, **AI Chatbot** and **AI Agents**: the assistant in the toolbar, and the tools it may use.
+- **AI Assistant API**, **AI Chatbot** and **AI Agents**: the assistant in the toolbar, and the tools it may use. AI Chatbot has moved out of the AI module into a project of its own, *AI DeepChat* (`drupal/ai_deepchat`), and the recipe installs that. If your Status report lists **AI Chatbot** under deprecated modules, your site still runs the old copy inside the AI module: `ddev composer require drupal/ai_deepchat` swaps it for the new one, with nothing else to change. Do it before the AI module's version 2.0, which removes the old copy.
 - **AI Image Alt Text**: the **Generate with AI** button on image fields.
 - **Canvas AI**: the AI panel in Canvas.
 - **AI Dashboard**: an overview at **Configuration** > **AI** (`/admin/config/ai`).
@@ -63,7 +63,15 @@ The dashboard shows which providers are set up, and which model is used for each
 > ddev drush recipe ../recipes/drupal_cms_ai
 > ```
 >
-> The first downloads the recipe and every module it needs. Composer puts recipes in a `recipes/` folder next to `web/`, not inside it, which is why the second command starts with `../`. Composer also *unpacks* the recipe: it copies the recipe's own list of modules into your site's `composer.json`, so they stay when you no longer need the recipe. The second command applies it, as we applied core's *Default comments* recipe in Chapter 11. Drush asks for an OpenAI or Anthropic API key; press **Enter** twice to skip both and start with amazee.ai. We tried this on a new Drupal 11.4 core site: the same modules, the assistant in the toolbar of the Default Admin theme, and the same dashboard. On Drupal 12, not yet: when we wrote this, the recipe needed Drupal 11.4 or newer, and the AI module (1.5.2) supported Drupal 10 and 11 only, so Composer refused to install it on our Drupal 12 core site. If you followed this book on Drupal 11.5, the rest of this chapter works on your site too. Canvas AI needs Canvas, and the recipe installs that for you too, so the Canvas parts work on Drupal 11 core as well (Chapter 8 explains why our own core site can't have Canvas yet).
+> The first downloads the recipe and every module it needs. Composer puts recipes in a `recipes/` folder next to `web/`, not inside it, which is why the second command starts with `../`. Composer also *unpacks* the recipe: it copies the recipe's own list of modules into your site's `composer.json`, so they stay when you no longer need the recipe.
+>
+> The second command applies it, as we applied core's *Default comments* recipe in Chapter 11. Drush asks for an OpenAI or Anthropic API key; press **Enter** twice to skip both and start with amazee.ai.
+>
+> We tried this on a new Drupal 11.4 core site: the same modules, the assistant in the toolbar of the Default Admin theme, and the same dashboard. If you followed this book on Drupal 11.5, the rest of this chapter works on your site too. Canvas AI needs Canvas, and the recipe installs that for you too, so the Canvas parts work on Drupal 11 core as well.
+>
+> **On Drupal 12, not yet.** The AI module itself supports Drupal 12 since version 1.6, from December 2026 (the newest is 1.6.0). But when we wrote this, the recipe (2.3.2) and the Anthropic provider still asked for Drupal 11.
+>
+> Don't let Composer talk you into it. On our Drupal 12 core site, `composer require drupal/drupal_cms_ai` didn't refuse. It went back to an early release candidate of the recipe, 1.0.0-rc2, which doesn't say which Drupal versions it needs, and offered that with development versions of two modules. That isn't the recipe this chapter describes.
 
 ## Asking the assistant
 

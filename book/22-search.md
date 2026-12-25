@@ -59,8 +59,6 @@ Download Search API with Composer, as in Chapter 11:
 ddev composer require drupal/search_api
 ```
 
-> **A note on Drupal 12.** As we write this, Search API's newest release says it supports Drupal 12, but two parts of it don't quite: its pages for managing an index show empty tables, and its **Database Search** module, the backend we need, refuses to install, because its own description file still lists Drupal 10 and 11 only. Both are fixed in Search API's development code, but not yet in a release. Until they are, the club's site uses the fixes as *patches*: small files that change a module's code in a way Composer can repeat every time it installs the module. The two patches are among the book's files, in [`examples/search/patches/`](https://github.com/drupalviking/drupal-open-university-books/tree/main/site-building/examples/search/patches), and **Appendix C, *Patching a Contributed Module***, shows how to add them to your site, step by step. Do that first, then come back here. By the time you read this, a new release of Search API may have made the appendix unnecessary for this chapter; the appendix tells you how to check.
-
 Go to **Extend**, filter on `search`, and check **Search API** and **Database Search**. Leave **Database Search Defaults** alone: it makes a ready-made server, index and view for you, which is handy, but we want to see how the parts fit together, and build them ourselves. Select **Install**.
 
 ![Extend filtered on search, with Database Search and Search API checked, and Database Search Defaults not](images/22-extend.png)
@@ -281,8 +279,6 @@ Why not the header, where most sites have their search box? Because of how Olive
 ## Suggestions while you type: Search API Autocomplete
 
 Most visitors know search boxes that suggest words as they type, and show the first results before they've finished. **Search API Autocomplete** adds that to any Search API view. It's a separate contributed module, by the same team as Search API.
-
-> **On Drupal 12.** As we write this, Search API Autocomplete has no release for Drupal 12. Its maintainers have the changes it needs in a *merge request*, a proposed change waiting to be accepted, and it works on the club's site with it. Appendix C shows how to install a module like this: Composer's *lenient* plugin lets Composer install it anyway, and the merge request goes in as a patch. If you followed the appendix for Search API, the autocomplete patch is already in the same list.
 
 ```
 ddev composer require drupal/search_api_autocomplete

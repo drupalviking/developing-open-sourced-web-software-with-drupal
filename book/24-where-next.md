@@ -2,7 +2,7 @@
 
 Twenty-three chapters ago, Lens & Trail was an idea: a small club in Edinburgh that wanted a place for its hikes and its photos. Now it has a site, in two languages, with hikes, albums, news, members, roles, nice addresses, a search box, backups, and a plan for going live. And you built it.
 
-This last chapter has no new screens on the club's site. It's about what comes after the book: the people behind Drupal, and how you can be one of them. Chapter 2 told you who makes Drupal. Here we show you how you can take part, even if you never write a line of code, with a real example from the writing of this book. Then we look at where to learn more, where Drupal skills can take you, and what the club could build next.
+This last chapter has no new screens on the club's site. It's about what comes after the book: the people behind Drupal, and how you can be one of them. Chapter 2 told you who makes Drupal. Here we show you how you can take part, even if you never write a line of code, with two real examples from the writing of this book. Then we look at where to learn more, where Drupal skills can take you, and what the club could build next.
 
 ## You're already part of it
 
@@ -30,29 +30,54 @@ drupal.org's [Contributor guide](https://www.drupal.org/community/contributor-gu
 > - **The DA**: the Drupal Association (Chapter 2).
 > - **A camp**: a DrupalCamp, a local or regional conference.
 
-## How an issue works: a story from this book
+## How an issue works: two stories from this book
 
-Every change to Drupal, from a typo in a help text to a new feature, starts as an **issue**: a page on drupal.org that describes a problem, where people discuss it, propose a fix, and test it. Each project, core included, has its own list of issues, its **issue queue**. Here's how one of them came to be, while we were writing this book.
+Every change to Drupal, from a typo in a help text to a new feature, starts as an **issue**: a page on drupal.org that describes a problem, where people discuss it, propose a fix, and test it. Each project, core included, has its own list of issues, its **issue queue**. Here are two that came out of writing this book.
 
-### Something isn't right
+### One bug, two fixes
 
-While we retook the screenshots for Chapter 15, our script deleted the user fields *Camera* and *About me*, and made them again, with the same names. A few days later, the club's Status report showed an error we hadn't seen before: **Entity/field definitions: Mismatched entity and/or field definitions**, with "The user.field_camera field needs to be updated." Nothing on the site was broken. The fields worked, the data was there. But an error on the Status report is an error, and Chapter 20 told you not to ignore them.
+The first story goes all the way, from a crash to a fix in Drupal, and it shows the newer way many Drupal projects work now. It had more bumps than we expected, too. We've left them all in, because they're part of how it goes.
 
-### Search first
+**A crash in Chapter 18.** In Chapter 18, Canvas Translate stopped with "Something went wrong on our end" on a new Drupal CMS site. The site's log (Chapter 20) had the real message: a *TypeError*, PHP's way of saying that a piece of code got a different kind of value from the one it expected. The cause was tiny. Drupal CMS comes with a page template for its **Utility page** content type, with a Heading at the top. The Heading has an optional link, and the template stores the empty link as empty text (`''`) instead of leaving it out. Canvas expects a link to be a small bundle of values, an address and its options, not text, and the code that gathers the texts to translate crashed on it. We searched the Canvas and Canvas Translate queues, found nothing, and gave Chapter 18 a workaround: a short script that removes the empty link. Then we moved on to the next chapter, as you do when you're writing a book.
 
-The first rule on drupal.org is to search the queue before you report anything: the chances are that someone has seen it before you. We searched Drupal core's queue for the message. There were many issues with it, because it can have many causes, and one that looked like ours: an issue from 2016 about deleting a field and making a new one with the same name. It was fixed, though: it was about the field's *data*, and our data was fine. Ours was something else.
+**Two projects, two fixes.** Six weeks later, while we moved the book to the December releases, we checked again: still there. This time we decided to fix it instead of working around it. The bug sits between two projects, and each could fix its half:
+
+- **Drupal CMS** could stop storing the empty link. That helps every new site, but not the sites that are already installed.
+- **Canvas** could treat empty text where it expects a link as "no link", the way it already treats a link that's missing. That helps every site, old and new.
+
+Both are worth doing, so we wrote two issues, one in each queue, and linked them to each other. On the way we found two Canvas issues about empty links that looked related. We read them, saw that they were about other parts of the code, and mentioned them in ours anyway, so the maintainers wouldn't have to wonder.
+
+**With an AI, and saying so.** Claude, the AI assistant that helps with this book (the Preface tells you how), did much of the technical work. It traced the crash to the exact line in Canvas, wrote both fixes, and wrote a **test** for Canvas: a small program that builds a template with the empty link and checks that nothing crashes. It ran the test with the fix and without it (without it, the test fails, as it should), ran Canvas's other translation tests, and installed a new Drupal CMS site from the corrected template to check the Drupal CMS fix. Then Hilmar went through it all again on his own computer, step by step: install, watch it fail, apply the fix, watch it work. The projects ask you to say when you've used AI: the issues in these queues have a section for it, **AI disclosure**, and Canvas's merge requests have a line for it. We filled in both. An AI can write a fix, but a person has to understand it, test it, and answer for it in the issue.
+
+**No more patches.** Our drafts ended with patch files, the way fixes were shared on drupal.org for twenty years. Hilmar spotted the catch: the Canvas and Drupal CMS queues have moved to **GitLab**, on git.drupalcode.org, where an issue is called a **work item**, and fixes come as **merge requests** (Appendix C shows you what one looks like from the outside). A merge request needs somewhere to live: an **issue fork**, a copy of the project's code that belongs to the issue, where everyone working on the issue can add their changes. So the drafts were rewritten.
+
+**Where's the button?** The drupal.org documentation we found said to select **Create issue fork** on the issue. There was no such button. On GitLab, a bot, **DrupalBot**, posts the first comment on every issue, with a link to a page on drupal.org where you create the fork (writing `/do:fork` as a comment does the same). Documentation lags behind changes like this one, and fixing it is one of the ways you can help.
+
+**A bug in the way of the bug.** To try the fixes himself, Hilmar installed a new Drupal CMS site, and the installation stopped: `"gin_toolbar" is not a known module or theme`. That had nothing to do with us. A new release of the Gin admin theme no longer brought along a module that Drupal CMS expected to come with it. One extra Composer command got us past it, and Drupal CMS fixed it the same day, in its 2.3.2 release. Our own step-by-step instructions had two mistakes in them as well, which Hilmar found by following them. Open source moves fast, sometimes in several directions at once.
+
+**The robots' verdict.** Hilmar posted both issues and opened the two merge requests. Every merge request starts a **pipeline**: the project's automatic checks, which run on drupal.org's servers, test the change on several versions of Drupal, and check the code's style. Canvas's pipeline said no. One of its checks, **PHPStan**, reads code for mistakes in the kinds of values it passes around, and it found one in our new test, of all places. A one-line change in a second commit fixed it. (The merge request's description had a stray line in it that turned half of it into code, too. Hilmar edited it.) Then the pipeline failed again, this time in the tests on Drupal 12. We read the logs: every failure came from another module that Canvas uses in its tests, which doesn't work with Drupal 12 yet, and the other Canvas merge requests that week failed in exactly the same way. Our own test passed everywhere it ran. Not every red cross is yours, but the only way to know is to read the log.
+
+**Twenty-two minutes.** Hilmar posted the Drupal CMS issue at 14:38 (UTC), and opened its merge request at 14:49. At 15:00, Adam G-H (phenaproxima on drupal.org), one of the people who look after Drupal CMS, had merged it and closed the issue. It goes out in the next Drupal CMS release, so new sites won't get the empty link.
+
+The Canvas fix is a change to code that many sites run, and as we write, it's waiting for review. That's normal: someone has to read it and test it, perhaps ask for changes, and the Canvas team decides when it's ready. Until a Canvas release has it, Chapter 18 keeps its workaround. 
+
+**What it took.** Look at what we did: we noticed something wrong, searched, read the log, described the problem so a stranger could follow it, tested, read the documentation, rewrote our work when the rules had changed, and read a failed pipeline. Only one of those was writing code, and an AI did a lot of that part. Everything else is what this chapter is about, and you can do all of it.
+
+### A second story: a bug in Drupal core
+
+The second story is at an earlier stage: a report with a fix, waiting for someone to review it. It's also a good example of what a bug report needs.
+
+**Something isn't right.** While we retook the screenshots for Chapter 15, our script deleted the user fields *Camera* and *About me*, and made them again, with the same names. A few days later, the club's Status report showed an error we hadn't seen before: **Entity/field definitions: Mismatched entity and/or field definitions**, with "The user.field_camera field needs to be updated." Nothing on the site was broken. The fields worked, the data was there. But an error on the Status report is an error, and Chapter 20 told you not to ignore them.
+
+**Search first.** The first rule on drupal.org is to search the queue before you report anything: the chances are that someone has seen it before you. We searched Drupal core's queue for the message. There were many issues with it, because it can have many causes, and one that looked like ours: an issue from 2016 about deleting a field and making a new one with the same name. It was fixed, though: it was about the field's *data*, and our data was fine. Ours was something else.
 
 So we tried to make it happen again, on purpose, on a fresh copy of the newest development version of Drupal core (the second rule: check that the problem is still there in the newest code). Add a field, give it a value, delete the field, make a new one with the same name, run cron. The error came back every time. That's the most valuable thing a bug report can have: **steps to reproduce**, a recipe anyone can follow to see the problem for themselves.
 
-### Find the cause, if you can
+**Find the cause, if you can.** Deleting a field that has data doesn't remove the data at once: Drupal keeps it until cron cleans it up, a little at a time. When it finally cleaned up the old *Camera* field, it also threw away a small record that Drupal keeps about each field's database table, and by then that record belonged to the new *Camera* field. Hence the error.
 
-Deleting a field that has data doesn't remove the data at once: Drupal keeps it until cron cleans it up, a little at a time. When it finally cleaned up the old *Camera* field, it also threw away a small record that Drupal keeps about each field's database table, and by then that record belonged to the new *Camera* field. Hence the error.
+That part took a developer, and you don't need it to report a bug: a clear report with steps to reproduce is a real contribution on its own. But since we had found the cause, we wrote a fix (a few lines), and a test that runs the steps and checks that the record is still there afterwards. The test fails without the fix and passes with it, which is how the people who look after core know the fix does what it says.
 
-That part took a developer, and you don't need it to report a bug: a clear report with steps to reproduce is a real contribution on its own. But since we had found the cause, we wrote a fix (a few lines), and a test: a small program that runs the steps and checks that the record is still there afterwards. The test fails without the fix and passes with it, which is how the people who look after core know the fix does what it says.
-
-### Write it up
-
-A good issue has a clear title, and a summary that a stranger can follow. Drupal core's issues use the same headings, and ours had them all:
+**Write it up.** A good issue has a clear title, and a summary that a stranger can follow. Drupal core's issues use the same headings, and ours had them all:
 
 - **Problem/Motivation**: what goes wrong, and why it matters.
 - **Steps to reproduce**: the recipe.
@@ -60,14 +85,21 @@ A good issue has a clear title, and a summary that a stranger can follow. Drupal
 - **Remaining tasks**: what's left to do, such as a review, or a decision about sites that already have the error.
 - Changes to the **user interface**, the **API** (what other code relies on) and the **data model**: none, in our case.
 
-We posted it as [issue #NNNNNNN](https://www.drupal.org/project/drupal/issues/NNNNNNN), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016.
+**Check again before you post.** We wrote the fix in November, and only posted it six weeks later, in December. Core changes every day, so first we checked it again on the newest code. The bug was still there, the fix still applied, and the test still failed without it and passed with it. This time Claude also ran PHPStan, the check that said no to our Canvas test, and it found a mistake in the fix itself. The fix asked Drupal for the list of fields in a way that works on every real site, but that Drupal's code doesn't promise will always be there, and PHPStan doesn't let that through. The merge request's pipeline would have said no, as Canvas's did. The code turned out to keep the same list already, so the fix got shorter, too.
+
+Then Hilmar posted it as [issue #3648796](https://www.drupal.org/project/drupal/issues/3648796), *Purging a deleted field removes the schema data of a new field with the same name*, in the *field system* part of core, as a **Bug report** with **Normal** priority, and linked it to the issue from 2016. He made an issue fork, pushed the fix to it and opened a merge request, and this time the pipeline passed on the first try.
+
+![Our core issue on drupal.org: the title, the summary under its headings, and a box with the status Needs review, the project, version, component, priority and category](images/24-issue.png)
+*Figure 24.1: Our issue in Drupal core's queue*
+
+The box on the right is the issue's metadata. **Needs review** is its status, which we come to next. Under the summary, further down the page, are the issue fork, the merge request and the comments.
 
 ### What happens next
 
 An issue moves through **statuses**, which you can see at the top of every issue, and filter by in every queue:
 
 1. **Active**: reported, nobody has proposed a fix yet.
-2. **Needs review**: there's a proposed fix, and it needs someone to look at it and test it. That's where ours started.
+2. **Needs review**: there's a proposed fix, and it needs someone to look at it and test it. That's where our core issue started.
 3. **Needs work**: someone looked, and something needs changing. Issues go back and forth between these two, often several times. It's normal, and nobody takes it personally.
 4. **Reviewed & tested by the community** (RTBC): someone other than the author has tested it and is happy with it.
 5. **Fixed**: a core committer (Chapter 2) has accepted it into Drupal. Two weeks later it becomes **Closed (fixed)**.
@@ -78,9 +110,10 @@ This can take days or years, depending on how many people care about the issue a
 
 > **Note:** Security holes are the one exception to "report it in the queue". Never post them in public: report them to the security team, which works in private until a fix is out (Chapter 20).
 
-> **Try it:** Look at a queue. Go to the Pathauto project page (Chapter 17), and select **All issues** in the box on the right. You'll see the queue, with a filter at the top. Set **Status** to **Needs review**, and open one of the issues. Read the summary and the comments: what's the problem, who proposed the fix, and what did the reviewers say?
+> **Try it:** Look at a queue. Go to the Pathauto project page (Chapter 17), and select **All issues** in the box on the right. You'll see the queue, with a filter at the top. Set **Status** to **Needs review**, select **Search**, and open one of the issues. Read the summary and the comments: what's the problem, who proposed the fix, and what did the reviewers say?
 >
-> 
+> ![Pathauto's issue queue, filtered to show only issues with the status Needs review, with the filter at the top and a table of issues below](images/24-queue.png)
+> *Figure 24.2: Pathauto's queue, filtered by Needs review*
 
 ### Your first contribution
 
@@ -164,7 +197,7 @@ A club never stops having ideas, though. Here are a few the club could ask for n
 - **Favorites and photo of the month**: members mark photos they like, and the most popular wins. The **Flag** module lets people mark content, and a view counts the marks.
 - **A shop**: calendars and prints of the members' photos. **Drupal Commerce** is a whole shop, built from Drupal's own pieces: products are entities, with fields.
 
-You know how to find each of these now (Chapter 11), how to judge them, and how to check whether they support your Drupal version. They're all big, well-kept modules with many sites using them, and their Drupal 12 releases are expected soon after Drupal 12 itself; check the project page all the same, as Chapter 20 showed. Whichever you pick, you'll recognize the pieces: content types, fields, views, roles, and configuration that moves from your computer to the live site.
+You know how to find each of these now (Chapter 11), how to judge them, and how to check whether they support your Drupal version. They're all big, well-kept modules with many sites using them. Not all of them have a Drupal 12 release yet while we write this (Group has, Webform and Commerce are still on their way), so check the project page first, as Chapter 20 showed. Whichever you pick, you'll recognize the pieces: content types, fields, views, roles, and configuration that moves from your computer to the live site.
 
 ## Summary
 
@@ -172,6 +205,7 @@ In this chapter you learned:
 
 - That contributing to Drupal isn't only code: reporting, testing, documentation, translation, answering questions, and organizing all count.
 - How an issue works, from a report with steps to reproduce to a fix with credit for everyone who helped, and what the statuses mean.
+- How a fix gets into a project that uses GitLab: an issue fork, a merge request, and a pipeline of automatic checks.
 - Where to start: the contributor guide, Novice issues, localize.drupal.org, and Drupal Slack.
 - What events there are, from a meetup to DrupalCon, and why the contribution day is worth going to.
 - What the Drupal Association does, and how to support it.
@@ -191,7 +225,8 @@ In this chapter you learned:
 
 - drupal.org's [Contributor guide](https://www.drupal.org/community/contributor-guide): ways to help, by task, role and skill.
 - [Issue etiquette](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/issue-etiquette), before you post your first comment.
-- Our issue: [#NNNNNNN](https://www.drupal.org/project/drupal/issues/NNNNNNN), *Purging a deleted field removes the schema data of a new field with the same name*.
+- Our issue: [#3648796](https://www.drupal.org/project/drupal/issues/3648796), *Purging a deleted field removes the schema data of a new field with the same name*.
+- Our second story: Canvas [#3592580](https://git.drupalcode.org/project/canvas/-/work_items/3592580), *TMGMT extractor crashes with a TypeError when a link input is stored as an empty string*, and Drupal CMS [#3591556](https://git.drupalcode.org/project/drupal_cms/-/work_items/3591556), *Starter's Utility page template stores the heading's link as an empty string, which crashes Canvas Translate*.
 - [localize.drupal.org](https://localize.drupal.org/), for translators.
 - [Drupal Slack](https://www.drupal.org/slack), and how to join.
 - drupal.org's [events](https://www.drupal.org/community/events), and [DrupalCon Edinburgh 2027](https://events.drupal.org/edinburgh2027).

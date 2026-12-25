@@ -242,7 +242,7 @@ The *When and where* box is a block that belongs to this page only. Chapter 14 i
 
 ## Drupal Canvas
 
-> **On Drupal CMS:** Canvas is part of Drupal CMS, but it doesn't support Drupal 12 yet: its newest version, 1.12.0, needs Drupal 11.3 or later, but not 12. So we use Canvas on the Drupal CMS site from Chapter 4, if you made one. There, the front page is already a Canvas page, called **Home** (you saw it at the end of Chapter 5), so let's turn it into the club's Welcome page.
+> **On Drupal CMS:** Canvas is part of Drupal CMS, so it's already there on the Drupal CMS site from Chapter 4, if you made one, and that's where we use it. (It's a module like any other: its newest version, 1.14.2, works on Drupal 11 and 12, so you can add it to a core site too.) There, the front page is already a Canvas page, called **Home** (you saw it at the end of Chapter 5), so let's turn it into the club's Welcome page.
 >
 > In Canvas, a page isn't a node with a body field. It's a kind of content of its own, called **Page**, with its own list under **Pages** in the sidebar (`/admin/content/pages`). Find **Home** there, and select **Edit**: the Canvas editor opens.
 >

@@ -4,9 +4,10 @@ status: true
 dependencies:
   module:
     - canvas_ai
+    - canvas_ai_legacy
   enforced:
     module:
-      - canvas_ai
+      - canvas_ai_legacy
 _core:
   default_config_hash: 6wQvdLPvTJSsyBOz9IjwPpEhRFAzUPWH9p4I4zADB6Q
 id: canvas_template_builder_agent

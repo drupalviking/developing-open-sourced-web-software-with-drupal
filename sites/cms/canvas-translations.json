@@ -1,0 +1,35 @@
+{
+    "es": {
+        "canvas.page_variant.theme_mercury": {
+            "component_tree": {
+                "fee1ecab-1c6c-468c-9c00-091f07e629a7": {
+                    "inputs": {
+                        "text": {
+                            "value": "<p><strong>Excursiones:</strong> un sábado sí y otro no, a las 9:30.<br><strong>Tardes de fotografía:</strong> el primer jueves de cada mes a las 19:00, en un café de Leith.</p><p><a href=\"mailto:hello@lens-and-trail-cms.ddev.site\">hello@lens-and-trail-cms.ddev.site</a> · Síguenos en <a href=\"https://www.flickr.com/groups/lens-and-trail/\">Flickr</a></p>"
+                        }
+                    }
+                },
+                "f2e61161-49b0-401e-bd87-a3ff0c7c15ec": {
+                    "inputs": {
+                        "heading_text": "Únete al club"
+                    }
+                },
+                "b547ca8a-08d0-480c-8142-cd5d334c3c4b": {
+                    "inputs": {
+                        "text": {
+                            "value": "<p>Siempre damos la bienvenida a nuevos miembros, traigas cámara, botas o las dos cosas. La cuota es de 20 £ al año, 10 £ para estudiantes.</p>"
+                        }
+                    }
+                },
+                "4ca952ef-7007-406b-9857-5631f44719a6": {
+                    "inputs": {
+                        "label": "Cómo unirse",
+                        "href": {
+                            "uri": "internal:/unete"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -40,5 +40,5 @@ default:
       value: comment
   comment_body:
     -
-      value: '<p>Lovely light on the Turnhouse photo! Which lens was that?</p>'
+      value: 'Lovely light on the Turnhouse photo! Which lens was that?'
       format: plain_text

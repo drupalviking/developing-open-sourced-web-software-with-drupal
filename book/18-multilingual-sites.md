@@ -308,7 +308,7 @@ Each translation has its own moderation state, so the English hike can be publis
 
 ## On Drupal CMS
 
-Drupal CMS doesn't install the multilingual modules, so almost everything in this chapter works the same there: install the four modules, add Spanish, choose what to translate, make the Spanish patterns, translate the content and the configuration, fix the views, and give Lucía her role. The Basic pages, hikes, news and albums are content types, translated as above; their text is in **Content**, not **Body**, and Basic pages have **Description** and the two SEO fields from Chapter 17 to translate too. Lucía's role is the same, with Basic editorial's **Use Publish transition** (Chapter 15).
+Drupal CMS doesn't install the multilingual modules, so almost everything in this chapter works the same there: install the four modules, add Spanish, choose what to translate, make the Spanish patterns, translate the content and the configuration, fix the views, and give Lucía her role. The Basic pages, hikes, news and albums are content types, translated as above; their text is in **Content**, not **Body**, and Basic pages have **Description** and the two SEO fields from Chapter 17 to translate too. In *Cómo unirse*, use the Drupal CMS site's address, `hello@lens-and-trail-cms.ddev.site`, as in the English page. Lucía's role is the same, with Basic editorial's **Use Publish transition** (Chapter 15).
 
 Four things are different, and they all come from Canvas and Mercury: the Canvas pages, the language switcher, the front page, and the header and footer, which are in the page template (Chapter 14), not in blocks. There's no Block layout to translate on Drupal CMS, and no inline blocks either. Let's go through them in the order you'll meet them.
 
@@ -325,13 +325,15 @@ Install **Canvas Translate** on **Extend**, with the four modules (it needs Lang
 >
 > We install the modules one by one in this chapter, so that you see what each of them does, and so that Drupal CMS works the same as core. The add-on is a good choice for your next multilingual site, once you know what it does for you. If you install it on the club's site instead, the Content language and translation page won't look like Figure 18.29: it's the same settings, on a different page.
 
-> **A bug to work around.** As we write this, Canvas Translate stops with "Something went wrong on our end" on a new Drupal CMS site. The cause is a small mistake in the data of Drupal CMS's Basic page template: the heading's link is stored as empty text, and Canvas can't read it. Until it's fixed, remove the empty link with a short script. Save [remove-empty-heading-links.php](../examples/canvas-translate/remove-empty-heading-links.php) in your project folder, and run it:
+> **A bug to work around.** As we write this, Canvas Translate stops with "Something went wrong on our end" on a new Drupal CMS site. The cause is a small mistake in the data of Drupal CMS's Utility page template: the heading's link is stored as empty text, and Canvas can't read it. Until it's fixed, remove the empty link with a short script. Save [remove-empty-heading-links.php](../examples/canvas-translate/remove-empty-heading-links.php) in your project folder, and run it:
 >
 > ```
 > ddev drush php:script remove-empty-heading-links.php
 > ```
 >
 > It changes nothing on the page: the heading had no link.
+>
+> We've reported the bug, to Canvas as [issue #3592580](https://git.drupalcode.org/project/canvas/-/work_items/3592580) and to Drupal CMS, and proposed a fix to both. Chapter 24 tells the story.
 
 ### The language switcher, in the page template
 
@@ -408,7 +410,7 @@ Back on the dashboard, select **Not translated** in the row of **Mercury theme**
 |---|---|
 | **Hikes:** every other Saturday at 9:30. | **Excursiones:** un sábado sí y otro no, a las 9:30. |
 | **Photo evenings:** the first Thursday of the month at 19:00, in a café in Leith. | **Tardes de fotografía:** el primer jueves de cada mes a las 19:00, en un café de Leith. |
-| hello@lens-and-trail.ddev.site · Follow us on Flickr | hello@lens-and-trail.ddev.site · Síguenos en Flickr |
+| hello@lens-and-trail-cms.ddev.site · Follow us on Flickr | hello@lens-and-trail-cms.ddev.site · Síguenos en Flickr |
 | Join the club | Únete al club |
 | New members are always welcome, whether you bring a camera, boots, or both. Membership is £20 a year, £10 for students. | Siempre damos la bienvenida a nuevos miembros, traigas cámara, botas o las dos cosas. La cuota es de 20 £ al año, 10 £ para estudiantes. |
 | How to join | Cómo unirse |
@@ -448,7 +450,7 @@ Canvas Translate can also suggest translations with AI, through a submodule, Can
 >
 > And some that aren't:
 >
-> - **Layout Builder Asymmetric Translation** gives each translation a layout of its own, for when How to join should look different in Spanish. As we write this, it has no release for Drupal 12 yet.
+> - **Layout Builder Asymmetric Translation** gives each translation a layout of its own, for when How to join should look different in Spanish.
 > - **Translation Management Tool** (TMGMT) is for sites with a lot to translate: it sends content to translators or translation services, and back, with jobs and reviews.
 
 ## Summary

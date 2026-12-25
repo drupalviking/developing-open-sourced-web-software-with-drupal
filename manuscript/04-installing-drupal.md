@@ -70,19 +70,22 @@ Every site you build with DDEV lives in its own folder, and DDEV calls it a *pro
 
    This fetches Drupal core and everything it needs, and puts it in the project folder. `drupal/recommended-project` is the Drupal project's own starting point for a new site, and `^12` asks for the newest Drupal 12.
 
-%% Until Drupal 12.0.0 is released (planned for the week of 7 December 2026), this needs `drupal/recommended-project:^12@beta` (or `@rc`). Drop this note after the release. %%
-
 5. Add Drush:
 
    ```bash
-   ddev composer require drush/drush
+   ddev composer config minimum-stability dev
+   ddev composer require drush/drush:14.x-dev
    ```
 
    **Drush** is Drupal's command-line tool. You don't need it to install Drupal, but it's handy for a lot of things, and we use it a few times in this chapter: you'll recognize its commands by `ddev drush` in front of them.
 
-%% No released Drush supports Drupal 12 yet (2026-11-04: Drush 13 needs Guzzle 7, and Drupal 12 uses Guzzle 8). The test site runs 14.x-dev, which needs `minimum-stability dev`. Check before publication that a stable Drush works with `ddev composer require drush/drush`. %%
+   Why two commands? As we write this, no finished release of Drush has the `drush` command and works with Drupal 12, so we use a *development version*, the code its maintainers are working on. The first command tells Composer that development versions are allowed on this site; Composer still picks a finished release whenever there is one. Appendix B explains both.
 
-> **On Drupal 11:** use `--project-type=drupal11` in step 2, and `drupal/recommended-project:^11` in step 4. Everything else is the same.
+   > **Drush, meet `dr`:** Drupal is getting a command-line tool of its own. Since Drupal 11.4, core comes with a command called `dr`, and the next version of Drush, Drush 15, moves over to it: there's no `drush` command anymore, and `ddev drush cache:rebuild` becomes `ddev dr cache:rebuild`. Yes, a new way of doing things, once again. ;-) Don't worry about it for now: as we write this, Drush 15 is a release candidate, `dr` is marked experimental, and some of the commands we use in this book haven't moved over yet, so we stay with `drush` all the way through. When you meet `dr` in newer tutorials, it's mostly the same commands with a shorter name in front. Appendix B has a little more on it.
+
+%% Tested 2026-12-20 on a new Drupal 12.0.1 project: plain `composer require drush/drush` fails (Drush 13 conflicts with Drupal 12), and the two commands above work. Drush 15 (15.0.0-rc1, 2026-12-10) supports Drupal 12 but removes the `drush` command: its commands run with core's `dr` (`ddev dr`), and some this book uses are gone (`site:install`, `maint:set`, `archive:dump`, `search-api:index`, `devel-generate:content`). Moving the book to `dr` is an open decision; see PROJECT-LOG. %%
+
+> **On Drupal 11:** use `--project-type=drupal11` in step 2, `drupal/recommended-project:^11` in step 4, and only `ddev composer require drush/drush` in step 5. Everything else is the same.
 
 We now have all of Drupal's files, but no website yet: Drupal still has to create its database tables and its first user. That's the installer's job.
 
@@ -191,7 +194,11 @@ The administration pages keep **Default Admin**: Drupal has two themes at a time
 
 > **On Drupal 11:** Olivero is part of core, and the Standard profile already set it as the default theme. Skip this section.
 
-%% Mercury, Drupal CMS's theme, replaces Olivero here once it has a stable Drupal 12 release (see the backlog). %%
+> **Why Olivero, and not something newer?** Drupal 12 is the first version that doesn't come with a finished theme for visitors: Olivero left core and became a project of its own, which is why we downloaded it with Composer. Drupal CMS has a newer theme, **Mercury**, which you'll meet later in this chapter, so why don't we use it here too? Mercury is built for Drupal Canvas, the page builder we look at in Chapter 8, and it needs Canvas installed to work at all. On the core site we want to learn how Drupal itself puts a page together first, with Layout Builder in Chapter 8 and the regions and blocks of Chapter 14, and Olivero does that without bringing in a page builder on the first day. It's also well tested, it's accessible, and you'll find it in countless tutorials, because it was core's theme for years.
+>
+> This may change. Drupal is still working out how Canvas, Layout Builder and the block layout fit together, and Mercury is a young theme. When that's settled, a later edition of this book may switch to Mercury, or whatever comes next. If you're reading this box, you have a version of the book from before that decision (December 2026), and Olivero works fine for everything in it.
+
+%% Author's decision, 2026-12-21: stay with Olivero for now, and say why (see the backlog, "Mercury instead of Olivero"). Drop or rewrite this box when the decision changes. %%
 
 ### Logging in again
 
@@ -243,7 +250,7 @@ Drupal CMS is installed the same way, with a different project. We build the clu
 
 2. Run `ddev launch`. Drupal CMS has its own installer, with three screens.
 
-%% Screenshots and the text below are from Drupal CMS 2.2.9, on Drupal 11.4.12 (2026-11-14; taken by `tools/screenshots.py 04-cms`, from an empty database). Check the project type, the screens and the template list before publication. %%
+%% Screenshots and the text below are from Drupal CMS 2.3.1, on Drupal 11.5.1 (walked through 2026-12-21 on a new project, as the steps above say; 30 templates, one premium; the time zone field is hidden and filled from the browser). Check the project type, the screens and the template list before publication. %%
 
 ![Drupal CMS installer, Give your site a name](images/04-cms-give-your-site-a-name.png)
 *Figure 4.6: Drupal CMS's installer starts with the site's name*
@@ -253,12 +260,12 @@ Drupal CMS is installed the same way, with a different project. We build the clu
 ![Drupal CMS installer, Choose a site template, with Starter selected](images/04-cms-choose-a-site-template.png)
 *Figure 4.7: Choosing a site template*
 
-**Choose a site template.** A *site template* is a ready-made starting point for a particular kind of site: modules, a theme, content types and settings, and sometimes example content, all chosen for that use. There are more than twenty, from **Blank** to templates for a portfolio, an event, a restaurant or a nonprofit, and a few premium (paid) ones from companies. New templates appear all the time, so your list will look different from ours. Site templates are built from recipes, which we look at in Chapter 11. Choose **Starter**, the plainest one that still has a theme, and select **Next**.
+**Choose a site template.** A *site template* is a ready-made starting point for a particular kind of site: modules, a theme, content types and settings, and sometimes example content, all chosen for that use. There are about thirty, from **Blank** to templates for a portfolio, a conference, a cafe or a nonprofit, many of them made by Drupal companies, and the occasional premium (paid) one. New templates appear all the time, so your list will look different from ours. Site templates are built from recipes, which we look at in Chapter 11. Choose **Starter**, the plainest one that still has a theme, and select **Next**.
 
 ![Drupal CMS installer, Create your account, with email, password and time zone](images/04-cms-create-your-account.png)
 *Figure 4.8: Creating the administrator account*
 
-**Create your account.** Notice the difference from core's installer: Drupal CMS asks for an **Email** instead of a username, and you log in with your email address. Type `admin@lens-and-trail-cms.ddev.site` and the password `12345` (the same warning applies). There's no question about the time zone here: Drupal CMS sets one for you, and you can check it under **Configuration** > **Region and language** > **Regional settings**, as we do for the core site in Chapter 5. Select **Finish**.
+**Create your account.** Notice the difference from core's installer: Drupal CMS asks for an **Email** instead of a username, and you log in with your email address. Type `admin@lens-and-trail-cms.ddev.site` and the password `12345` (the same warning applies). There's no question about the time zone here: Drupal CMS takes it from your browser, so it's your own, not necessarily the site's. You can check it under **Configuration** > **Region and language** > **Regional settings**, as we do for the core site in Chapter 5. Select **Finish**.
 
 ![Drupal CMS installing, with a progress bar](images/04-cms-finishing-setup.png)
 *Figure 4.9: Drupal CMS installs the site template*

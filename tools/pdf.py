@@ -21,7 +21,8 @@ How it works:
      MIN_SCALE) makes it fit, it's made smaller. Every chapter starts on a new
      page, so each is worked out on its own, at the same time.
   4. Typst makes the PDF: the cover (cover/cover.pdf), a title page, the license
-     and photo credits, the contents and the chapters.
+     and photo credits, the contents, the chapters, and the back cover
+     (cover/back.pdf) on an even page. tools/cover.py builds the two covers first.
 """
 from __future__ import annotations
 
@@ -309,7 +310,11 @@ def main() -> int:
     (WORK / "sizes.json").write_text(json.dumps({id: size for chapter in fitted for id, size in chapter.items()}))
     front = "" if wanted else front_matter()
     main_file = WORK / "main.typ"
-    main_file.write_text((ROOT / "tools" / "pdf" / "template.typ").read_text() + front + "\n".join(bodies.values()))
+    back = "" if wanted else f"""
+#pagebreak(to: "even", weak: true)
+#page(margin: 0pt, header: none, numbering: none, image("/cover/back.pdf", width: 100%, alt: "The back cover of {TITLE}"))
+"""
+    main_file.write_text((ROOT / "tools" / "pdf" / "template.typ").read_text() + front + "\n".join(bodies.values()) + back)
     output = BUILD / ("preview.pdf" if wanted else OUTPUT)
     typst.compile(str(main_file), output=str(output), root=str(ROOT), font_paths=FONTS)
     pack_images(output, sorted({file for file, _, _ in images.values()}))

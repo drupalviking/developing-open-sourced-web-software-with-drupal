@@ -4,6 +4,7 @@ status: true
 dependencies:
   module:
     - ai_chatbot
+    - user
   theme:
     - gin
 id: ai_chatbot
@@ -43,4 +44,11 @@ settings:
     show_structured_results: false
   expansion_method: expand
   load_strategy: eager
-visibility: {  }
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      authenticated: authenticated

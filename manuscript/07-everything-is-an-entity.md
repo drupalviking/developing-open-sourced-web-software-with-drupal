@@ -203,6 +203,10 @@ In Chapter 6, we applied the Editorial workflow to Basic page. Hikes need it eve
 
 Try leaving the date empty, or typing `-3` as the distance, before you save: Drupal refuses, and tells you what's wrong. That's the structure at work.
 
+> **About the dates in this book.** We built the club's site in the autumn of 2026, and that's what our figures show: this hike is on Saturday 21 November 2026, and the ones we add in Chapter 12 run into January 2027. Please don't copy our dates. Choose a Saturday a few weeks ahead of *your* today, as step 2 says. In Chapter 12 we build a list of *upcoming* hikes, and a hike drops off that list the moment its date has passed. With our dates, your list would be empty, and you'd wonder what you did wrong.
+>
+> The finished club site you can download (the Preface says where) has the same problem the other way round: its hikes would pass one by one, and a few weeks after we published it, it would have no upcoming hikes left. So in the downloadable sites, the hikes from December on are moved eleven years ahead, to December 2037 and January 2038. The two that have already happened, this one and *Arthur's Seat at sunrise* in October, stay in 2026 with their photo albums. Why 2037, of all years? Because its calendar is exactly the same as 2026's, and 2038's is the same as 2027's: 5 December 2037 is a Saturday, as 5 December 2026 is. Only the year changes. Every hike is still on a Saturday, and everything else the book says about them still matches. (And the Datetime field we chose above has no trouble with 2038.) It'll be a while before the club's next hike drops off the list. ;-)
+
 Now look at the hike as a visitor sees it.
 
 ![The Turnhouse Hill hike as a visitor sees it, with the description first and then Date, Meeting place, Distance, Difficulty and Hike leader, each with a label](images/07-hike-page.png)

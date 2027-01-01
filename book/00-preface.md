@@ -14,7 +14,7 @@ We've written this book with three kinds of readers in mind.
 
 You don't need to know how to program. You don't need to know PHP, the language Drupal is written in, and you won't write any code in this book. You do need to be comfortable with a computer, and not afraid of typing a few commands into a terminal (the text window where you type commands to your computer). We install Drupal on your own computer in Chapter 4, and we show you every command you need, and what it does.
 
-If you already know Drupal and want to write your own modules, this book is a good refresher, but the book you're looking for is its companion, *Drupal Module Development for Drupal 11 and 12*, which picks up where this one ends.
+This book is the first of four in the Drupal Open University series. *Theming Drupal* gives the club's site a look of its own, *Extending Drupal* writes your own modules, and *Building Online Stores with Drupal* turns a Drupal site into a shop. If you already know Drupal and want to write modules, this book is a good refresher, but the book you're looking for is *Extending Drupal*.
 
 ## What this book covers
 
@@ -111,6 +111,7 @@ This book lives in a public Git repository: <https://github.com/drupalviking/dev
 
 There's one name on the cover, but this book wouldn't exist without many more people. The names in parentheses are the ones they use on drupal.org.
 
+- **Dries Buytaert** (Dries), who created Drupal, and has kept it open source, for everyone, for all this time. This book, and the whole series, is only possible because of that.
 - **Martin Anderson-Clutz** (mandclu) and **Gareth Alexander** (the_g_bomb), who have presented Drupal in a Day together with Hilmar.
 - **Guzman Bellows** (guzmanb), **Jean-Paul Vosmeer** (jean-paul) and **Rachel Lawson** (Rachel Norfolk), who founded the [Drupal Open University Initiative](https://www.drupal.org/project/open_university) together with Hilmar.
 - **Everyone in the initiative**, for all their hard work, with special thanks to **Kwasi Afreh** (kafreh), **Nico Grienauer**, **Norah Schrum** (tekNorah) and **Fei Lauren** for what they've done for Drupal in a Day.

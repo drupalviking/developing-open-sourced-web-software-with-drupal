@@ -46,6 +46,45 @@ BASE=${BASE:-$HOME/websites/open-university}
 
 CONTENT_TYPES=(user taxonomy_term file media node block_content menu_link_content comment redirect canvas_page path_alias)
 
+# The hike dates (Chapter 7's box). Book 1's test sites and figures keep the
+# club's hikes in late 2026, but an upcoming hike whose date has passed drops
+# out of the lists, so a rebuilt site would soon show none. The export moves
+# the hikes from HIKE_SHIFT_FROM on ahead by HIKE_SHIFT_YEARS: 2037's calendar
+# is the same as 2026's (and 2038's as 2027's), so each hike keeps its day of
+# the week, and only the year changes. Only the hikes' date field (both
+# languages) holds the date; the archive's months and the albums' order come
+# from it. The live sites, tools/screenshots.py, tools/cms-replay.php and
+# examples/structured-data/ keep 2026.
+HIKE_SHIFT_FROM=${HIKE_SHIFT_FROM:-2026-12-01}
+HIKE_SHIFT_YEARS=${HIKE_SHIFT_YEARS:-11}
+
+shift_hike_dates() {
+  "$REPO/.venv/bin/python" - "$1" "$HIKE_SHIFT_FROM" "$HIKE_SHIFT_YEARS" <<'PY'
+import pathlib, re, sys
+
+node_dir, start, years = pathlib.Path(sys.argv[1]), sys.argv[2], int(sys.argv[3])
+# field_date in the default language (2 spaces) and in a translation (4).
+pattern = re.compile(r"^(\s+field_date:\n\s+-\n\s+value: ')(\d{4})(-[^']+)'", re.M)
+
+def shift(match):
+    year, rest = match.group(2), match.group(3)
+    if year + rest < start:
+        return match.group(0)
+    return f"{match.group(1)}{int(year) + years}{rest}'"
+
+count = 0
+for path in sorted(node_dir.glob("*.yml")):
+    text = path.read_text()
+    if not re.search(r"^  bundle: hike$", text, re.M):
+        continue
+    new = pattern.sub(shift, text)
+    if new != text:
+        path.write_text(new)
+        count += 1
+print(f"   hikes moved {years} years ahead (from {start}): {count}")
+PY
+}
+
 export_site() {
   local name=$1 site=$2
   local site_dir=$BASE/$site out=$REPO/sites/$name
@@ -125,6 +164,7 @@ export_site() {
     done
   done
   rsync -a "$site_dir/$tmp/content/" "$out/content/content/"
+  shift_hike_dates "$out/content/content/node"
   rm -f "$out/focal-points.json" "$out/canvas-translations.json"
   [[ -f "$site_dir/$tmp/canvas-translations.json" ]] && cp "$site_dir/$tmp/canvas-translations.json" "$out/"
   [[ -f "$site_dir/$tmp/focal-points.json" ]] && cp "$site_dir/$tmp/focal-points.json" "$out/"

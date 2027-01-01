@@ -1,0 +1,33 @@
+_meta:
+  version: '1.0'
+  entity_type: file
+  uuid: a546e32c-8c27-4ca9-b0fa-d1fa333a9c08
+  default_langcode: en
+default:
+  fid:
+    -
+      value: 26
+  uid:
+    -
+      target_id: 1
+  filename:
+    -
+      value: north-berwick-law.jpg
+  uri:
+    -
+      value: 'public://2026-12/north-berwick-law.jpg'
+  filemime:
+    -
+      value: image/jpeg
+  filesize:
+    -
+      value: 1238762
+  status:
+    -
+      value: true
+  created:
+    -
+      value: 1798242661
+  changed:
+    -
+      value: 1798242661

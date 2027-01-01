@@ -7,6 +7,7 @@ Free, open books about Drupal, for students, teachers and self-learners, with ev
 | Book | For whom | Download |
 |---|---|---|
 | **Building Websites with Drupal**: a beginner's guide to Drupal core and Drupal CMS | You've never seen Drupal before. No programming needed. | [PDF](https://github.com/drupalviking/drupal-open-university-books/releases/latest/download/building-websites-with-drupal.pdf) |
+| **Theming Drupal**: building themes with Single Directory Components | You know Drupal as a site builder, or you're a front-end developer new to Drupal. HTML and CSS needed. | [PDF](https://github.com/drupalviking/drupal-open-university-books/releases/latest/download/theming-drupal.pdf) |
 
 More books are on their way. Every version is on the [Releases](https://github.com/drupalviking/drupal-open-university-books/releases) page.
 
@@ -19,6 +20,8 @@ Select **Code** > **Download ZIP** at the top of this page, and unpack it. You d
 | `site-building/examples/` | The files *Building Websites with Drupal* uses: the club's photos and logo, the Spanish texts, patches, and more. When the book says `examples/`, it means this folder. |
 | `sites/` | The finished websites from the book, on Drupal core and on Drupal CMS, in pieces the scripts put together. |
 | `scripts/` | The scripts that build and reset those websites on your computer. |
+
+*Theming Drupal*'s themes, a complete copy after every step of every chapter, and the scripts that build its two websites, are in its own repository, [theming-drupal](https://github.com/drupalviking/theming-drupal): the book's Chapter 1 and Appendix C show how to use them.
 
 ## Build the finished websites
 
@@ -42,6 +45,8 @@ It downloads Drupal and its modules, so it takes a while. At the end it shows th
 | Drupal CMS | `built-sites/lens-and-trail-cms-finished` | `lens-and-trail-cms-finished` |
 
 They have names of their own, so they never touch the website you build yourself while you read.
+
+The upcoming hikes on these websites are in December 2037 and January 2038, so they stay upcoming for years; the book's figures say 2026. Chapter 7 of *Building Websites with Drupal* explains why ("About the dates in this book").
 
 > **Warning:** These websites are for your own computer only. Never put one on the internet: everyone can read its password here.
 
@@ -70,6 +75,7 @@ bash scripts/reset.sh core --rebuild
 The books are written in repositories of their own, and that's where we fix things. Please open an issue, or send a pull request, there:
 
 - *Building Websites with Drupal*: [developing-open-sourced-web-software-with-drupal](https://github.com/drupalviking/developing-open-sourced-web-software-with-drupal)
+- *Theming Drupal*: [theming-drupal](https://github.com/drupalviking/theming-drupal)
 
 This repository is put together by a script from those, so changes made here would be lost.
 

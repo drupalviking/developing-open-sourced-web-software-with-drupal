@@ -169,7 +169,7 @@ You can build an agent like this by hand, on this page, and give it to an assist
 
 A chatbot for visitors would be a block in the site's header or footer. Here we hit a wall. On Drupal CMS, the header and footer are a Canvas page template (Chapter 14), and Canvas only offers blocks whose settings it can check fully, which the chatbot block's aren't, yet. So visitors can't get the chatbot.
 
-We tried the guide in the admin chatbot instead. Go to **Structure** > **Block layout**, select the **Default Admin** theme, configure the **Drupal Agent Chatbot** block, and choose **Hike guide** as its **AI Assistant**. Remember to switch it back to the Drupal CMS Assistant afterwards, if you use that one for building the site.
+We tried the guide in the admin chatbot instead. Go to **Structure** > **Block layout**, select the **Gin** tab, configure the **Drupal Agent Chatbot** block, and choose **Hike guide** as its **AI Assistant**. Remember to switch it back to the Drupal CMS Assistant afterwards, if you use that one for building the site.
 
 ### Asking it
 

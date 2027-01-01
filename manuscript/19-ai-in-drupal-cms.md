@@ -82,6 +82,15 @@ The first time, Klaro asks whether it may **Load service chatbot Deepchat**, whi
 ![The Assistant panel, open beside the Tags vocabulary, with Klaro asking whether it may load the chatbot](images/19-cms-chatbot-consent.png)
 *Figure 19.4: Klaro asks first*
 
+> **Where did the login page's picture go?** Log out, and look at the login page: the colorful shapes from Chapter 15 are gone, and the right half of the page is empty. The chat is a *block*, and the AI Assistant places it in the Content region of Gin, the administration theme, for everyone. The login page uses Gin too, so the block is on it as well, and it squeezes the picture's half of the page down to nothing. The assistant is for the people who build and edit the site, and they're logged in, so show the block only to them:
+>
+> 1. Go to **Structure** > **Block layout**, and select the **Gin** tab.
+> 2. In the **Content** region, find **Drupal Agent Chatbot**, and select **Configure**.
+> 3. Under **Visibility**, select **Roles**, and check **Authenticated user**.
+> 4. Select **Save block**.
+>
+> Log out again: the picture is back. We found this with version 2.2.9 of the AI Assistant recipe, in December 2026; a later release may place the block more carefully.
+
 ### Filling the Tags vocabulary
 
 Drupal CMS comes with a **Tags** vocabulary (Chapter 10), with a Tags field on its Basic page, and on the club's site it's empty: the placeholder terms that Devel Generate made in Chapter 11 went in Chapter 17. Twenty-five tags typed in by hand is a dull half hour. Let's ask:

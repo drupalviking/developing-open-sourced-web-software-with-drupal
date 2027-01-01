@@ -43,7 +43,7 @@
     color: rgb("#8a3a22"), // deep terracotta
     title: [Theming \ Drupal],
     plain: "Theming Drupal",
-    subtitle: [Themes for Drupal core and Drupal CMS, from Starterkit to Mercury],
+    subtitle: [Building Themes with Single Directory Components],
     photo: "photos/carnethy-hill-views.jpg",
     alt: "The view from Carnethy Hill",
     credit: [Alan O’Dowd, CC BY-SA 2.0, via Wikimedia Commons (cropped)],
